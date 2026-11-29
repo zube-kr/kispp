@@ -96,10 +96,10 @@
 
   function intro(extra) {
     $("main").innerHTML = (extra || "") + '<div class="msg"><h2>처음 쓰는 방법</h2><ol>' +
-      '<li>학년 스프레드시트의 Apps Script에 <code>apps-script/code-g1.gs</code>(중1)의 새 코드를 붙여넣고 <b>배포 관리 → 새 버전</b>으로 다시 배포합니다.</li>' +
+      '<li>학년 스프레드시트의 Apps Script에 그 학년 코드(<code>apps-script/code-g1.gs</code> 중1, <code>code-g2.gs</code> 중2)를 붙여넣고 <b>배포 관리 → 새 버전</b>으로 다시 배포합니다.</li>' +
       '<li>Apps Script <b>프로젝트 설정 → 스크립트 속성</b>에 <code>TEACHER_KEY</code>(대시보드 키)를 넣습니다. AI 힌트 도우미를 쓰려면 <code>GEMINI_API_KEY</code>도 넣고 <code>testGemini</code>를 한 번 실행합니다.</li>' +
       '<li>위에서 학년을 고르고 교사 키를 넣어 <b>불러오기</b>를 누르세요. 아직 설정 전이라면 <b>예시 데이터로 보기</b>로 화면을 미리 볼 수 있어요.</li></ol>' +
-      '<p style="margin-top:8px;color:var(--sub)">학생의 단계별 생각은 시트의 <b>학습기록</b> 탭, AI 질문은 <b>AI질문</b> 탭, 최종 제출은 <b>답안</b> 탭에도 그대로 남습니다. 현재 탐구 학습 흐름은 중1 워크시트에 적용되어 있어요.</p></div>';
+      '<p style="margin-top:8px;color:var(--sub)">학생의 단계별 생각은 시트의 <b>학습기록</b> 탭, AI 질문은 <b>AI질문</b> 탭, 최종 제출은 <b>답안</b> 탭에도 그대로 남습니다. 현재 탐구 학습 흐름은 중1·중2 워크시트에 적용되어 있어요.</p></div>';
   }
   intro();
 

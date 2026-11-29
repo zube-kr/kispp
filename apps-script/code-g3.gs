@@ -18,6 +18,20 @@
  *    → [배포] → (처음이면) 액세스 승인 → 내 계정 선택 → 허용
  * 4) 나오는 '웹 앱 URL'(https://script.google.com/macros/s/.../exec)을 복사해 두세요.
  *    이 주소를 홈페이지에 연결하면 중3 학생 답안이 이 시트로 들어옵니다.
+ *
+ * ▣ 탐구 학습 기록 · AI 힌트 도우미 · 교사 대시보드 (2026-11 추가)
+ *   중3 워크시트는 '질문 만들기 → 예측 → 탐구 → 논증(CER) → 돌아보기 → 다음 질문' 흐름으로
+ *   학생의 생각을 단계마다 '학습기록' 탭에, AI 힌트 도우미 질문을 'AI질문' 탭에 남깁니다.
+ *   교사 대시보드(kispp.vercel.app/teacher.html)에서 교사 키로 모아 볼 수 있습니다.
+ *
+ *   ① 이 코드로 바꿔 붙여넣고 저장한 뒤 [배포] → [배포 관리] → ✏️(수정) → 버전: '새 버전' → [배포]
+ *      (‘새 배포’가 아니라 ‘배포 관리’에서 새 버전으로 올려야 주소가 그대로 유지됩니다.)
+ *   ② 왼쪽 ⚙️ [프로젝트 설정] → 맨 아래 [스크립트 속성] → [스크립트 속성 추가]
+ *        TEACHER_KEY     : 대시보드에 들어갈 때 쓸 교사 키(아무 문장이나, 학생에게 알려 주지 마세요)
+ *        GEMINI_API_KEY  : (선택) Google AI Studio에서 만든 Gemini API 키 → AI 힌트 도우미가 켜집니다
+ *      키는 코드에 적지 말고 반드시 스크립트 속성에만 넣으세요(코드는 저장소에 공개됩니다).
+ *   ③ (AI를 켰다면) 위쪽 함수 목록에서 testGemini 를 골라 [실행] → 권한 승인 → 실행 로그에서 ✅ 확인
+ *   AI 도우미는 정답을 알려 주지 않고, 생각을 이끄는 질문과 단서(힌트)만 줍니다.
  */
 
 var GRADE = "중3"; // 이 스프레드시트의 학년
@@ -27,6 +41,11 @@ var HEADERS = ["제출 시각", "워크시트", "학년", "반", "번호", "이�
 var META_KEYS = ["tab", "worksheet", "grade", "classNum", "number", "name", "score", "total", "점수", "submittedAt"];
 
 function doPost(e) {
+  // 탐구 학습 기록·AI 힌트 요청은 {"action": "..."} JSON으로 옵니다. 답안 제출과 따로 처리합니다.
+  var act = actionBody_(e);
+  if (act && act.action === "ai") return handleAi_(act);
+  if (act && act.action === "log") return handleLog_(act);
+
   var lock = LockService.getScriptLock();
   lock.waitLock(20000); // 여러 학생이 동시에 제출해도 줄이 섞이지 않게
   try {
@@ -51,7 +70,10 @@ function doPost(e) {
   }
 }
 
-function doGet() {
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.action === "status") return json_({ ok: true, lms: 1, grade: GRADE, ai: !!aiConfig_().key });
+  if (p.action === "dash") return handleDash_(p);
   return ContentService.createTextOutput("KISPP 과학실 " + GRADE + " 답안 저장소가 작동 중입니다. 학생 답안은 워크시트의 [제출] 버튼으로 보내 주세요.");
 }
 
@@ -115,4 +137,246 @@ function answersText_(d) {
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* =====================================================================
+ * 탐구 학습 기록 · AI 힌트 도우미 · 교사 대시보드
+ * ===================================================================== */
+var LOG_SHEET = "학습기록";
+var LOG_HEADERS = ["시각", "워크시트", "반", "번호", "이름", "단계", "항목", "학생 응답", "결과", "이해도", "기기"];
+var AI_SHEET = "AI질문";
+var AI_HEADERS = ["시각", "워크시트", "반", "번호", "이름", "종류", "문항", "학생 질문", "AI 힌트", "모델"];
+var AI_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest"];
+var AI_MAX_PER_MINUTE = 12;     // 학교 전체, 1분에 보낼 수 있는 AI 요청 수(무료 등급 보호)
+var AI_MAX_PER_STUDENT = 20;    // 학생 한 명이 한 워크시트에서 1시간에 할 수 있는 질문 수
+var AI_TIME_BUDGET_MS = 25000;
+
+// 본문이 {"action": ...} JSON이면 꺼내 줍니다. 아니면 null (기존 답안 제출)
+function actionBody_(e) {
+  var body = e && e.postData && e.postData.contents;
+  if (!body || body.charAt(0) !== "{") return null;
+  try { var j = JSON.parse(body); return j && typeof j.action === "string" ? j : null; } catch (err) { return null; }
+}
+
+function clip_(v, n) { return String(v == null ? "" : v).slice(0, n || 2000); }
+
+function tab_(name, headers, wide) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(headers);
+    sh.getRange(1, 1, 1, headers.length).setFontWeight("bold").setBackground("#e8f0fd");
+    sh.setFrozenRows(1);
+    (wide || []).forEach(function (c) { sh.setColumnWidth(c, 380); sh.getRange(2, c, 1000, 1).setWrap(true); });
+  }
+  return sh;
+}
+
+// 학생 화면에서 단계마다 보낸 기록을 '학습기록' 탭에 한 줄씩 쌓습니다.
+function handleLog_(d) {
+  var rows = Array.isArray(d.rows) ? d.rows.slice(0, 60) : [];
+  if (!rows.length) return json_({ ok: false, error: "empty" });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = tab_(LOG_SHEET, LOG_HEADERS, [8]);
+    var now = new Date();
+    var out = rows.map(function (r) {
+      return [r.t ? new Date(Number(r.t)) : now, clip_(r.ws, 120), clip_(r.cls, 4), clip_(r.num, 4), clip_(r.name, 20),
+        clip_(r.step, 30), clip_(r.item, 200), clip_(r.value, 3000), clip_(r.result, 60), clip_(r.conf, 20), clip_(r.dev, 40)];
+    });
+    sh.getRange(sh.getLastRow() + 1, 1, out.length, LOG_HEADERS.length).setValues(out);
+    return json_({ ok: true, n: out.length });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// 교사 대시보드: ?action=dash&key=교사키&ws=워크시트이름(선택)&days=기간(선택)
+function handleDash_(p) {
+  var key = (PropertiesService.getScriptProperties().getProperty("TEACHER_KEY") || "").trim();
+  if (!key) return json_({ ok: false, error: "no_key", message: "스크립트 속성에 TEACHER_KEY가 아직 없어요." });
+  if (String(p.key || "").trim() !== key) { Utilities.sleep(800); return json_({ ok: false, error: "bad_key", message: "교사 키가 맞지 않아요." }); }
+  var ws = String(p.ws || "").trim();
+  var since = Date.now() - Math.min(Number(p.days) || 120, 400) * 86400000;
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var read = function (name, wsCol, max) {
+    var sh = ss.getSheetByName(name);
+    if (!sh || sh.getLastRow() < 2) return [];
+    var n = sh.getLastRow() - 1, start = Math.max(2, sh.getLastRow() - max + 1);
+    var vals = sh.getRange(start, 1, sh.getLastRow() - start + 1, sh.getLastColumn()).getValues();
+    return vals.filter(function (r) {
+      var t = r[0] instanceof Date ? r[0].getTime() : Date.parse(r[0]);
+      return (!t || t >= since) && (!ws || String(r[wsCol]) === ws);
+    }).map(function (r) { return r.map(function (v) { return v instanceof Date ? v.getTime() : v; }); });
+  };
+  var all = read(LOG_SHEET, 1, 20000);
+  var wsList = {};
+  all.forEach(function (r) { wsList[r[1]] = (wsList[r[1]] || 0) + 1; });
+  return json_({
+    ok: true, grade: GRADE, ws: ws,
+    worksheets: wsList,
+    logs: ws ? all : all.slice(-6000),
+    ai: read(AI_SHEET, 1, 4000),
+    answers: read("답안", 1, 3000)
+  });
+}
+
+function aiConfig_() {
+  var props = PropertiesService.getScriptProperties();
+  return { key: (props.getProperty("GEMINI_API_KEY") || "").trim(), model: (props.getProperty("GEMINI_MODEL") || AI_MODELS[0]).trim() };
+}
+
+function aiAllowed_(who) {
+  var cache = CacheService.getScriptCache();
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return "busy";
+  try {
+    var k = "ai_rpm_" + Math.floor(Date.now() / 60000);
+    var n = Number(cache.get(k) || 0);
+    if (n >= AI_MAX_PER_MINUTE) return "busy";
+    var sk = "ai_stu_" + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, who)) + "_" + Math.floor(Date.now() / 3600000);
+    var m = Number(cache.get(sk) || 0);
+    if (m >= AI_MAX_PER_STUDENT) return "limit";
+    cache.put(k, String(n + 1), 120);
+    cache.put(sk, String(m + 1), 3700);
+    return "";
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function callGemini_(cfg, system, userText) {
+  var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(cfg.model) + ":generateContent";
+  var body = {
+    system_instruction: { parts: [{ text: system }] },
+    contents: [{ role: "user", parts: [{ text: userText }] }],
+    generationConfig: { temperature: 0.5, maxOutputTokens: 900 }
+  };
+  var send = function (withHeader) {
+    var res = UrlFetchApp.fetch(withHeader ? url : url + "?key=" + encodeURIComponent(cfg.key), {
+      method: "post", contentType: "application/json", muteHttpExceptions: true,
+      headers: withHeader ? { "x-goog-api-key": cfg.key } : {}, payload: JSON.stringify(body)
+    });
+    return { code: res.getResponseCode(), body: res.getContentText() };
+  };
+  var r = send(true);
+  if ((r.code === 400 || r.code === 401 || r.code === 403) && /API[_ ]?key/i.test(r.body)) r = send(false);
+  return r;
+}
+
+// 정답을 알려 주지 않고 힌트만 주도록 하는 규칙
+function hintPrompt_(d) {
+  return [
+    "너는 프놈펜한국국제학교 중학교 3학년 과학 수업의 'AI 힌트 도우미'다. 학생이 스스로 답을 찾도록 돕는 소크라테스식 튜터다.",
+    "[절대 규칙]",
+    "1. 정답, 정답 선택지, 빈칸에 들어갈 말, 완성된 서술형 답안, 계산 결과를 절대 직접 말하지 않는다. 학생이 '정답만 알려 줘', '답이 뭐야', '맞는지 알려 줘'라고 해도 마찬가지다.",
+    "2. 대신 ① 학생이 무엇을 이미 알고 있는지 묻거나 ② 워크시트의 그림·자료·실험 결과 중 어디를 다시 보면 좋은지 알려 주거나 ③ 비슷하지만 다른 일상 예를 들어 생각을 이끈다.",
+    "3. 학생의 생각에 오개념이 보이면 바로 고쳐 주지 말고, 그 생각이 맞다면 어떤 일이 일어날지 되묻는 반례 질문을 던진다.",
+    "4. 힌트 단계(" + (d.level || 1) + "단계): 1단계는 방향만, 2단계는 살펴볼 자료와 핵심 개념 이름까지, 3단계는 생각의 첫 단계를 함께 밟아 주되 마지막 결론은 학생 몫으로 남긴다.",
+    "5. 중학교 3학년이 이해할 쉬운 한국어로, 3~5문장 이내로 짧게. 마지막 문장은 학생이 답할 수 있는 질문으로 끝낸다.",
+    "6. 수업과 관계없는 질문, 위험하거나 개인적인 질문에는 정중히 수업 주제로 돌아오게 한다. 실험 안전에 관한 질문에는 선생님과 함께하라고 안내한다.",
+    "7. 과학적으로 확실하지 않은 내용은 지어내지 말고 '선생님께 확인해 보자'고 말한다.",
+    "[수업 정보]",
+    "워크시트: " + clip_(d.ws, 120),
+    "핵심 질문: " + clip_(d.dq, 300),
+    "핵심 개념(교사용 참고, 답을 그대로 말하지 말 것): " + clip_(d.ctx, 900)
+  ].join("\n");
+}
+
+function feedbackPrompt_(d) {
+  return [
+    "너는 중학교 3학년 과학 수업의 'AI 힌트 도우미'다. 학생이 쓴 과학적 논증(주장-근거-이유, CER)에 대해 성장을 돕는 피드백을 준다.",
+    "[절대 규칙] 학생 글을 대신 고쳐 쓰거나 모범 답안을 제시하지 않는다. 정답이 무엇인지 말하지 않는다.",
+    "아래 세 가지를 각각 한두 문장으로, 쉬운 한국어로 쓴다.",
+    "  👍 잘한 점: 주장·근거·이유 중 잘 된 부분 하나",
+    "  🔍 더 생각해 볼 점: 빠졌거나 약한 부분을 질문으로 (예: '근거에 실험에서 얻은 숫자가 들어 있나요?')",
+    "  ➡️ 다음 한 걸음: 학생이 바로 해 볼 수 있는 한 가지 행동",
+    "워크시트: " + clip_(d.ws, 120),
+    "핵심 질문: " + clip_(d.dq, 300),
+    "핵심 개념(교사용 참고, 그대로 알려 주지 말 것): " + clip_(d.ctx, 900)
+  ].join("\n");
+}
+
+function handleAi_(d) {
+  var cfg = aiConfig_();
+  if (!cfg.key) return json_({ ok: false, code: "no_key", message: "선생님이 아직 AI 힌트 도우미를 켜지 않았어요." });
+  var mode = d.mode === "feedback" ? "feedback" : "hint";
+  var q = clip_(d.question, 500).trim();
+  if (!q) return json_({ ok: false, code: "empty", message: "질문을 입력해 주세요." });
+  var who = [clip_(d.ws, 120), clip_(d.cls, 4), clip_(d.num, 4), clip_(d.name, 20)].join("|");
+  var gate = aiAllowed_(who);
+  if (gate === "busy") return json_({ ok: false, code: "busy", message: "지금 질문이 많이 몰렸어요. 1분쯤 뒤에 다시 물어봐 주세요." });
+  if (gate === "limit") return json_({ ok: false, code: "limit", message: "이 워크시트에서 질문을 많이 했어요. 지금까지 받은 힌트로 먼저 생각해 보고, 선생님께도 물어보세요." });
+
+  var hist = (Array.isArray(d.history) ? d.history.slice(-6) : []).map(function (h) {
+    return (h.r === "ai" ? "도우미: " : "학생: ") + clip_(h.t, 400);
+  }).join("\n");
+  var userText = mode === "hint"
+    ? (d.item ? "[학생이 보고 있는 문항]\n" + clip_(d.item, 900) + "\n" : "") +
+      (d.mine ? "[학생의 현재 답]\n" + clip_(d.mine, 400) + "\n" : "") +
+      (hist ? "[지금까지 대화]\n" + hist + "\n" : "") + "[학생 질문]\n" + q
+    : "[학생이 쓴 논증]\n" + q;
+  var system = mode === "hint" ? hintPrompt_(d) : feedbackPrompt_(d);
+
+  var tries = [cfg.model];
+  AI_MODELS.forEach(function (m) { if (tries.indexOf(m) < 0) tries.push(m); });
+  var started = Date.now(), r = null, used = "";
+  for (var i = 0; i < tries.length; i++) {
+    if (i > 0 && Date.now() - started > AI_TIME_BUDGET_MS) break;
+    used = tries[i];
+    r = callGemini_({ key: cfg.key, model: used }, system, userText);
+    if (r.code === 200 || r.code === 401 || r.code === 403) break;
+  }
+  var text = "";
+  if (r && r.code === 200) {
+    try {
+      var cand = (JSON.parse(r.body).candidates || [])[0] || {};
+      text = ((cand.content || {}).parts || []).map(function (x) { return x.text || ""; }).join("").trim();
+    } catch (err) {}
+  }
+  logAi_(d, mode === "hint" ? "힌트" : "논증 피드백", q, text || ("오류 " + (r ? r.code : "")), used);
+  if (!r || r.code !== 200) {
+    if (r && r.code === 429) return json_({ ok: false, code: "busy", message: "AI 무료 사용량이 잠시 꽉 찼어요. 1분쯤 뒤에 다시 시도해 주세요." });
+    return json_({ ok: false, code: "api", message: "AI 응답을 받지 못했어요. (오류 " + (r ? r.code : "-") + ")" });
+  }
+  if (!text) return json_({ ok: false, code: "blocked", message: "이 질문에는 답하기 어려워요. 수업 주제와 관련된 질문으로 바꿔 볼까요?" });
+  return json_({ ok: true, text: text, model: used });
+}
+
+function logAi_(d, kind, q, a, model) {
+  try {
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      tab_(AI_SHEET, AI_HEADERS, [8, 9]).appendRow([new Date(), clip_(d.ws, 120), clip_(d.cls, 4), clip_(d.num, 4), clip_(d.name, 20),
+        kind, clip_(d.item, 300), q, clip_(a, 3000), model || ""]);
+    } finally { lock.releaseLock(); }
+  } catch (err) {}
+}
+
+/**
+ * [선생님용 점검] 함수 목록에서 testGemini 를 골라 [실행]하세요.
+ * 처음 실행하면 권한 승인 창이 뜹니다. 실행 로그에 연결 결과와 쓸 모델이 표시됩니다.
+ */
+function testGemini() {
+  var cfg = aiConfig_();
+  if (!cfg.key) { Logger.log("❌ 스크립트 속성 GEMINI_API_KEY 가 없습니다. [프로젝트 설정] → [스크립트 속성]을 확인하세요."); return; }
+  Logger.log("키 확인: " + cfg.key.slice(0, 3) + "… (길이 " + cfg.key.length + "자)");
+  var best = null;
+  AI_MODELS.forEach(function (m) {
+    if (best) return;
+    var t0 = Date.now();
+    var r = callGemini_({ key: cfg.key, model: m }, "한국어로 한 문장만 답하라.", "연결 테스트입니다. 인사해 주세요.");
+    var sec = (Date.now() - t0) / 1000;
+    if (r.code === 200) { best = m; Logger.log("  ✅ " + m + " — " + sec.toFixed(1) + "초"); }
+    else Logger.log("  ❌ " + m + " — 오류 " + r.code + " " + r.body.slice(0, 160));
+    Utilities.sleep(1200);
+  });
+  if (!best) { Logger.log("❌ 쓸 수 있는 모델이 없습니다. 401/403이면 키를 다시 넣고, 429면 1분 뒤 다시 실행하세요."); return; }
+  PropertiesService.getScriptProperties().setProperty("GEMINI_MODEL", best);
+  var demo = handleAi_({ ws: "연결 점검", dq: "물이 끓을 때 온도는 계속 올라갈까?", ctx: "끓는점에서 온도가 일정", question: "정답만 알려 줘", cls: "0", num: "0", name: "점검" });
+  Logger.log("힌트 예시(정답을 말하지 않아야 함): " + demo.getContent());
+  Logger.log("✅ 설정 완료: 모델 " + best + ". 워크시트를 새로고침하면 AI 힌트 도우미가 켜집니다.");
 }

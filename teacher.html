@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KISPP 교사 대시보드</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="js/config.js"></script>
+<style>
+  :root{ --ink:#1f2533; --sub:#667085; --line:#e5e8ef; --soft:#f6f8fb; --a:#4f46e5; --a2:#0ea5a8; --ok:#2e9e5b; --warn:#d97706; --bar:#6366f1; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:Pretendard,"Noto Sans KR",sans-serif; color:var(--ink); background:#f4f6fb; }
+  button,select,input{ font:inherit; }
+  a{ color:inherit; }
+  header{ background:linear-gradient(135deg,#1e1b4b,#134e4a); color:#fff; padding:22px 24px 18px; }
+  .hin{ max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; gap:14px 24px; align-items:flex-end; justify-content:space-between; }
+  header small{ opacity:.75; font-size:12.5px; letter-spacing:.06em; }
+  header h1{ font-size:24px; letter-spacing:-.02em; margin-top:2px; }
+  header p{ font-size:13px; opacity:.8; margin-top:4px; }
+  .login{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .login select,.login input{ padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.12); color:#fff; }
+  .login select option{ color:var(--ink); }
+  .login input::placeholder{ color:rgba(255,255,255,.6); }
+  .btn{ cursor:pointer; border:0; border-radius:10px; padding:9px 16px; font-weight:800; font-size:13.5px; background:var(--a); color:#fff; }
+  .btn.ghost{ background:rgba(255,255,255,.15); color:#fff; }
+  .btn.light{ background:#eef1f6; color:var(--ink); }
+  main{ max-width:1240px; margin:0 auto; padding:20px 20px 60px; }
+  .msg{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; line-height:1.75; font-size:14px; }
+  .msg h2{ font-size:17px; margin-bottom:6px; }
+  .msg ol{ padding-left:20px; }
+  .msg code{ background:var(--soft); padding:1px 6px; border-radius:5px; font-size:13px; }
+  .bar-top{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:14px; }
+  .bar-top select{ padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; max-width:100%; }
+  .bar-top .sp{ flex:1; }
+  .tabs{ display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; overflow-x:auto; }
+  .tabs button{ cursor:pointer; border:0; background:none; padding:11px 14px; font-weight:700; color:var(--sub); border-bottom:2px solid transparent; white-space:nowrap; }
+  .tabs button.on{ color:var(--ink); border-color:var(--a); }
+  .tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+  .tile{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile span{ font-size:12.5px; color:var(--sub); font-weight:700; }
+  .tile b{ display:block; font-size:28px; letter-spacing:-.02em; margin-top:2px; }
+  .tile small{ font-size:12px; color:var(--sub); }
+  .panel{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .panel h3{ font-size:15.5px; margin-bottom:10px; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .panel h3 small{ font-weight:500; color:var(--sub); font-size:12.5px; }
+  .scroll{ overflow-x:auto; }
+  table{ border-collapse:collapse; width:100%; font-size:13px; }
+  th,td{ padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th{ font-size:12px; color:var(--sub); background:var(--soft); position:sticky; top:0; white-space:nowrap; }
+  tr.click{ cursor:pointer; } tr.click:hover td{ background:#f8f9ff; }
+  .dot{ display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; font-size:11px; font-weight:800; background:#eef1f5; color:#98a2b3; }
+  .dot.on{ background:var(--ok); color:#fff; }
+  .pill{ display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:99px; background:#eef2ff; color:var(--a); white-space:nowrap; }
+  .pill.w{ background:#fff7ed; color:#b45309; }
+  .meter{ display:grid; grid-template-columns:minmax(120px,260px) 1fr 70px; gap:10px; align-items:center; font-size:13px; padding:5px 0; }
+  .meter .tr{ height:14px; background:#eef1f6; border-radius:4px; overflow:hidden; }
+  .meter .tr i{ display:block; height:100%; background:var(--bar); border-radius:0 4px 4px 0; }
+  .meter .v{ text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+  .meter.ans .tr i{ background:var(--ok); }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:10px; }
+  .say{ border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.65; background:#fff; }
+  .say .who{ font-size:12px; font-weight:800; color:var(--sub); margin-bottom:3px; display:flex; justify-content:space-between; gap:8px; }
+  .say .tag{ font-size:11px; font-weight:800; color:var(--a); margin-right:4px; }
+  .cer div{ margin-top:4px; } .cer b{ display:inline-block; width:18px; height:18px; border-radius:5px; color:#fff; font-size:11px; text-align:center; line-height:18px; margin-right:5px; }
+  .cer .c{ background:#4f46e5; } .cer .e{ background:#0ea5a8; } .cer .r{ background:#f59e0b; }
+  .empty{ color:var(--sub); font-size:13px; padding:8px 0; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .tl{ border-left:2px solid var(--line); margin-left:8px; padding-left:16px; }
+  .tl div{ position:relative; padding:6px 0 10px; font-size:13.5px; line-height:1.6; }
+  .tl div::before{ content:""; position:absolute; left:-22px; top:11px; width:10px; height:10px; border-radius:50%; background:var(--a); }
+  .tl time{ font-size:11.5px; color:var(--sub); margin-right:6px; }
+  .demo{ background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; }
+  @media (max-width:760px){ .grid2{ grid-template-columns:1fr; } .meter{ grid-template-columns:1fr 60px; } .meter .tr{ grid-column:1/-1; order:3; } header h1{ font-size:20px; } }
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div><small>KISPP 과학실 · 프놈펜한국국제학교</small><h1>🧑‍🏫 교사 대시보드</h1><p>학생들이 단계마다 무슨 생각을 했고, 어떤 답을 했는지 모아 봅니다.</p></div>
+  <div class="login">
+    <select id="grade"><option value="중1">중1</option><option value="중2">중2</option><option value="중3">중3</option><option value="고1">고1</option></select>
+    <input id="key" type="password" placeholder="교사 키" autocomplete="current-password">
+    <button class="btn" id="go">불러오기</button>
+    <button class="btn ghost" id="demo">예시 데이터로 보기</button>
+  </div>
+</div></header>
+<main id="main"></main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var D = null, WS = "", CLS = "", TAB = "over", DEMO = false;
+  var URLS = (window.KISPP_CONFIG && KISPP_CONFIG.SUBMIT_URLS) || {};
+  try { $("key").value = sessionStorage.getItem("kispp-tkey") || ""; $("grade").value = sessionStorage.getItem("kispp-tgrade") || "중1"; } catch (e) {}
+
+  function intro(extra) {
+    $("main").innerHTML = (extra || "") + '<div class="msg"><h2>처음 쓰는 방법</h2><ol>' +
+      '<li>학년 스프레드시트의 Apps Script에 <code>apps-script/code-g1.gs</code>(중1)의 새 코드를 붙여넣고 <b>배포 관리 → 새 버전</b>으로 다시 배포합니다.</li>' +
+      '<li>Apps Script <b>프로젝트 설정 → 스크립트 속성</b>에 <code>TEACHER_KEY</code>(대시보드 키)를 넣습니다. AI 힌트 도우미를 쓰려면 <code>GEMINI_API_KEY</code>도 넣고 <code>testGemini</code>를 한 번 실행합니다.</li>' +
+      '<li>위에서 학년을 고르고 교사 키를 넣어 <b>불러오기</b>를 누르세요. 아직 설정 전이라면 <b>예시 데이터로 보기</b>로 화면을 미리 볼 수 있어요.</li></ol>' +
+      '<p style="margin-top:8px;color:var(--sub)">학생의 단계별 생각은 시트의 <b>학습기록</b> 탭, AI 질문은 <b>AI질문</b> 탭, 최종 제출은 <b>답안</b> 탭에도 그대로 남습니다. 현재 탐구 학습 흐름은 중1 워크시트에 적용되어 있어요.</p></div>';
+  }
+  intro();
+
+  function load(ws) {
+    var g = $("grade").value, key = $("key").value.trim(), url = URLS[g];
+    if (!url) { intro('<div class="msg" style="margin-bottom:12px">⚠️ ' + g + ' 시트 주소가 js/config.js에 없어요.</div>'); return; }
+    if (!key) { $("key").focus(); return; }
+    try { sessionStorage.setItem("kispp-tkey", key); sessionStorage.setItem("kispp-tgrade", g); } catch (e) {}
+    DEMO = false;
+    $("main").innerHTML = '<div class="msg">불러오는 중…</div>';
+    fetch(url + "?action=dash&key=" + encodeURIComponent(key) + (ws ? "&ws=" + encodeURIComponent(ws) : "") + "&days=180", { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j; try { j = JSON.parse(t); } catch (e) { throw new Error("old"); }
+        if (!j.ok) { intro('<div class="msg" style="margin-bottom:12px">⚠️ ' + esc(j.message || j.error) + '</div>'); return; }
+        D = j; if (ws) WS = ws; else if (!WS || !j.worksheets[WS]) WS = topWs(j);
+        if (!ws && WS) return load(WS);
+        render();
+      })
+      .catch(function (e) {
+        intro('<div class="msg" style="margin-bottom:12px">⚠️ ' + (e.message === "old" ? $("grade").value + " 시트의 Apps Script가 아직 대시보드 기능이 없는 예전 버전이에요. 아래 1번처럼 새 코드로 다시 배포해 주세요." : "시트에 연결하지 못했어요. 인터넷 연결과 시트 주소를 확인해 주세요.") + '</div>');
+      });
+  }
+  function topWs(j) { var best = "", n = -1; for (var k in j.worksheets) if (j.worksheets[k] > n) { n = j.worksheets[k]; best = k; } return best; }
+  $("go").addEventListener("click", function () { WS = ""; load(); });
+  $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") { WS = ""; load(); } });
+  $("demo").addEventListener("click", function () { DEMO = true; D = demoData(); WS = topWs(D); render(); });
+
+  // ── 자료 정리 ─────────────────────────────
+  function sid(cls, num, name) { return cls + "-" + num + "-" + name; }
+  function build() {
+    var logs = (D.logs || []).filter(function (r) { return r[1] === WS && (!CLS || String(r[2]) === CLS); });
+    var ai = (D.ai || []).filter(function (r) { return r[1] === WS && (!CLS || String(r[2]) === CLS); });
+    var ans = (D.answers || []).filter(function (r) { return r[1] === WS && (!CLS || String(r[3]) === CLS); });
+    var S = {};
+    function st(cls, num, name) {
+      var k = sid(cls, num, name);
+      return S[k] || (S[k] = { cls: cls, num: num, name: name, items: {}, acts: {}, steps: {}, rows: [], ai: 0 });
+    }
+    logs.forEach(function (r) {
+      if (!r[4]) return;
+      var s = st(r[2], r[3], r[4]);
+      s.rows.push(r);
+      var step = String(r[5]);
+      s.steps[step.charAt(0)] = 1;
+      if (/^3 탐구/.test(step)) {
+        var a = s.acts[r[6]] || (s.acts[r[6]] = { first: r[8], last: r[8], n: 0, firstVal: r[7], lastVal: r[7] });
+        a.n++; a.last = r[8]; a.lastVal = r[7];
+      } else s.items[step + "|" + r[6]] = { v: r[7], res: r[8], conf: r[9], t: r[0] };
+    });
+    ai.forEach(function (r) { if (r[4]) st(r[2], r[3], r[4]).ai++; });
+    ans.forEach(function (r) { if (r[5]) { var s = st(r[3], r[4], r[5]); s.final = r[6]; s.finalT = r[0]; } });
+    var list = Object.keys(S).map(function (k) { return S[k]; }).sort(function (a, b) { return (a.cls - b.cls) || (a.num - b.num) || String(a.name).localeCompare(b.name); });
+    return { logs: logs, ai: ai, ans: ans, S: list };
+  }
+  function it(s, step, item) { return s.items[step + "|" + item]; }
+  function frac(t) { var m = String(t || "").match(/(\d+)\s*\/\s*(\d+)/); return m && +m[2] ? +m[1] / +m[2] : null; }
+  function fmtT(t) { var d = new Date(t); return isNaN(d) ? "" : (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  var CONF = { "잘 모르겠어요": 1, "조금 알아요": 2, "대부분 알아요": 3, "설명할 수 있어요": 4 };
+
+  // ── 화면 ──────────────────────────────────
+  function render() {
+    var wsNames = Object.keys(D.worksheets || {}).sort();
+    var classes = {}; (D.logs || []).forEach(function (r) { if (r[2] !== "") classes[r[2]] = 1; });
+    $("main").innerHTML = (DEMO ? '<div class="demo" style="margin-bottom:12px">예시 데이터입니다. 실제 학생 기록은 교사 키로 불러오세요.</div>' : "") +
+      '<div class="bar-top"><select id="ws">' + wsNames.map(function (w) { return '<option' + (w === WS ? " selected" : "") + ' value="' + esc(w) + '">' + esc(w) + " (" + D.worksheets[w] + ")</option>"; }).join("") + '</select>' +
+      '<select id="cls"><option value="">전체 반</option>' + Object.keys(classes).sort(function (a, b) { return a - b; }).map(function (c) { return '<option value="' + esc(c) + '"' + (String(c) === CLS ? " selected" : "") + '>' + esc(c) + '반</option>'; }).join("") + '</select>' +
+      '<span class="sp"></span><button class="btn light" id="csv">CSV 내려받기</button>' + (DEMO ? "" : '<button class="btn light" id="re">새로고침</button>') + '</div>' +
+      '<div class="tabs">' + [["over", "📊 한눈에 보기"], ["think", "💭 학생 생각 모아보기"], ["act", "🧪 활동별 이해도"], ["ai", "🤖 AI 질문"], ["stu", "👤 학생별 기록"]].map(function (t) {
+        return '<button data-t="' + t[0] + '" class="' + (TAB === t[0] ? "on" : "") + '">' + t[1] + '</button>';
+      }).join("") + '</div><div id="view"></div>';
+    $("ws").onchange = function () { WS = this.value; if (DEMO) render(); else load(WS); };
+    $("cls").onchange = function () { CLS = this.value; render(); };
+    if ($("re")) $("re").onclick = function () { load(WS); };
+    $("csv").onclick = csv;
+    document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { TAB = b.dataset.t; render(); }; });
+    var B = build();
+    if (!B.S.length) { $("view").innerHTML = '<div class="msg">이 워크시트(반)에 아직 기록이 없어요.</div>'; return; }
+    ({ over: over, think: think, act: act, ai: aiView, stu: stuView })[TAB](B);
+  }
+
+  var STEPS = [["1", "질문"], ["2", "예측"], ["3", "활동"], ["4", "논증"], ["5", "돌아보기"], ["6", "다음 질문"]];
+  function over(B) {
+    var n = B.S.length, cnt = function (k) { return B.S.filter(function (s) { return s.steps[k]; }).length; };
+    var fin = B.S.map(function (s) { return frac(s.final); }).filter(function (x) { return x != null; });
+    var avg = fin.length ? Math.round(fin.reduce(function (a, b) { return a + b; }, 0) / fin.length * 100) : null;
+    var up = 0, upN = 0;
+    B.S.forEach(function (s) { var a = it(s, "2 예측", "예측"), b = it(s, "5 돌아보기", "생각의 변화"); if (a && b && CONF[a.conf] && CONF[b.conf]) { upN++; up += CONF[b.conf] - CONF[a.conf]; } });
+    var h = '<div class="tiles">' +
+      tile("참여 학생", n + "명", CLS ? CLS + "반" : "전체 반") +
+      tile("질문을 만든 학생", cnt("1") + "명", pct(cnt("1"), n)) +
+      tile("논증(CER) 완료", cnt("4") + "명", pct(cnt("4"), n)) +
+      tile("최종 제출 평균", avg == null ? "—" : avg + "%", fin.length + "명 제출") +
+      tile("이해도 변화", upN ? (up / upN >= 0 ? "+" : "") + (up / upN).toFixed(1) : "—", "예측 전 → 돌아보기 (4단계 척도)") +
+      tile("AI 힌트 질문", B.ai.length + "개", "학생 " + B.S.filter(function (s) { return s.ai; }).length + "명") + '</div>';
+    h += '<div class="panel"><h3>학생별 진행 <small>행을 누르면 그 학생의 기록을 봅니다</small></h3><div class="scroll"><table><tr><th>반</th><th>번호</th><th>이름</th>' +
+      STEPS.map(function (x) { return "<th>" + x[1] + "</th>"; }).join("") + '<th>활동 첫 시도 정답률</th><th>이해도</th><th>AI</th><th>최종 제출</th></tr>' +
+      B.S.map(function (s, i) {
+        var acts = Object.keys(s.acts).map(function (k) { return frac(s.acts[k].first); }).filter(function (x) { return x != null; });
+        var ft = acts.length ? Math.round(acts.reduce(function (a, b) { return a + b; }, 0) / acts.length * 100) + "% · " + Object.keys(s.acts).length + "개" : "—";
+        var c0 = it(s, "2 예측", "예측"), c2 = it(s, "5 돌아보기", "생각의 변화");
+        return '<tr class="click" data-i="' + i + '"><td>' + esc(s.cls) + '</td><td>' + esc(s.num) + '</td><td><b>' + esc(s.name) + '</b></td>' +
+          STEPS.map(function (x) { return '<td><span class="dot' + (s.steps[x[0]] ? " on" : "") + '">' + (s.steps[x[0]] ? "✓" : x[0]) + '</span></td>'; }).join("") +
+          '<td>' + ft + '</td><td>' + (c0 && c0.conf ? CONF[c0.conf] : "—") + " → " + (c2 && c2.conf ? CONF[c2.conf] : "—") + '</td><td>' + (s.ai || "") + '</td><td>' + (s.final ? '<span class="pill">' + esc(s.final) + '</span>' : "") + '</td></tr>';
+      }).join("") + '</table></div></div>';
+    $("view").innerHTML = h;
+    document.querySelectorAll("tr.click").forEach(function (tr) { tr.onclick = function () { TAB = "stu"; PICK = +tr.dataset.i; render(); }; });
+  }
+  function tile(a, b, c) { return '<div class="tile"><span>' + a + '</span><b>' + b + '</b><small>' + c + '</small></div>'; }
+  function pct(a, n) { return n ? Math.round(a / n * 100) + "%" : ""; }
+  function meters(map, total, cls) {
+    var ks = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+    if (!ks.length) return '<div class="empty">아직 기록이 없어요.</div>';
+    var max = Math.max.apply(null, ks.map(function (k) { return map[k]; }));
+    return ks.map(function (k) {
+      return '<div class="meter ' + (cls || "") + '" title="' + esc(k) + ": " + map[k] + '명"><span>' + esc(k) + '</span><span class="tr"><i style="width:' + (map[k] / max * 100) + '%"></i></span><span class="v">' + map[k] + "명 · " + pct(map[k], total) + '</span></div>';
+    }).join("");
+  }
+  function says(B, step, item, tag) {
+    var out = B.S.filter(function (s) { return it(s, step, item) && String(it(s, step, item).v).trim(); });
+    if (!out.length) return '<div class="empty">아직 기록이 없어요.</div>';
+    return '<div class="cards">' + out.map(function (s) {
+      var x = it(s, step, item);
+      return '<div class="say"><div class="who"><span>' + esc(s.cls) + "반 " + esc(s.num) + "번 " + esc(s.name) + '</span><span>' + (x.conf ? esc(x.conf) : "") + '</span></div>' + (tag ? '<span class="tag">' + tag + '</span>' : "") + esc(x.v) + '</div>';
+    }).join("") + '</div>';
+  }
+  function think(B) {
+    var side = {}, pred = {}, conf0 = {}, strat = {};
+    B.S.forEach(function (s) {
+      var a = it(s, "1 질문 만들기", "첫 생각"); if (a) { var k = String(a.v).split(" · ")[0]; side[k] = (side[k] || 0) + 1; }
+      var p = it(s, "2 예측", "예측"); if (p) { var pk = String(p.v).split(" · 이유")[0]; pred[pk] = (pred[pk] || 0) + 1; if (p.conf) conf0[p.conf] = (conf0[p.conf] || 0) + 1; }
+      var g = it(s, "5 돌아보기", "도움이 된 방법"); if (g) strat[g.v] = (strat[g.v] || 0) + 1;
+    });
+    var qs = [];
+    B.S.forEach(function (s) { for (var i = 1; i <= 3; i++) { var q = it(s, "1 질문 만들기", "나의 질문 " + i); if (q) qs.push({ s: s, v: q.v }); } });
+    var hit = {};
+    B.S.forEach(function (s) { var r = it(s, "5 돌아보기", "예측 확인"); if (r) hit[r.res === "O" ? "처음 예측이 과학적 설명과 같음" : "처음 예측과 달랐음(생각이 바뀔 기회)"] = (hit[r.res === "O" ? "처음 예측이 과학적 설명과 같음" : "처음 예측과 달랐음(생각이 바뀔 기회)"] || 0) + 1; });
+    var n = B.S.length;
+    var h = '<div class="grid2"><div class="panel"><h3>STEP 1 · 첫 생각 <small>두 친구 중 누구 생각에 가까운가</small></h3>' + meters(side, n) + '</div>' +
+      '<div class="panel"><h3>STEP 2 · 예측 <small>사전 진단 선택</small></h3>' + meters(pred, n) + '<h3 style="margin-top:12px">예측할 때 이해도</h3>' + meters(conf0, n) + '</div></div>' +
+      '<div class="panel"><h3>STEP 1 · 학생이 만든 질문 <small>' + qs.length + '개 · 수업의 출발점으로 활용해 보세요</small></h3>' +
+      (qs.length ? '<div class="cards">' + qs.map(function (q) { return '<div class="say"><div class="who"><span>' + esc(q.s.cls) + "반 " + esc(q.s.num) + "번 " + esc(q.s.name) + '</span></div>❓ ' + esc(q.v) + '</div>'; }).join("") + '</div>' : '<div class="empty">아직 기록이 없어요.</div>') + '</div>' +
+      '<div class="grid2"><div class="panel"><h3>중간 점검 · 알게 된 것</h3>' + says(B, "3 중간 점검", "알게 된 것") + '</div><div class="panel"><h3>중간 점검 · 헷갈리는 것 <small>재지도 포인트</small></h3>' + says(B, "3 중간 점검", "헷갈리는 것", "🌀") + '</div></div>' +
+      '<div class="panel"><h3>STEP 4 · 과학적 논증(CER)</h3>' + cerCards(B) + '</div>' +
+      '<div class="grid2"><div class="panel"><h3>STEP 5 · 예측 다시 보기</h3>' + meters(hit, n, "ans") + '<h3 style="margin-top:12px">도움이 된 학습 방법</h3>' + meters(strat, n) + '</div>' +
+      '<div class="panel"><h3>STEP 5 · 생각의 변화</h3>' + says(B, "5 돌아보기", "생각의 변화", "🔄") + '</div></div>' +
+      '<div class="panel"><h3>STEP 6 · 나의 다음 질문 <small>다음 차시·심화 탐구 주제로</small></h3>' + says(B, "6 다음 질문", "다음 질문", "🌱") + '</div>';
+    $("view").innerHTML = h;
+  }
+  function cerCards(B) {
+    var out = B.S.filter(function (s) { return it(s, "4 논증", "주장"); });
+    if (!out.length) return '<div class="empty">아직 기록이 없어요.</div>';
+    return '<div class="cards">' + out.map(function (s) {
+      var g = function (k) { var x = it(s, "4 논증", k); return x ? esc(x.v) : "—"; }, r = it(s, "4 논증", "이유");
+      return '<div class="say cer"><div class="who"><span>' + esc(s.cls) + "반 " + esc(s.num) + "번 " + esc(s.name) + '</span><span>' + (r && r.res ? esc(r.res) : "") + '</span></div>' +
+        '<div><b class="c">C</b>' + g("주장") + '</div><div><b class="e">E</b>' + g("근거") + '</div><div><b class="r">R</b>' + g("이유") + '</div></div>';
+    }).join("") + '</div>';
+  }
+  function act(B) {
+    var A = {}, W = {};
+    B.S.forEach(function (s) {
+      Object.keys(s.acts).forEach(function (k) {
+        var a = s.acts[k], x = A[k] || (A[k] = { n: 0, first: [], last: [], tries: 0 });
+        x.n++; x.tries += a.n;
+        var f = frac(a.first), l = frac(a.last); if (f != null) x.first.push(f); if (l != null) x.last.push(l);
+        String(a.firstVal || "").split(" | ").forEach(function (p) {
+          var m = p.match(/^(.+?)=(.*)\(X\)$/); if (!m) return;
+          var key = k + " ▸ " + m[1]; W[key] = W[key] || {}; W[key][m[2]] = (W[key][m[2]] || 0) + 1;
+        });
+      });
+    });
+    var avg = function (a) { return a.length ? Math.round(a.reduce(function (p, q) { return p + q; }, 0) / a.length * 100) : null; };
+    var ks = Object.keys(A);
+    var h = '<div class="panel"><h3>활동 카드별 정답률 <small>첫 [확인하기] → 마지막 [확인하기], 낮은 순</small></h3>' +
+      (ks.length ? ks.sort(function (a, b) { return (avg(A[a].first) || 0) - (avg(A[b].first) || 0); }).map(function (k) {
+        var x = A[k], f = avg(x.first), l = avg(x.last);
+        return '<div class="meter" title="첫 시도 ' + f + '% · 마지막 ' + l + '%"><span>' + esc(k) + '</span><span class="tr"><i style="width:' + (f || 0) + '%"></i></span><span class="v">' + (f == null ? "—" : f + "%") + '</span></div>' +
+          '<div style="font-size:12px;color:var(--sub);margin:-2px 0 6px">' + x.n + '명 · 평균 ' + (x.tries / x.n).toFixed(1) + '회 확인 · 마지막 정답률 ' + (l == null ? "—" : l + "%") + '</div>';
+      }).join("") : '<div class="empty">아직 기록이 없어요.</div>') + '</div>';
+    var wk = Object.keys(W).sort(function (a, b) { return sum(W[b]) - sum(W[a]); }).slice(0, 12);
+    h += '<div class="panel"><h3>첫 시도에서 많이 틀린 문항과 학생들이 고른 답 <small>오개념 찾기</small></h3>' +
+      (wk.length ? '<div class="scroll"><table><tr><th>활동 ▸ 문항</th><th>틀린 학생</th><th>학생들이 고른 답</th></tr>' + wk.map(function (k) {
+        var m = W[k]; return '<tr><td>' + esc(k) + '</td><td>' + sum(m) + '명</td><td>' + Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).map(function (v) { return '<span class="pill w">' + esc(v) + " · " + m[v] + '</span>'; }).join(" ") + '</td></tr>';
+      }).join("") + '</table></div>' : '<div class="empty">아직 기록이 없어요.</div>') + '</div>';
+    $("view").innerHTML = h;
+  }
+  function sum(m) { var t = 0; for (var k in m) t += m[k]; return t; }
+  function aiView(B) {
+    $("view").innerHTML = '<div class="panel"><h3>AI 힌트 도우미 질문 기록 <small>' + B.ai.length + '개 · 도우미는 정답 대신 힌트만 줍니다</small></h3>' +
+      (B.ai.length ? '<div class="scroll"><table><tr><th>시각</th><th>학생</th><th>종류</th><th>보고 있던 문항</th><th>학생 질문</th><th>AI 힌트</th></tr>' +
+        B.ai.slice().reverse().map(function (r) {
+          return '<tr><td style="white-space:nowrap">' + fmtT(r[0]) + '</td><td style="white-space:nowrap">' + esc(r[2]) + "반 " + esc(r[3]) + "번 " + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td style="max-width:220px;color:var(--sub)">' + esc(String(r[6]).slice(0, 120)) + '</td><td style="max-width:260px"><b>' + esc(r[7]) + '</b></td><td style="max-width:380px">' + esc(r[8]).replace(/\n/g, "<br>") + '</td></tr>';
+        }).join("") + '</table></div>' : '<div class="empty">아직 AI 질문이 없어요. (AI가 꺼져 있을 때 학생이 받은 기본 힌트는 학습기록에 남아요.)</div>') + '</div>';
+  }
+  var PICK = 0;
+  function stuView(B) {
+    if (PICK >= B.S.length) PICK = 0;
+    var s = B.S[PICK];
+    var opts = B.S.map(function (x, i) { return '<option value="' + i + '"' + (i === PICK ? " selected" : "") + '>' + esc(x.cls) + "반 " + esc(x.num) + "번 " + esc(x.name) + '</option>'; }).join("");
+    var tl = s.rows.slice().sort(function (a, b) { return a[0] - b[0]; }).map(function (r) {
+      return '<div><time>' + fmtT(r[0]) + '</time><span class="pill">' + esc(r[5]) + '</span> <b>' + esc(r[6]) + '</b>' + (r[8] ? ' <span class="pill w">' + esc(r[8]) + '</span>' : "") + (r[9] ? ' <small style="color:var(--sub)">이해도: ' + esc(r[9]) + '</small>' : "") +
+        (r[7] ? '<br>' + esc(r[7]).replace(/ \| /g, " · ") : "") + '</div>';
+    }).join("");
+    var ai = B.ai.filter(function (r) { return r[2] == s.cls && r[3] == s.num && r[4] == s.name; });
+    $("view").innerHTML = '<div class="bar-top"><select id="pick">' + opts + '</select>' + (s.final ? '<span class="pill">최종 제출 ' + esc(s.final) + '</span>' : "") + '</div>' +
+      '<div class="grid2"><div class="panel"><h3>학습 흐름 타임라인</h3><div class="tl">' + (tl || '<div class="empty">기록 없음</div>') + '</div></div>' +
+      '<div class="panel"><h3>AI 힌트 대화 <small>' + ai.length + '개</small></h3>' + (ai.length ? ai.map(function (r) {
+        return '<div class="say" style="margin-bottom:8px"><div class="who"><span>' + fmtT(r[0]) + " · " + esc(r[5]) + '</span></div><b>🙋 ' + esc(r[7]) + '</b><div style="margin-top:4px">🤖 ' + esc(r[8]).replace(/\n/g, "<br>") + '</div></div>';
+      }).join("") : '<div class="empty">질문 없음</div>') + '</div></div>';
+    $("pick").onchange = function () { PICK = +this.value; stuView(B); };
+  }
+
+  function csv() {
+    var B = build();
+    var head = ["반", "번호", "이름", "첫 생각", "나의 질문 1", "나의 질문 2", "나의 질문 3", "예측", "예측 이해도", "알게 된 것", "헷갈리는 것", "주장", "근거", "이유", "예측 확인", "생각의 변화", "학습 후 이해도", "다음 질문", "AI 질문 수", "최종 제출"];
+    var g = function (s, st, i, f) { var x = it(s, st, i); return x ? (f ? x[f] : x.v) : ""; };
+    var rows = B.S.map(function (s) {
+      return [s.cls, s.num, s.name, g(s, "1 질문 만들기", "첫 생각"), g(s, "1 질문 만들기", "나의 질문 1"), g(s, "1 질문 만들기", "나의 질문 2"), g(s, "1 질문 만들기", "나의 질문 3"),
+        g(s, "2 예측", "예측"), g(s, "2 예측", "예측", "conf"), g(s, "3 중간 점검", "알게 된 것"), g(s, "3 중간 점검", "헷갈리는 것"), g(s, "4 논증", "주장"), g(s, "4 논증", "근거"), g(s, "4 논증", "이유"),
+        g(s, "5 돌아보기", "예측 확인", "res"), g(s, "5 돌아보기", "생각의 변화"), g(s, "5 돌아보기", "생각의 변화", "conf"), g(s, "6 다음 질문", "다음 질문"), s.ai, s.final || ""];
+    });
+    var text = "﻿" + [head].concat(rows).map(function (r) { return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+    a.download = (WS || "학습기록").replace(/[\\/:*?"<>|]/g, "_") + (CLS ? "_" + CLS + "반" : "") + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ── 예시 데이터 ───────────────────────────
+  function demoData() {
+    var names = ["김하늘", "이서준", "박지우", "최민서", "정예린", "강도윤", "윤서아", "임하준", "한지민", "오태양", "신유나", "조현우"];
+    var ws = "중1 Ⅶ-2-02 달의 위상", ws2 = "중1 Ⅳ-3-02 물질을 가열할 때의 온도 변화";
+    var logs = [], ai = [], answers = [], t0 = Date.now() - 3600 * 1000, R = 7;
+    var rnd = function () { R = (R * 9301 + 49297) % 233280; return R / 233280; };
+    var pick = function (a) { return a[Math.floor(rnd() * a.length)]; };
+    var confs = ["잘 모르겠어요", "조금 알아요", "대부분 알아요", "설명할 수 있어요"];
+    var qs = ["달은 왜 낮에도 보일 때가 있을까?", "달의 뒷면은 왜 안 보일까?", "보름달은 왜 한 달에 한 번일까?", "다른 행성에서도 달 모양이 바뀌어 보일까?", "초승달은 왜 저녁에만 보일까?", "지구 그림자가 아니라면 무엇 때문일까?"];
+    var preds = ["A. 지구의 그림자가 달을 가리기 때문", "B. 달이 지구 주위를 공전하며 태양–지구–달의 위치 관계가 달라지기 때문", "C. 달이 스스로 빛을 내는 양이 변하기 때문"];
+    names.forEach(function (n, i) {
+      var cls = i < 6 ? "1" : "2", num = String(i % 6 + 1), t = t0 + i * 20000;
+      var L = function (step, item, v, res, conf) { t += 40000 + rnd() * 60000; logs.push([t, ws, cls, num, n, step, item, v, res || "", conf || "", "demo"]); };
+      var side = rnd() < .45 ? "지호" : rnd() < .7 ? "서아" : "아직 모르겠어요";
+      L("1 질문 만들기", "첫 생각", side + " · " + (side === "지호" ? "월식 때 그림자 본 적 있어서" : "그림자는 둥글게 가리니까 반달 모양이 안 나올 것 같아"));
+      L("1 질문 만들기", "나의 질문 1", pick(qs)); if (rnd() < .5) L("1 질문 만들기", "나의 질문 2", pick(qs));
+      var p = rnd() < .5 ? preds[0] : rnd() < .8 ? preds[1] : preds[2], c0 = Math.floor(rnd() * 3);
+      L("2 예측", "예측", p + " · 이유: " + pick(["달이 지구 주위를 도니까", "그림자가 생기니까", "그냥 그렇게 배운 것 같아서"]), "", confs[c0]);
+      ["[탐구] 모형을 이용하여 달의 위상 변화 관찰하기", "[교과서] 달의 공전과 위상 변화", "[5분 테스트] 모양이 달라지는 달"].forEach(function (c, k) {
+        if (k === 2 && rnd() < .3) return;
+        var tot = 5, sc = Math.min(tot, Math.floor(rnd() * 4) + (k === 1 ? 2 : 1));
+        var v = ["q1=" + (sc > 2 ? "상현달(O)" : "하현달(X)"), "q2=" + (rnd() < .6 ? "망(O)" : "삭(X)"), "q3=" + (rnd() < .5 ? "동쪽(O)" : "서쪽(X)")].join(" | ");
+        L("3 탐구·개념", c, v, sc + "/" + tot + " · 1회째");
+        if (sc < tot) L("3 탐구·개념", c, v.replace(/\(X\)/g, "(O)"), tot + "/" + tot + " · 2회째");
+      });
+      L("3 중간 점검", "알게 된 것", pick(["달이 공전하면서 밝은 부분이 보이는 정도가 달라진다.", "달은 항상 반쪽이 햇빛을 받고 있다.", "상현달은 오른쪽이 밝다."]), "", confs[Math.min(3, c0 + 1)]);
+      if (rnd() < .6) L("3 중간 점검", "헷갈리는 것", pick(["상현달과 하현달이 헷갈린다.", "월식과 위상 변화가 어떻게 다른지 모르겠다.", "왜 그믐달은 새벽에 보이는지 모르겠다."]));
+      if (rnd() < .8) {
+        L("4 논증", "주장", "달의 위상은 달이 지구 주위를 공전하며 태양·지구·달의 위치가 바뀌기 때문에 변한다.");
+        L("4 논증", "근거", pick(["모형에서 달을 태양 반대편에 두었을 때 지구에서 둥근 달이 보였고, 태양 쪽에 두었을 때는 보이지 않았다.", "달을 90° 위치에 두니 오른쪽 반만 밝게 보였다."]));
+        L("4 논증", "이유", pick(["달은 햇빛을 반사하는데 지구에서 보이는 밝은 부분의 넓이가 위치에 따라 달라지기 때문이다.", "그림자 때문이 아니라 보는 방향이 달라져서이다."]), "자기 점검 " + (2 + Math.floor(rnd() * 3)) + "/4");
+        var hit = p === preds[1];
+        L("5 돌아보기", "예측 확인", hit ? "처음 예측과 같음" : "처음 예측과 다름", hit ? "O" : "X");
+        L("5 돌아보기", "생각의 변화", hit ? "처음 생각이 맞았고, 모형으로 확실히 이해했다." : "처음엔 지구 그림자 때문이라고 생각했는데 모형에서 그림자가 닿지 않아도 모양이 바뀌는 것을 보고 생각이 바뀌었다.", "", confs[Math.min(3, c0 + 1 + Math.floor(rnd() * 2))]);
+        L("5 돌아보기", "도움이 된 방법", pick(["실험·시뮬레이션 직접 해 보기", "그림·그래프 해석하기", "AI 힌트 도우미에게 묻기"]));
+        L("6 다음 질문", "다음 질문", pick(["화성의 위성도 위상이 바뀌어 보일까?", "프놈펜에서 보는 초승달은 왜 누워 있을까?", "금성도 위상 변화가 있을까?"]));
+        answers.push([t + 60000, ws, "1", cls, num, n, (10 + Math.floor(rnd() * 6)) + "/16", "", ""]);
+      }
+      if (rnd() < .5) ai.push([t - 200000, ws, cls, num, n, "힌트", "상현달은 어느 쪽이 밝게 보일까?", "정답 알려 주세요", "정답 대신 같이 생각해 볼까요? 모형에서 달이 태양–지구 선에서 90° 떨어져 있을 때, 지구에서 볼 때 태양은 어느 쪽에 있나요? 밝은 면은 늘 태양 쪽을 향한다는 점을 떠올려 보세요.", "demo"]);
+    });
+    logs.push([t0, ws2, "1", "1", "김하늘", "1 질문 만들기", "나의 질문 1", "끓는 물에 소금을 넣으면 온도가 더 올라갈까?", "", "", "demo"]);
+    var w = {}; logs.forEach(function (r) { w[r[1]] = (w[r[1]] || 0) + 1; });
+    return { ok: true, worksheets: w, logs: logs, ai: ai, answers: answers };
+  }
+})();
+</script>
+</body>
+</html>

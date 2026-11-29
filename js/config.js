@@ -42,5 +42,7 @@ window.KISPP_CONFIG = {
   var tab = (m && TABS[m[1]]) || "기타";
   var base = (c.SUBMIT_URLS && c.SUBMIT_URLS[tab]) || c.SUBMIT_URL || "";
   c.GRADE_TAB = tab;
+  // 학습 기록·AI 힌트 도우미(js/inquiry-kit.js)는 이 학년 시트 주소로만 보냅니다(다른 학년 시트로 새지 않게).
+  c.LMS_URL = base;
   c.SUBMIT_URL = base ? base + (base.indexOf("?") < 0 ? "?" : "&") + "tab=" + encodeURIComponent(tab) : "";
 })(window.KISPP_CONFIG);

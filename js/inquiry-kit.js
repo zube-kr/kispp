@@ -92,7 +92,8 @@
     var d = state.done || {};
     document.querySelectorAll(".iq-rail a[data-step]").forEach(function (a) {
       var id = a.dataset.step;
-      var ok = id === "iq-act" ? actProgress().done >= Math.max(1, Math.ceil(actProgress().total * 0.6)) : !!d[id];
+      var pr = actProgress();
+      var ok = id === "iq-act" ? (pr.total ? pr.done >= Math.max(1, Math.ceil(pr.total * 0.6)) : !!(d["iq-mid"] || d["iq-s4"])) : !!d[id];
       a.classList.toggle("ok", ok);
     });
     var p = actProgress(), lab = document.querySelector('.iq-rail a[data-step="iq-act"] span');
@@ -108,7 +109,7 @@
     return { total: cs.length, done: cs.filter(function (c) { return d[cardName(c)]; }).length };
   }
   function cardName(sec) {
-    var t = sec.querySelector(".card-title");
+    var t = sec.querySelector(".card-title") || sec.querySelector("h2, h3");
     if (!t) return "활동";
     t = t.cloneNode(true);
     t.querySelectorAll(".pg").forEach(function (b) { b.remove(); });
@@ -281,6 +282,7 @@
       '<div class="iq-q"><div class="iq-qt">📏 지금 나의 이해 정도</div>' + conf("conf1", state.conf1) + '</div>');
     saveRow(c, "점검 기록하기", function (msg) {
       if (!(state["IQ_알게된것"] || "").trim() && !(state["IQ_헷갈림"] || "").trim()) { msg.textContent = "한 칸 이상 적어 주세요."; return false; }
+      done("iq-mid");
       log("3 중간 점검", "알게 된 것", state["IQ_알게된것"] || "", { conf: confLabel(state.conf1) });
       if ((state["IQ_헷갈림"] || "").trim()) log("3 중간 점검", "헷갈리는 것", state["IQ_헷갈림"]);
     });
@@ -545,30 +547,39 @@
   function start() {
     if (EMBED) return;
     if (window.WS) WS.hintFirst = true;
-    var wrap = document.querySelector(".wrap");
-    if (!wrap) return;
+    // 워크시트 본문 상자: ws-kit 워크시트는 .wrap, 다른 형식은 main 이나 body
+    var wrap = document.querySelector(".wrap") || document.querySelector("main") || document.body;
     aiPanel();
     hintButtons();
     wireActivity();
     if (PART || !DATA) { checkServer(); return; }
     document.body.classList.add("iq-on");
-    var hero = wrap.querySelector(".lb-hero") || wrap.querySelector(".kispp-back");
+    var kids = function (sel) { return Array.prototype.filter.call(wrap.querySelectorAll(sel), function (x) { return x.parentNode === wrap; }); };
+    var hero = wrap.querySelector(".lb-hero") || kids("header")[0] || kids(".kispp-back")[0] || null;
     var r = rail(), lb = linkBar(), s1 = step1(), s2 = step2();
-    hero.after(r); r.after(lb); lb.after(s1); s1.after(s2);
-    // 기존 활동 카드의 첫 카드에 '탐구·개념' 표지
+    if (hero) hero.after(r); else wrap.insertBefore(r, wrap.firstChild);
+    r.after(lb); lb.after(s1); s1.after(s2);
+    // 기존 활동: [확인하기]가 있는 카드(ws-kit), 없으면 본문의 구간(section)들
     var acts = actCards();
-    if (acts[0]) { acts[0].id = acts[0].id || "iq-act"; if (acts[0].id !== "iq-act") { var a = el("div"); a.id = "iq-act"; acts[0].before(a); } }
-    var actHead = el("div", "iq-divider", '<span>STEP 3</span><b>탐구·개념 활동</b><small>각 활동 끝의 [확인하기]로 스스로 점검해요. 처음 틀리면 힌트가, 한 번 더 확인하면 해설이 열려요.</small>');
-    (document.getElementById("iq-act") || acts[0]).before(actHead);
-    // 중간 점검: '스스로 확인하기·5분 테스트' 카드 앞(없으면 활동의 2/3 지점)
-    var anchor = acts.find(function (s) { return /스스로 확인|5분 테스트|결과 정리/.test(cardName(s)); }) || acts[Math.max(1, Math.round(acts.length * 0.66))] || null;
-    var sub = document.querySelector('section.card[data-part="submit"]');
+    var secs = acts.length ? acts : kids("section").filter(function (x) { return !x.classList.contains("iq-card") && x.dataset.part !== "submit"; });
+    var subs = wrap.querySelectorAll('[data-part="submit"]');
+    var sub = subs.length ? subs[subs.length - 1] : null;
     if (sub) sub.id = sub.id || "iq-submit";
+    var first = secs.find(function (x) { return x.compareDocumentPosition(s2) & Node.DOCUMENT_POSITION_PRECEDING; }) || secs[0];
+    var actHead = el("div", "iq-divider", '<span>STEP 3</span><b>탐구·개념 활동</b><small>' + (acts.length
+      ? "각 활동 끝의 [확인하기]로 스스로 점검해요. 처음 틀리면 힌트가, 한 번 더 확인하면 해설이 열려요."
+      : "아래 활동을 차례로 해 보고, 막히면 🤖 AI 힌트 도우미에게 물어보세요.") + '</small>');
+    actHead.id = "iq-act";
+    if (first) first.before(actHead); else s2.after(actHead);
+    // 중간 점검: '스스로 확인하기·5분 테스트·스스로 점검·확인 문제' 앞(없으면 활동의 2/3 지점)
+    var later = secs.slice(1);
+    var anchor = later.find(function (x) { return /스스로 확인|5분 테스트|결과 정리|스스로 점검|확인 문제|문제 풀이|워크시트/.test(cardName(x)); }) ||
+      later.find(function (x) { return /quiz/.test(x.dataset.part || ""); }) || secs[Math.max(1, Math.round(secs.length * 0.66))] || null;
     if (anchor) anchor.before(midCheck());
     var s4 = step4(), s5 = step5(), s6 = step6();
     var endHead = el("div", "iq-divider", '<span>마무리</span><b>설명하고 돌아보기</b><small>배운 것을 내 말로 설명하고, 생각의 변화를 기록해요.</small>');
-    if (sub) { sub.before(endHead); sub.before(s4); sub.before(s5); sub.before(s6); }
-    else { wrap.appendChild(endHead); wrap.appendChild(s4); wrap.appendChild(s5); wrap.appendChild(s6); }
+    var endAt = sub || kids("footer")[0] || null;
+    [endHead, s4, s5, s6].forEach(function (x) { if (endAt) endAt.before(x); else wrap.appendChild(x); });
     document.querySelectorAll(".iq-card").forEach(function (c) { wireConf(c); keep(c); });
     document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#iq-s1, #iq-s2")) document.dispatchEvent(new Event("iq:changed")); });
     document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#iq-s1 .iq-pick, #iq-s2 .iq-pick")) setTimeout(function () { document.dispatchEvent(new Event("iq:changed")); }, 0); });

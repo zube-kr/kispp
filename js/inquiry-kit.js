@@ -122,7 +122,7 @@
     var s = student();
     var b = el("div", "iq-link");
     b.innerHTML = '<div class="iq-link-t"><b>🔗 내 학습 기록 연결</b><span id="iq-link-st"></span></div>' +
-      '<div class="iq-link-f"><label>학년<input value="' + esc(GRADE_NO) + '" disabled></label>' +
+      '<div class="iq-link-f"><label>학년<input value="' + esc(CFG.GRADE_TAB && CFG.GRADE_TAB !== "기타" ? CFG.GRADE_TAB : GRADE_NO) + '" disabled></label>' +
       '<label>반<input id="iq-cls" inputmode="numeric" maxlength="2" value="' + esc(s.cls || "") + '"></label>' +
       '<label>번호<input id="iq-num" inputmode="numeric" maxlength="2" value="' + esc(s.num || "") + '"></label>' +
       '<label class="nm">이름<input id="iq-name" maxlength="10" value="' + esc(s.name || "") + '"></label>' +

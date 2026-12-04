@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질문탐구 PPT 초안 만들기</title>
+<style>
+  :root { --ink:#1f2a44; --mute:#6b7280; --line:#e6dfd0; --card:#fbf8f1; --gold:#dea32f; --bg:#f4f1ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.5; }
+  header { background:#1f2a44; color:#fff; padding:14px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; position:sticky; top:0; z-index:10; }
+  header h1 { margin:0; font-size:19px; }
+  header .sub { font-size:13px; color:#cbd2e4; flex:1; min-width:200px; }
+  .btn { border:0; border-radius:10px; padding:10px 16px; font:inherit; font-weight:700; cursor:pointer; background:#ece7da; color:var(--ink); }
+  .btn.primary { background:var(--gold); color:#2a1f05; font-size:15px; }
+  .btn.ghost { background:rgba(255,255,255,.12); color:#fff; font-weight:600; font-size:13px; padding:8px 12px; }
+  .btn:hover { filter:brightness(.96); }
+  main { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:22px; padding:20px; max-width:1500px; margin:0 auto; }
+  @media (max-width:980px){ main { grid-template-columns:1fr; } }
+  .sec { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+  .sec h2 { margin:0 0 4px; font-size:16px; }
+  .sec .desc { margin:0 0 10px; color:var(--mute); font-size:13px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px){ .grid2 { grid-template-columns:1fr; } }
+  label { display:block; font-size:13px; font-weight:700; margin:8px 0 4px; }
+  label small { font-weight:400; color:var(--mute); }
+  input[type=text], textarea, select { width:100%; border:1px solid #d9d2c1; border-radius:9px; padding:9px 11px; font:inherit; background:var(--card); color:var(--ink); }
+  textarea { min-height:74px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--gold); background:#fff; }
+  .themes { display:flex; gap:8px; flex-wrap:wrap; }
+  .themes button { border:2px solid transparent; border-radius:20px; padding:6px 14px; font:inherit; font-size:13px; cursor:pointer; color:#fff; font-weight:700; }
+  .themes button.on { border-color:#000; box-shadow:0 0 0 2px #fff inset; }
+  .right { position:sticky; top:84px; align-self:start; max-height:calc(100vh - 100px); overflow:auto; padding-right:4px; }
+  @media (max-width:980px){ .right { position:static; max-height:none; } }
+  .right h2 { font-size:15px; margin:0 0 8px; }
+  .slot { margin-bottom:12px; }
+  .slot .cap { font-size:12px; color:var(--mute); margin-bottom:3px; }
+  .wrap { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid var(--line); border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.08); background:#fff; }
+  .sl { position:absolute; left:0; top:0; width:960px; height:540px; transform-origin:0 0; overflow:hidden; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .sl > div { position:absolute; }
+  .sl .lines > div { margin-bottom:5.3px; }
+  .note { font-size:12px; color:var(--mute); margin:6px 0 0; }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#1f2a44; color:#fff; padding:10px 18px; border-radius:20px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:50; }
+  #toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 질문탐구 PPT 초안 만들기</h1>
+  <div class="sub">질문 구성 시트를 채우면 오른쪽에 슬라이드가 바로 만들어져요 · 입력 내용은 이 기기에 자동 저장됩니다</div>
+  <button class="btn ghost" id="bSample">예시 채우기</button>
+  <button class="btn ghost" id="bReset">비우기</button>
+  <button class="btn primary" id="bPptx">📥 PPT 내려받기 (.pptx)</button>
+</header>
+
+<main>
+  <div id="form">
+    <div class="sec">
+      <h2>표지 · 기본 정보</h2>
+      <div class="grid2">
+        <div><label>대회·발표 제목</label><input type="text" id="f_title" placeholder="예) 질문탐구 한마당"></div>
+        <div><label>관심어(주제) <small>표지 부제목</small></label><input type="text" id="f_topic" placeholder="예) 곰팡이"></div>
+        <div><label>학교</label><input type="text" id="f_school" placeholder="예) 프놈펜한국국제학교"></div>
+        <div><label>팀 이름</label><input type="text" id="f_team"></div>
+      </div>
+      <label>팀원 <small>(쉼표로 구분)</small></label><input type="text" id="f_members" placeholder="예) 김하나, 이둘, 박셋">
+      <label>디자인 색상</label>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <div class="sec">
+      <h2>② 생성 — 1차 생성 질문</h2>
+      <p class="desc">관심어에서 떠올린 질문을 <b>한 줄에 하나씩</b> 적어요. (Enter로 줄 바꿈)</p>
+      <label>팀 질문 <small id="cnt_gen"></small></label><textarea id="f_gen" rows="6"></textarea>
+      <label>질문 생성의 과정이나 이유</label><textarea id="f_genWhy"></textarea>
+    </div>
+
+    <div class="sec">
+      <h2>③ 선정 — 탐구 질문 2개</h2>
+      <p class="desc">1차 질문 중 탐구할 질문 2개를 골라요.</p>
+      <div class="grid2">
+        <div><label>탐구 질문 1</label><textarea id="f_q1" rows="3"></textarea></div>
+        <div><label>탐구 질문 2</label><textarea id="f_q2" rows="3"></textarea></div>
+      </div>
+      <label>선정 이유 및 과정</label><textarea id="f_selWhy"></textarea>
+    </div>
+
+    <div class="sec">
+      <h2>④ 탐구 — 질문 1</h2>
+      <p class="desc">제목에는 위에서 정한 ‘탐구 질문 1’이 자동으로 들어가요. 줄마다 항목 하나로 정리돼요.</p>
+      <div class="grid2">
+        <div><label>질문 해결을 위한 과정 <small>(조사·실험·자료)</small></label><textarea id="f_p1" rows="5"></textarea></div>
+        <div><label>잠정적인 답 <small>(알아낸 것)</small></label><textarea id="f_a1" rows="5"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>⑤ 탐구 — 질문 2</h2>
+      <div class="grid2">
+        <div><label>질문 해결을 위한 과정</label><textarea id="f_p2" rows="5"></textarea></div>
+        <div><label>잠정적인 답</label><textarea id="f_a2" rows="5"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>⑥ 이어진 질문</h2>
+      <p class="desc">탐구 과정에서 새로 생긴 질문을 한 줄에 하나씩 적어요.</p>
+      <textarea id="f_next" rows="4"></textarea>
+    </div>
+
+    <div class="sec">
+      <h2>⑦ 출처 · 앱 사용</h2>
+      <div class="grid2">
+        <div><label>참고 자료 <small>(한 줄에 하나)</small></label><textarea id="f_refs" rows="5" placeholder="예) 교과서 2단원 p.45&#10;국립생물자원관 누리집"></textarea></div>
+        <div><label>사용한 앱과 사용한 부분 <small>(없으면 비워요)</small></label><textarea id="f_apps" rows="5" placeholder="예) 뤼튼 — 탐구 질문 1의 자료 검색어 추천&#10;미리캔버스 — 표지 디자인"></textarea></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>저장 · 불러오기</h2>
+      <p class="desc">다른 컴퓨터에서 이어서 작업하려면 파일로 저장해 두세요.</p>
+      <button class="btn" id="bExport">💾 입력 내용 파일로 저장</button>
+      <button class="btn" id="bImport">📂 저장한 파일 불러오기</button>
+      <button class="btn" id="bCopy">📋 슬라이드 개요 복사</button>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <div class="right">
+    <h2>슬라이드 미리보기 <span id="slideCount" style="color:var(--mute);font-weight:400;font-size:13px"></span></h2>
+    <div id="preview"></div>
+    <p class="note">비어 있는 칸은 슬라이드에서 빠지거나 안내 문구 없이 비워 둬요. 내려받은 .pptx는 PowerPoint·한쇼·구글 슬라이드에서 열어 다듬을 수 있어요.</p>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script src="js/vendor/pptxgen.bundle.js"></script>
+<script>
+(function () {
+  var KEY = "kispp-ppt-maker";
+  var FIELDS = ["title","topic","school","team","members","gen","genWhy","q1","q2","selWhy","p1","a1","p2","a2","next","refs","apps"];
+  var THEMES = {
+    navy:   { name:"남색·골드", dark:"1F2A44", accent:"DEA32F", bg:"F6F2E8", card:"FFFFFF", line:"E2DAC5", text:"2B2B2B", soft:"FFF3D6" },
+    green:  { name:"초록",     dark:"1E4D3A", accent:"6BB36B", bg:"F2F7F1", card:"FFFFFF", line:"D3E3D0", text:"26302A", soft:"E3F2DF" },
+    purple: { name:"보라",     dark:"3B2A6B", accent:"F08A5D", bg:"F5F2FA", card:"FFFFFF", line:"DDD5EE", text:"2A2638", soft:"FFE9DE" },
+    coral:  { name:"코랄",     dark:"B23A48", accent:"2F7F86", bg:"FAF3F1", card:"FFFFFF", line:"EBD6D2", text:"33262A", soft:"DDF0F1" }
+  };
+  var THEME_COLORS = { navy:"#1f2a44", green:"#1e4d3a", purple:"#3b2a6b", coral:"#b23a48" };
+  var SAMPLE = {
+    title:"질문탐구 한마당", topic:"곰팡이", school:"○○학교", team:"곰팡이탐험대", members:"김하나, 이둘, 박셋",
+    gen:"곰팡이는 왜 습한 곳에서 잘 자랄까?\n빵에 핀 곰팡이를 먹어도 될까?\n곰팡이는 식물일까, 동물일까?\n곰팡이를 없애는 가장 좋은 방법은?\n곰팡이로 약을 만들 수 있을까?",
+    genWhy:"집 욕실과 빵에서 본 곰팡이가 궁금해서 각자 질문 2~3개씩 만든 뒤 팀 질문으로 모았다.",
+    q1:"곰팡이는 왜 습한 곳에서 잘 자랄까?", q2:"곰팡이를 없애는 가장 좋은 방법은?",
+    selWhy:"실험으로 직접 확인할 수 있고, 생활에 바로 쓸 수 있는 질문이라 선정했다.",
+    p1:"식빵 3조각을 건조/보통/습한 조건에 두고 7일간 관찰\n곰팡이 면적을 사진으로 기록\n교과서와 도서에서 곰팡이 생장 조건 조사",
+    a1:"수분과 적당한 온도가 있을 때 포자가 싹터 균사가 자란다.\n습한 조건에서 곰팡이 면적이 가장 넓었다.",
+    p2:"식초·소독용 알코올·베이킹소다를 곰팡이 핀 빵 표면에 뿌려 비교\n3일 뒤 곰팡이 변화를 관찰",
+    a2:"알코올과 식초에서 곰팡이 증식이 가장 적었다.\n환기와 건조가 근본적인 예방 방법이다.",
+    next:"곰팡이가 만드는 독소는 가열하면 없어질까?\n곰팡이를 이용한 발효식품은 왜 안전할까?",
+    refs:"중학교 과학 교과서 생물 단원\n국립생물자원관 누리집\n식품의약품안전처 곰팡이독소 안내", apps:"뤼튼 — 탐구 질문 1의 자료 검색어 추천\n미리캔버스 — 표지 디자인",
+    theme:"navy"
+  };
+
+  var data = load() || {};
+  if (!data.theme) data.theme = "navy";
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); }
+  function lines(s) { return String(s || "").split(/\r?\n/).map(function (x) { return x.replace(/^\s*(?:[-•·*]|\d+[.)])\s*/, "").trim(); }).filter(Boolean); }
+  function one(s) { return String(s || "").replace(/\s*\n\s*/g, " ").trim(); }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.className = "show"; clearTimeout(toast.h); toast.h = setTimeout(function () { t.className = ""; }, 2200); }
+
+  // ── 글자 크기 추정 (PPT와 미리보기가 같은 크기를 쓰도록) ──────────
+  function tw(s) { var t = 0; for (var i = 0; i < s.length; i++) t += s.charCodeAt(i) > 0x2E7F ? 1 : 0.55; return t; }
+  function fit(ls, w, h, max, min, bullet) {
+    for (var fs = max; fs >= min; fs--) {
+      var cpl = ((w - (bullet ? 0.3 : 0.05)) * 72) / fs / 1.06, n = 0;
+      ls.forEach(function (l) { n += Math.max(1, Math.ceil(tw(l) / cpl)); });
+      if ((n * fs * 1.22 + ls.length * 4) / 72 <= h) return fs;
+    }
+    return min;
+  }
+
+  // ── 슬라이드 모델 ───────────────────────────────────
+  // box: {t:'rect'|'text'|'card', x,y,w,h (인치), ...}
+  function slides(d) {
+    var T = THEMES[d.theme] || THEMES.navy, out = [], W = 10, H = 5.625;
+    var team = one(d.team);
+
+    function header(title, tag) {
+      return [
+        { t:"rect", x:0, y:0, w:W, h:0.95, fill:T.dark },
+        { t:"rect", x:0, y:0.95, w:W, h:0.06, fill:T.accent },
+        { t:"text", x:0.45, y:0.14, w:7.4, h:0.68, text:title, fs:fit([title], 7.4, 0.68, 24, 15), bold:true, color:"FFFFFF", valign:"mid" },
+        { t:"text", x:7.9, y:0.14, w:1.65, h:0.68, text:tag || team, fs:11, color:"E6DDC6", align:"right", valign:"mid" }
+      ];
+    }
+    function card(x, y, w, h, label, ls, o) {
+      o = o || {};
+      var fs = o.plain ? fit(ls, w - 0.35, h - 0.6, o.max || 20, 12, false) : fit(ls, w - 0.35, h - 0.6, o.max || 17, 11, true);
+      return { t:"card", x:x, y:y, w:w, h:h, label:label, lines:ls, numbered:!!o.numbered, plain:!!o.plain, fs:fs, bold:!!o.bold, fill:o.fill };
+    }
+    function slide(boxes, name) { out.push({ name:name, bg:T.bg, boxes:boxes, T:T }); }
+
+    // 표지
+    var title = one(d.title) || "질문탐구 한마당";
+    var cov = [
+      { t:"rect", x:0, y:0, w:W, h:H, fill:T.dark },
+      { t:"rect", x:0.7, y:1.35, w:1.1, h:0.09, fill:T.accent },
+      { t:"text", x:0.7, y:1.55, w:8.6, h:1.2, text:title, fs:fit([title], 8.6, 1.2, 40, 22), bold:true, color:"FFFFFF", valign:"mid" }
+    ];
+    if (one(d.topic)) cov.push({ t:"text", x:0.7, y:2.85, w:8.6, h:0.6, text:"관심어 | " + one(d.topic), fs:22, color:T.accent, bold:true, valign:"mid" });
+    var meta = [one(d.school), team && "팀 " + team, one(d.members)].filter(Boolean).join("  ·  ");
+    if (meta) cov.push({ t:"text", x:0.7, y:4.3, w:8.6, h:0.5, text:meta, fs:fit([meta], 8.6, 0.5, 16, 11), color:"D9DEEA", valign:"mid" });
+    slide(cov, "표지");
+
+    // ② 생성
+    var gen = lines(d.gen), why = lines(d.genWhy);
+    if (gen.length || why.length) {
+      var b = header("② 생성 — 1차 생성 질문");
+      if (gen.length && why.length) { b.push(card(0.45, 1.3, 5.7, 3.85, "1차 생성 질문 (" + gen.length + "개)", gen, { numbered:true })); b.push(card(6.3, 1.3, 3.25, 3.85, "질문 생성의 과정·이유", why, { max:15 })); }
+      else if (gen.length) b.push(card(0.45, 1.3, 9.1, 3.85, "1차 생성 질문 (" + gen.length + "개)", gen, { numbered:true }));
+      else b.push(card(0.45, 1.3, 9.1, 3.85, "질문 생성의 과정·이유", why));
+      slide(b, "생성");
+    }
+
+    // ③ 선정
+    var q1 = one(d.q1), q2 = one(d.q2), sw = lines(d.selWhy);
+    if (q1 || q2 || sw.length) {
+      var s = header("③ 선정 — 탐구 질문 2개"), top = (q1 || q2) ? 1.9 : 0;
+      if (q1 || q2) {
+        s.push(card(0.45, 1.3, 4.45, top, "탐구 질문 1", [q1], { plain:true, bold:true, max:20, fill:T.soft }));
+        s.push(card(5.1, 1.3, 4.45, top, "탐구 질문 2", [q2], { plain:true, bold:true, max:20, fill:T.soft }));
+      }
+      if (sw.length) s.push(card(0.45, top ? 3.4 : 1.3, 9.1, top ? 1.75 : 3.85, "선정 이유 및 과정", sw));
+      slide(s, "선정");
+    }
+
+    // ④⑤ 탐구
+    [[1, q1, d.p1, d.a1], [2, q2, d.p2, d.a2]].forEach(function (r) {
+      var p = lines(r[2]), a = lines(r[3]);
+      if (!r[1] && !p.length && !a.length) return;
+      var e = header((r[0] === 1 ? "④" : "⑤") + " 탐구 — 질문 " + r[0], "탐구 " + r[0]);
+      e.push(card(0.45, 1.3, 9.1, 1.05, "탐구 질문 " + r[0], [r[1] || ""], { plain:true, bold:true, max:20, fill:T.soft }));
+      if (p.length && a.length) { e.push(card(0.45, 2.5, 4.45, 2.65, "질문 해결을 위한 과정", p, { max:15 })); e.push(card(5.1, 2.5, 4.45, 2.65, "잠정적인 답", a, { max:15 })); }
+      else if (p.length || a.length) e.push(card(0.45, 2.5, 9.1, 2.65, p.length ? "질문 해결을 위한 과정" : "잠정적인 답", p.length ? p : a, { max:16 }));
+      slide(e, "탐구 " + r[0]);
+    });
+
+    // ⑥ 이어진 질문
+    var nx = lines(d.next);
+    if (nx.length) { var n = header("⑥ 이어진 질문"); n.push(card(0.45, 1.3, 9.1, 3.85, "탐구 과정에서 나타난 또 다른 질문", nx, { numbered:true })); slide(n, "이어진 질문"); }
+
+    // ⑦ 출처·앱
+    var rf = lines(d.refs), ap = lines(d.apps);
+    if (rf.length || ap.length) {
+      var o = header("⑦ 출처 · 앱 사용");
+      if (rf.length && ap.length) { o.push(card(0.45, 1.3, 4.45, 3.85, "참고 자료 (" + rf.length + "개)", rf, { max:14 })); o.push(card(5.1, 1.3, 4.45, 3.85, "사용한 앱과 사용한 부분", ap, { max:14 })); }
+      else o.push(card(0.45, 1.3, 9.1, 3.85, rf.length ? "참고 자료 (" + rf.length + "개)" : "사용한 앱과 사용한 부분", rf.length ? rf : ap, { max:15 }));
+      slide(o, "출처·앱");
+    }
+    return out;
+  }
+
+  // ── 미리보기 렌더 ───────────────────────────────────
+  var PX = 96;
+  function px(v) { return (v * PX).toFixed(1) + "px"; }
+  function renderSlideHtml(sl) {
+    var T = sl.T, h = "";
+    sl.boxes.forEach(function (b) {
+      var pos = "left:" + px(b.x) + ";top:" + px(b.y) + ";width:" + px(b.w) + ";height:" + px(b.h) + ";";
+      if (b.t === "rect") h += '<div style="' + pos + "background:#" + b.fill + '"></div>';
+      else if (b.t === "text") {
+        var al = b.align || "left", jc = b.valign === "mid" ? "center" : "flex-start";
+        h += '<div style="' + pos + "display:flex;align-items:" + jc + ";justify-content:" + (al === "right" ? "flex-end" : "flex-start") + ";text-align:" + al + ";font-size:" + (b.fs * 4 / 3).toFixed(1) + "px;line-height:1.2;color:#" + b.color + ";font-weight:" + (b.bold ? 700 : 400) + '"><span>' + esc(b.text) + "</span></div>";
+      } else {
+        h += '<div style="' + pos + "background:#" + (b.fill || T.card) + ";border:1px solid #" + T.line + ';border-radius:9px"></div>';
+        h += '<div style="left:' + px(b.x + 0.0) + ";top:" + px(b.y + 0.14) + ";width:" + px(0.07) + ";height:" + px(b.h - 0.28) + ";background:#" + T.accent + '"></div>';
+        h += '<div style="left:' + px(b.x + 0.2) + ";top:" + px(b.y + 0.08) + ";width:" + px(b.w - 0.3) + ";height:" + px(0.35) + ";font-size:" + (13 * 4 / 3).toFixed(1) + "px;font-weight:700;color:#" + T.dark + ';display:flex;align-items:center">' + esc(b.label) + "</div>";
+        var body = b.lines.map(function (l, i) {
+          if (b.plain) return "<div>" + esc(l) + "</div>";
+          return '<div style="padding-left:' + (15 * 4 / 3) + 'px;text-indent:-' + (15 * 4 / 3) + 'px">' + (b.numbered ? (i + 1) + "." : "•") + "&nbsp;" + esc(l) + "</div>";
+        }).join("");
+        h += '<div class="lines" style="left:' + px(b.x + 0.2) + ";top:" + px(b.y + 0.45) + ";width:" + px(b.w - 0.35) + ";height:" + px(b.h - 0.55) + ";font-size:" + (b.fs * 4 / 3).toFixed(1) + "px;line-height:1.2;color:#" + T.text + ";font-weight:" + (b.bold ? 700 : 400) + ';overflow:hidden">' + body + "</div>";
+      }
+    });
+    return h;
+  }
+  function render() {
+    var list = slides(data), p = $("preview");
+    p.innerHTML = list.map(function (sl, i) {
+      return '<div class="slot"><div class="cap">' + (i + 1) + ". " + esc(sl.name) + '</div><div class="wrap"><div class="sl" style="background:#' + sl.bg + '">' + renderSlideHtml(sl) + "</div></div></div>";
+    }).join("");
+    $("slideCount").textContent = "· " + list.length + "장";
+    $("cnt_gen").textContent = lines(data.gen).length ? "(" + lines(data.gen).length + "개)" : "";
+    rescale();
+  }
+  function rescale() {
+    var w = document.querySelectorAll(".wrap");
+    for (var i = 0; i < w.length; i++) w[i].firstChild.style.transform = "scale(" + (w[i].clientWidth / 960) + ")";
+  }
+  window.addEventListener("resize", rescale);
+
+  // ── PPT 만들기 ──────────────────────────────────────
+  function makePptx() {
+    var list = slides(data);
+    var pptx = new PptxGenJS();
+    pptx.layout = "LAYOUT_16x9"; // 10 x 5.625 in
+    pptx.title = one(data.title) || "질문탐구";
+    var FONT = "맑은 고딕";
+    list.forEach(function (sl) {
+      var s = pptx.addSlide(); s.background = { color: sl.bg };
+      var T = sl.T;
+      sl.boxes.forEach(function (b) {
+        if (b.t === "rect") s.addShape("rect", { x:b.x, y:b.y, w:b.w, h:b.h, fill:{ color:b.fill }, line:{ color:b.fill, width:0 } });
+        else if (b.t === "text") s.addText(b.text, { x:b.x, y:b.y, w:b.w, h:b.h, fontFace:FONT, fontSize:b.fs, bold:!!b.bold, color:b.color, align:b.align || "left", valign:b.valign === "mid" ? "middle" : "top", margin:0, fit:"none" });
+        else {
+          s.addShape("roundRect", { x:b.x, y:b.y, w:b.w, h:b.h, fill:{ color:b.fill || T.card }, line:{ color:T.line, width:1 }, rectRadius:0.08 });
+          s.addShape("rect", { x:b.x, y:b.y + 0.14, w:0.07, h:b.h - 0.28, fill:{ color:T.accent }, line:{ color:T.accent, width:0 } });
+          s.addText(b.label, { x:b.x + 0.2, y:b.y + 0.08, w:b.w - 0.3, h:0.35, fontFace:FONT, fontSize:13, bold:true, color:T.dark, valign:"middle", margin:0 });
+          var runs = b.lines.map(function (l) {
+            var o = { breakLine:true, paraSpaceAfter:4 };
+            if (!b.plain) o.bullet = b.numbered ? { type:"number", indent:15 } : { indent:15 };
+            return { text:l, options:o };
+          });
+          s.addText(runs, { x:b.x + 0.2, y:b.y + 0.45, w:b.w - 0.35, h:b.h - 0.55, fontFace:FONT, fontSize:b.fs, bold:!!b.bold, color:T.text, valign:"top", margin:0, fit:"none" });
+        }
+      });
+    });
+    var name = (one(data.team) || "질문탐구") + "_PPT초안";
+    return pptx.writeFile({ fileName: name.replace(/[\\/:*?"<>|]/g, "") + ".pptx" });
+  }
+
+  function outline() {
+    var o = [], list = slides(data);
+    list.forEach(function (sl, i) {
+      o.push("[슬라이드 " + (i + 1) + "] " + sl.name);
+      sl.boxes.forEach(function (b) {
+        if (b.t === "text" && sl.name !== "표지" && b.fs !== 11) o.push("  " + b.text);
+        if (b.t === "text" && sl.name === "표지") o.push("  " + b.text);
+        if (b.t === "card") { o.push("  ■ " + b.label); b.lines.forEach(function (l, k) { o.push("    " + (b.plain ? "" : (b.numbered ? (k + 1) + ". " : "- ")) + l); }); }
+      });
+    });
+    return o.join("\n");
+  }
+
+  // ── 화면 연결 ───────────────────────────────────────
+  function fillForm() { FIELDS.forEach(function (k) { $("f_" + k).value = data[k] || ""; }); drawThemes(); }
+  function drawThemes() {
+    $("themes").innerHTML = Object.keys(THEMES).map(function (k) {
+      return '<button type="button" data-t="' + k + '" class="' + (data.theme === k ? "on" : "") + '" style="background:' + THEME_COLORS[k] + '">' + THEMES[k].name + "</button>";
+    }).join("");
+  }
+  FIELDS.forEach(function (k) {
+    $("f_" + k).addEventListener("input", function () { data[k] = this.value; persist(); render(); });
+  });
+  $("themes").addEventListener("click", function (e) {
+    var t = e.target.getAttribute && e.target.getAttribute("data-t");
+    if (t) { data.theme = t; persist(); drawThemes(); render(); }
+  });
+  // 탐구 질문 1·2를 처음 입력할 때 1차 질문 목록에서 편하게 가져올 수 있게 안내(자동 덮어쓰기는 하지 않음)
+  $("bPptx").onclick = function () {
+    if (typeof PptxGenJS === "undefined") { toast("PPT 도구를 불러오지 못했어요. 새로고침해 주세요."); return; }
+    makePptx().then(function () { toast("PPT 초안을 내려받았어요 ✅"); }, function () { toast("PPT를 만들지 못했어요."); });
+  };
+  $("bCopy").onclick = function () {
+    var t = outline();
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("슬라이드 개요를 복사했어요"); }, function () {
+      var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast("슬라이드 개요를 복사했어요"); } catch (e) { toast("복사하지 못했어요"); } ta.remove();
+    });
+  };
+  $("bSample").onclick = function () {
+    if (FIELDS.some(function (k) { return data[k]; }) && !confirm("입력한 내용이 예시로 바뀝니다. 계속할까요?")) return;
+    data = JSON.parse(JSON.stringify(SAMPLE)); persist(); fillForm(); render();
+  };
+  $("bReset").onclick = function () {
+    if (!confirm("입력한 내용을 모두 지울까요? (되돌릴 수 없어요)")) return;
+    data = { theme: data.theme }; persist(); fillForm(); render();
+  };
+  $("bExport").onclick = function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type:"application/json" }));
+    a.download = (one(data.team) || "질문탐구") + "_입력내용.json"; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $("bImport").onclick = function () { $("fileIn").click(); };
+  $("fileIn").onchange = function () {
+    var f = this.files[0]; if (!f) return; var r = new FileReader();
+    r.onload = function () {
+      try { var j = JSON.parse(r.result), n = { theme: THEMES[j.theme] ? j.theme : "navy" }; FIELDS.forEach(function (k) { n[k] = typeof j[k] === "string" ? j[k] : ""; }); data = n; persist(); fillForm(); render(); toast("불러왔어요"); }
+      catch (e) { toast("올바른 저장 파일이 아니에요"); }
+    };
+    r.readAsText(f); this.value = "";
+  };
+
+  fillForm(); render();
+})();
+</script>
+</body>
+</html>

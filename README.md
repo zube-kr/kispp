@@ -13,6 +13,7 @@
 | `materials/` | 단원별 학습 자료 페이지 (예: `materials/g2-6/` 중2 Ⅵ. 동물과 에너지) |
 | `js/config.js` | 공통 설정. 활동지 답안을 받을 구글 Apps Script 주소(`SUBMIT_URL`, 학년별 `SUBMIT_URLS`) |
 | `apps-script/code.gs` | 활동지 답안을 학년 탭(중1·중2·중3·고1)에 저장하는 Apps Script (설치 방법은 파일 맨 위 설명) |
+| `ppt-maker.html` | 질문탐구 PPT 초안 만들기 (독립 페이지: 질문 구성 시트를 채우면 슬라이드 미리보기와 .pptx 내려받기. 라이브러리 `js/vendor/pptxgen.bundle.js`) |
 | `js/part-view.js` | 활동지 구간 보기 (`?part=concept` 등으로 열면 그 구간만 표시) |
 | `js/ws-kit.js`, `js/ws-kit.css` | 시뮬레이션 워크시트 공통 채점·피드백·제출 (카드마다 [확인하기] 즉시 피드백, 사용법은 파일 맨 위 설명) |
 | `layouts/` | 레이아웃 후보 샘플 (A~E)과 단원 화면 샘플(`layouts/unit-views/`), 참고용 |

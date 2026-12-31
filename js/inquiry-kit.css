@@ -225,3 +225,7 @@ section.card.iq-card::before{ content:""; position:absolute; inset:0 0 auto 0; h
 .iq-cloud-me{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; min-height:34px; padding:6px 10px; background:#f8fafc; border-radius:12px; }
 .iq-cloud-me span{ font-weight:800; color:#4f46e5; } .iq-cloud-me .s0{ font-size:24px; } .iq-cloud-me .s1{ font-size:19px; color:#0ea5a8; } .iq-cloud-me .s2{ font-size:16px; color:#f59e0b; }
 .iq-note{ display:block; font-size:12px; color:var(--ink-soft, #5e7375); margin-top:4px; }
+.iq-idea em, .iq-std em, .iq-unit em{ font-style:normal; font-weight:700; font-size:11px; color:#64748b; background:#f1f5f9; border-radius:6px; padding:1px 6px; margin-left:4px; letter-spacing:0; }
+.iq-unit{ border:1px dashed #c4b5fd; border-radius:12px; padding:8px 14px; margin:0 0 10px; background:#fff; }
+.iq-inq{ margin:4px 0 0; font-weight:700; color:#0f766e; }
+.iq-std p{ margin:0; }

@@ -114,8 +114,8 @@
       <span class="fb"></span>
     </div>
     <div class="q">
-      <div class="q-text"><span class="q-num">3</span><b>더 탐구하기</b> 그래프의 직선을 왼쪽으로 계속 늘이면 부피가 0이 되는 온도(계산표의 값)는 몇 ℃쯤일까? 샤를의 발견(212쪽)과 관련지어 써 보자.</div>
-      <textarea class="free" data-key="zero" data-keywords="-273/영하,직선" data-model="직선을 늘이면 약 -270 ℃ 근처에서 부피가 0이 된다. 샤를이 알아낸 것처럼 기체는 종류와 상관없이 같은 비율로 부피가 변하므로, 모든 기체의 직선이 약 -273 ℃에서 만난다."></textarea>
+      <div class="q-text"><span class="q-num">3</span><b>더 탐구하기 · 모둠 데이터 비교</b> 다른 모둠의 그래프와 우리 모둠의 그래프를 나란히 놓고 비교해 보자. 두 그래프의 같은 점(온도와 부피가 함께 변하는 방향)과 다른 점을 적고, 같은 점이 나타나는 까닭을 입자의 운동으로 설명해 보자.</div>
+      <textarea class="free" data-key="share" data-keywords="같,온도,부피,늘어,입자" data-model="두 모둠 모두 물의 온도가 높아질수록 공기의 부피가 늘어났다. 늘어난 정도나 측정값은 병의 크기와 오차 때문에 조금 달랐다. 온도가 높아지면 공기 입자의 운동이 활발해져 피스톤에 더 세게 충돌하기 때문에 어느 모둠에서나 부피가 늘어난다."></textarea>
       <span class="fb"></span>
     </div>
   </section>
@@ -186,7 +186,7 @@ function draw() {
   const series = [{ color: "#e4572e", dots: true, pts: rows.map(r => [r[0], r[3]]) }];
   if (f) series.push({ color: "#9aa3ad", width: 1.5, pts: [[0, f.b], [70, f.a * 70 + f.b]], label: "어림 직선" });
   LB.graph($("cl-g"), { h: 240, xMax: 70, yMin: lo, yMax: hi, xStep: 10, yStep: 10, xLabel: "물의 온도(℃)", yLabel: "공기의 부피(mL)", series });
-  $("cl-calc").innerHTML = `<tr><th>계산</th><th>값</th></tr><tr><td>주사기 단면적 (60 mL ÷ 눈금 길이)</td><td>${area().toFixed(2)} cm²</td></tr><tr><td>처음 공기의 부피 (병 + 주사기)</td><td>${v0} mL</td></tr><tr><td>1 ℃마다 늘어난 부피 (직선의 기울기)</td><td>${f ? f.a.toFixed(2) + " mL/℃" : "-"}</td></tr><tr><td>직선을 늘였을 때 부피가 0이 되는 온도</td><td>${f && f.a > 0 ? (-f.b / f.a).toFixed(0) + " ℃" : "-"}</td></tr>`;
+  $("cl-calc").innerHTML = `<tr><th>계산</th><th>값</th></tr><tr><td>주사기 단면적 (60 mL ÷ 눈금 길이)</td><td>${area().toFixed(2)} cm²</td></tr><tr><td>처음 공기의 부피 (병 + 주사기)</td><td>${v0} mL</td></tr><tr><td>1 ℃마다 늘어난 부피 (직선의 기울기)</td><td>${f ? f.a.toFixed(2) + " mL/℃" : "-"}</td></tr>`;
 }
 draw();
 WS.custom("cl_log", { el: $("cl-tb"), value: () => rows.map(r => r[0] + ":" + r[3]).join(" ") });

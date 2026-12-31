@@ -207,3 +207,21 @@ section.card.iq-card::before{ content:""; position:absolute; inset:0 0 auto 0; h
 .iq-sk-ref > span{ font-size:12px; font-weight:800; color:var(--ink-soft, #5e7375); }
 .iq-sk-ref img{ max-width:380px; width:100%; border:1px solid #e2e8f0; border-radius:10px; }
 .iq-extra [data-pick="jig"] button b{ width:auto; height:auto; padding:2px 8px; white-space:nowrap; }
+
+/* 차시별 도입·전개·평가 (design.intro / design.close) */
+.iq-3st{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-top:8px; }
+.iq-3st > div{ border:1px solid #e5e7eb; border-radius:12px; padding:8px 12px; font-size:13px; line-height:1.55; display:flex; flex-direction:column; gap:3px; }
+.iq-3st span{ font-size:11.5px; font-weight:900; color:#fff; align-self:flex-start; border-radius:6px; padding:1px 8px; }
+.iq-3st > div:nth-child(1) span{ background:#f59e0b; } .iq-3st > div:nth-child(2) span{ background:#0ea5a8; } .iq-3st > div:nth-child(3) span{ background:#7c3aed; }
+.iq-3st em{ font-style:normal; font-weight:700; color:var(--iq-a); font-size:12.5px; }
+.iq-3st small{ color:var(--ink-soft, #5e7375); }
+.iq-st-in .iq-step{ background:linear-gradient(135deg,#f59e0b,#f97316); }
+.iq-st-in::before{ background:linear-gradient(90deg,#f59e0b,#f97316) !important; }
+.iq-st-out .iq-step{ background:linear-gradient(135deg,#7c3aed,#4f46e5); }
+.iq-st-out::before{ background:linear-gradient(90deg,#7c3aed,#4f46e5) !important; }
+.iq-rail a.st-in b{ box-shadow:inset 0 0 0 2px #f59e0b; } .iq-rail a.st-dev b{ box-shadow:inset 0 0 0 2px #0ea5a8; } .iq-rail a.st-out b{ box-shadow:inset 0 0 0 2px #7c3aed; }
+.iq-cloud-in{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+.iq-cloud-in .iq-in{ flex:1 1 120px; }
+.iq-cloud-me{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; min-height:34px; padding:6px 10px; background:#f8fafc; border-radius:12px; }
+.iq-cloud-me span{ font-weight:800; color:#4f46e5; } .iq-cloud-me .s0{ font-size:24px; } .iq-cloud-me .s1{ font-size:19px; color:#0ea5a8; } .iq-cloud-me .s2{ font-size:16px; color:#f59e0b; }
+.iq-note{ display:block; font-size:12px; color:var(--ink-soft, #5e7375); margin-top:4px; }

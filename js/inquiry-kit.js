@@ -403,7 +403,7 @@
     var f = DES.focus || {}, m = DES.model || {};
     c.innerHTML = '<div class="iq-head"><span class="iq-step">큰 생각</span><div><h2>이 차시는 단원의 어떤 큰 생각과 이어질까?</h2>' +
       '<p>2022 개정 교육과정의 핵심 아이디어와 성취기준이에요. 차시를 마칠 때 다시 돌아와 확인해요.</p></div></div>' +
-      '<div class="iq-idea"><span>핵심 아이디어 · 지구와 우주 <em>교육과정 원문</em></span><ul>' + listHtml(DES.idea) + '</ul>' +
+      '<div class="iq-idea"><span>핵심 아이디어 · ' + esc(DES.domain || "지구와 우주") + ' <em>교육과정 원문</em></span><ul>' + listHtml(DES.idea) + '</ul>' +
       (DES.ideaNote ? '<small>' + esc(DES.ideaNote) + '</small>' : '') + '</div>' +
       (DES.unit ? '<div class="iq-unit"><b>단원의 큰 생각 <em>선생님이 쉬운 말로 풀어 쓴 문장 · 교육과정 원문 아님</em></b>' + esc(DES.unit) + '</div>' : '') +
       '<div class="iq-std"><b>📜 성취기준 <em>교육과정 원문</em></b>' + ((DES.std || []).length ? '<ul>' + listHtml(DES.std) + '</ul>' : '<p>이 차시에 딸린 성취기준 없음</p>') +
@@ -412,7 +412,7 @@
       '<div><span>지식·이해 · 내용 요소</span>' + esc(f.know || "") + '</div>' +
       '<div><span>과정·기능</span>' + esc(f.skill || "") + '</div>' +
       '<div><span>가치·태도</span>' + esc(f.value || "") + '</div></div>' +
-      '<small class="iq-note" style="margin:-4px 0 8px">세 칸은 2022 개정 과학과 교육과정 내용 체계(지구와 우주)의 중학교 1~3학년 항목 원문이에요. 지식·이해에 맞는 내용 요소가 없는 차시는 그렇다고 적었어요.</small>' +
+      '<small class="iq-note" style="margin:-4px 0 8px">세 칸은 2022 개정 과학과 교육과정 내용 체계(' + esc(DES.domain || "지구와 우주") + ')의 중학교 1~3학년 항목 원문이에요. 지식·이해에 맞는 내용 요소가 없는 차시는 그렇다고 적었어요.</small>' +
       '<details class="iq-design"><summary>수업 설계 보기 · 차시 유형 ' + esc((DES.type || [])[0]) + ' ' + esc((DES.type || [])[1]) + ' · ' + esc(m.name || "") + '</summary>' +
       '<div class="iq-design-in"><div class="iq-tags"><span class="t1">차시 유형 ' + esc((DES.type || [])[0]) + ' · ' + esc((DES.type || [])[1]) + '</span>' +
       '<span class="t2">학습 모델 · ' + esc(m.name || "") + '</span>' + (m.sub ? '<span class="t3">보조 · ' + esc(m.sub) + '</span>' : '') + '</div>' +

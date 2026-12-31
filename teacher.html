@@ -156,6 +156,12 @@
     return { logs: logs, ai: ai, ans: ans, S: list };
   }
   function it(s, step, item) { return s.items[step + "|" + item]; }
+  // 돌아보기 이해도: '생각의 변화'가 없으면 5단계(출구 티켓·3줄 요약·성찰 등) 중 이해도를 남긴 마지막 기록
+  function conf5(s) {
+    var x = it(s, "5 돌아보기", "생각의 변화"); if (x && x.conf) return x;
+    var best = null; Object.keys(s.items).forEach(function (k) { var v = s.items[k]; if (k.charAt(0) === "5" && v.conf && (!best || v.t > best.t)) best = v; });
+    return best;
+  }
   function frac(t) { var m = String(t || "").match(/(\d+)\s*\/\s*(\d+)/); return m && +m[2] ? +m[1] / +m[2] : null; }
   function fmtT(t) { var d = new Date(t); return isNaN(d) ? "" : (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   var CONF = { "잘 모르겠어요": 1, "조금 알아요": 2, "대부분 알아요": 3, "설명할 수 있어요": 4 };
@@ -187,7 +193,7 @@
     var fin = B.S.map(function (s) { return frac(s.final); }).filter(function (x) { return x != null; });
     var avg = fin.length ? Math.round(fin.reduce(function (a, b) { return a + b; }, 0) / fin.length * 100) : null;
     var up = 0, upN = 0;
-    B.S.forEach(function (s) { var a = it(s, "2 예측", "예측"), b = it(s, "5 돌아보기", "생각의 변화"); if (a && b && CONF[a.conf] && CONF[b.conf]) { upN++; up += CONF[b.conf] - CONF[a.conf]; } });
+    B.S.forEach(function (s) { var a = it(s, "2 예측", "예측"), b = conf5(s); if (a && b && CONF[a.conf] && CONF[b.conf]) { upN++; up += CONF[b.conf] - CONF[a.conf]; } });
     var h = '<div class="tiles">' +
       tile("참여 학생", n + "명", CLS ? CLS + "반" : "전체 반") +
       tile("질문을 만든 학생", cnt("1") + "명", pct(cnt("1"), n)) +
@@ -200,7 +206,7 @@
       B.S.map(function (s, i) {
         var acts = Object.keys(s.acts).map(function (k) { return frac(s.acts[k].first); }).filter(function (x) { return x != null; });
         var ft = acts.length ? Math.round(acts.reduce(function (a, b) { return a + b; }, 0) / acts.length * 100) + "% · " + Object.keys(s.acts).length + "개" : "—";
-        var c0 = it(s, "2 예측", "예측"), c2 = it(s, "5 돌아보기", "생각의 변화");
+        var c0 = it(s, "2 예측", "예측"), c2 = conf5(s);
         return '<tr class="click" data-i="' + i + '"><td>' + esc(s.cls) + '</td><td>' + esc(s.num) + '</td><td><b>' + esc(s.name) + '</b></td>' +
           STEPS.map(function (x) { return '<td><span class="dot' + (s.steps[x[0]] ? " on" : "") + '">' + (s.steps[x[0]] ? "✓" : x[0]) + '</span></td>'; }).join("") +
           '<td>' + ft + '</td><td>' + (c0 && c0.conf ? CONF[c0.conf] : "—") + " → " + (c2 && c2.conf ? CONF[c2.conf] : "—") + '</td><td>' + (s.ai || "") + '</td><td>' + (s.final ? '<span class="pill">' + esc(s.final) + '</span>' : "") + '</td></tr>';
@@ -247,7 +253,31 @@
       '<div class="grid2"><div class="panel"><h3>STEP 5 · 예측 다시 보기</h3>' + meters(hit, n, "ans") + '<h3 style="margin-top:12px">도움이 된 학습 방법</h3>' + meters(strat, n) + '</div>' +
       '<div class="panel"><h3>STEP 5 · 생각의 변화</h3>' + says(B, "5 돌아보기", "생각의 변화", "🔄") + '</div></div>' +
       '<div class="panel"><h3>STEP 6 · 나의 다음 질문 <small>다음 차시·심화 탐구 주제로</small></h3>' + says(B, "6 다음 질문", "다음 질문", "🌱") + '</div>';
+    h = cloudPanel(B) + h + morePanels(B);
     $("view").innerHTML = h;
+  }
+  // 워드 클라우드: 도입에서 학생이 보낸 낱말을 반 전체로 모아 크기로 보여 줌
+  function cloudPanel(B) {
+    var W = {}, n = 0;
+    B.S.forEach(function (s) { var x = it(s, "1 도입", "워드 클라우드"); if (!x) return; n++; String(x.v).split(/\s*,\s*/).forEach(function (w) { w = w.trim(); if (w) W[w] = (W[w] || 0) + 1; }); });
+    var ks = Object.keys(W).sort(function (a, b) { return W[b] - W[a]; });
+    if (!ks.length) return "";
+    var max = W[ks[0]], col = ["#4f46e5", "#0ea5a8", "#f59e0b", "#e0662c", "#7c3aed", "#2e9e5b"];
+    var shuf = ks.slice(0, 60).map(function (k, i) { return [k, i]; }).sort(function (a, b) { return (a[1] % 2) - (b[1] % 2) || a[1] - b[1]; });
+    return '<div class="panel"><h3>도입 · 워드 클라우드 <small>' + n + '명 · 크게 보일수록 많이 나온 낱말 (선개념·오개념 진단)</small></h3><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:10px">' +
+      shuf.map(function (x) { var k = x[0], f = 14 + Math.round(26 * (W[k] - 1) / Math.max(1, max - 1)); return '<span title="' + esc(k) + ": " + W[k] + '명" style="font-size:' + f + 'px;font-weight:800;color:' + col[x[1] % col.length] + '">' + esc(k) + '</span>'; }).join("") + '</div></div>';
+  }
+  // 차시마다 고른 도입·평가 활동(현상 반응, 설명, 출구 티켓, 성찰, 모델별 활동 등)
+  function morePanels(B) {
+    var known = /^(1 질문 만들기|2 예측\|예측|3 중간 점검|4 논증|5 돌아보기\|(생각의 변화|예측 확인|도움이 된 방법)|6 다음 질문|1 도입\|워드 클라우드)/;
+    var keys = [];
+    B.S.forEach(function (s) { Object.keys(s.items).forEach(function (k) { if (!known.test(k) && keys.indexOf(k) < 0) keys.push(k); }); });
+    if (!keys.length) return "";
+    keys.sort();
+    return '<div class="panel"><h3>차시별 도입·평가 활동 <small>이 워크시트에서 고른 활동의 학생 기록</small></h3>' + keys.map(function (k) {
+      var p = k.split("|");
+      return '<h3 style="margin-top:12px;font-size:14px">' + esc(p[0].replace(/^\d\s*/, "")) + ' · ' + esc(p[1]) + '</h3>' + says(B, p[0], p[1]);
+    }).join("") + '</div>';
   }
   function cerCards(B) {
     var out = B.S.filter(function (s) { return it(s, "4 논증", "주장"); });

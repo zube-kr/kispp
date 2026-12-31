@@ -82,13 +82,14 @@
     { id: "iq-s6", n: 6, name: "다음 질문" }
   ];
   if (DES && DES.rail) STEPS.forEach(function (s, i) { if (DES.rail[i]) s.name = DES.rail[i]; });
-  function done(id) { state.done = state.done || {}; state.done[id] = 1; persist(); paintRail(); }
+  var ALIAS = {};
+  function done(id) { state.done = state.done || {}; state.done[id] = 1; if (ALIAS[id]) state.done[ALIAS[id]] = 1; persist(); paintRail(); }
 
   function rail() {
     var r = el("nav", "iq-rail");
     r.innerHTML = '<div class="iq-rail-in">' + STEPS.map(function (s) {
-      return '<a href="#' + s.id + '" data-step="' + s.id + '"><b>' + s.n + '</b><span>' + s.name + '</span></a>';
-    }).join('<i></i>') + '<a href="#iq-submit" class="iq-go" data-step="iq-submit"><b>7</b><span>제출</span></a></div>';
+      return '<a href="#' + s.id + '" data-step="' + s.id + '"' + (s.st ? ' class="st-' + s.st + '"' : '') + '><b>' + s.n + '</b><span>' + esc(s.name) + '</span></a>';
+    }).join('<i></i>') + '<a href="#iq-submit" class="iq-go" data-step="iq-submit"><b>' + (STEPS.length + 1) + '</b><span>제출</span></a></div>';
     return r;
   }
   function paintRail() {
@@ -100,7 +101,8 @@
       a.classList.toggle("ok", ok);
     });
     var p = actProgress(), lab = document.querySelector('.iq-rail a[data-step="iq-act"] span');
-    if (lab && p.total) lab.textContent = STEPS[2].name + " " + p.done + "/" + p.total;
+    var actStep = STEPS.find(function (s) { return s.id === "iq-act"; });
+    if (lab && p.total && actStep) lab.textContent = actStep.name + " " + p.done + "/" + p.total;
   }
   function actCards() {
     return Array.prototype.filter.call(document.querySelectorAll("section.card"), function (s) {
@@ -413,15 +415,18 @@
       '<div class="iq-design-in"><div class="iq-tags"><span class="t1">차시 유형 ' + esc((DES.type || [])[0]) + ' · ' + esc((DES.type || [])[1]) + '</span>' +
       '<span class="t2">학습 모델 · ' + esc(m.name || "") + '</span>' + (m.sub ? '<span class="t3">보조 · ' + esc(m.sub) + '</span>' : '') + '</div>' +
       (m.flow ? '<div class="iq-flow">' + m.flow.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("<i>→</i>") + '</div>' : '') +
-      (DES.why ? '<p>' + esc(DES.why) + '</p>' : '') + '</div></details>';
+      (DES.why ? '<p>' + esc(DES.why) + '</p>' : '') +
+      (DES.intro ? '<div class="iq-3st">' + [["도입", DES.introName, (DES.intro || []).map(norm), DES.introWhy], ["전개", DES.devName, null, DES.devWhy], ["평가", DES.closeName, (DES.close || []).map(norm), DES.closeWhy]].map(function (x) {
+        return '<div><span>' + x[0] + '</span><b>' + esc(x[1] || "") + '</b>' + (x[2] ? '<em>' + x[2].map(function (m) { return esc(modName(m)); }).join(" → ") + '</em>' : '') + (x[3] ? '<small>' + esc(x[3]) + '</small>' : '') + '</div>';
+      }).join("") + '</div>' : '') + '</div></details>';
     return c;
   }
   var EXTRA_STEP = { afterS2: "2+", beforeMid: "3+", beforeS4: "3+", afterS4: "4+", afterS5: "5+" };
   var EXTRA_LOG = { afterS2: "2", beforeMid: "3", beforeS4: "3", afterS4: "4", afterS5: "5" };
-  function extraCard(x, i) {
-    var id = "iq-x" + i, c = card(id, x.step || EXTRA_STEP[x.at] || "+", esc(x.title || ""), esc(x.sub || ""));
+  function extraCard(x, i, cid) {
+    var id = cid || ("iq-x" + i), c = card(id, x.step || EXTRA_STEP[x.at] || "+", esc(x.title || ""), esc(x.sub || ""));
     c.classList.add("iq-extra");
-    var stepLog = (EXTRA_LOG[x.at] || "3") + " " + (x.step || "활동");
+    var stepLog = (x.log || EXTRA_LOG[x.at] || "3") + " " + (x.step || "활동");
     var html = "";
     if (x.kind === "jigsaw") {
       html += '<div class="iq-q"><div class="iq-qt">👥 내가 맡은 전문가 모둠</div><div class="iq-pick col" data-pick="jig">' + (x.groups || []).map(function (g, k) {
@@ -467,7 +472,7 @@
       });
     }
     if (x.kind === "sketch") wireSketch(c, x);
-    keep(c);
+    keep(c); c.dataset.kept = 1;
     saveRow(c, "기록하기", function (msg) {
       var texts = (x.qs || []).map(function (q) { return [q.q, (state["IQ_" + q.key] || "").trim()]; });
       if (x.kind === "sketch") texts.push([x.title, (state["IQ_" + x.key] || "").trim()]);
@@ -500,6 +505,261 @@
       c.querySelectorAll("[data-pen]").forEach(function (y) { y.classList.toggle("on", y === b); });
       pen = b.dataset.pen;
     });
+  }
+
+  // ── 차시별 도입·평가 모듈 (design.intro / design.close 가 있을 때) ─────────────
+  // 고정된 6단계 대신, 차시 주제에 맞춰 고른 도입 모듈 → 전개(기존 활동 카드) → 평가 모듈 순서로 조립합니다.
+  var MOD_NAME = { phenomenon: "현상 만나기", cartoon: "누구 생각이 맞을까", cloud: "워드 클라우드", questions: "질문 만들기", predict: "예측하기",
+    vote: "오개념 투표", goal: "오늘의 목표", cer: "주장-근거-이유", explain: "설명하기", exit: "출구 티켓", summary3: "3줄 요약",
+    check: "생각 바뀜 확인", reflect: "성찰", idea: "핵심 아이디어 잇기", next: "다음 질문", apply: "실생활 적용" };
+  function modName(m) { return m.name || MOD_NAME[m.k] || (m.k === "x" && DES.extras[m.i] ? (DES.extras[m.i].rail || DES.extras[m.i].title) : "활동"); }
+  function norm(m) { return typeof m === "string" ? { k: m } : m; }
+  function stageCard(id, stage, n, m, title, sub) {
+    var c = card(id, stage + " " + n, m.title || title, m.sub || sub);
+    c.querySelector(".iq-step").textContent = stage + " " + n;
+    c.classList.add("iq-st-" + (stage === "도입" ? "in" : "out"));
+    return c;
+  }
+  function pickWire(c, sel, key) {
+    var g = c.querySelector(sel); if (!g) return;
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      state[key] = b.dataset.v; persist();
+    });
+  }
+  function confLog(v) { return { conf: confLabel(v) }; }
+  var MODS = {
+    phenomenon: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "현상 만나기", "먼저 현상을 보고, 무엇이 이상하거나 놀라운지 적어요.");
+      c.insertAdjacentHTML("beforeend", (DATA.hook ? '<div class="iq-hook"><b>🔭 오늘의 현상</b>' + DATA.hook + '</div>' : '') +
+        (m.see ? '<div class="iq-try"><b>👀 바로 아래에서 볼 것</b><p>' + esc(m.see) + '</p></div>' : '') +
+        (m.tryit !== false && DATA.tryit ? '<div class="iq-try"><b>✋ 지금 바로 해 보기</b><p>' + DATA.tryit + '</p></div>' : '') +
+        '<div class="iq-q"><div class="iq-qt">🤔 ' + esc(m.q || "무엇이 이상하거나 놀라운가요? 왜 그럴 것 같나요?") + '</div>' + ta("IQ_현상", "예) ~인데 ~라서 이상하다. 아마 ~ 때문일 것 같다.", 2) + '</div>');
+      saveRow(c, "기록하기", function (msg) {
+        if (!(state["IQ_현상"] || "").trim()) { msg.textContent = "한 줄이라도 적어 주세요."; return false; }
+        log("1 도입", "현상 반응", state["IQ_현상"]); done(id);
+      });
+      return c;
+    },
+    cartoon: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "누구 생각이 맞을까?", "두 친구의 생각 가운데 지금 내 생각에 가까운 쪽을 골라요. 맞고 틀림은 나중에 확인해요.");
+      var sc = DATA.scene || [];
+      c.insertAdjacentHTML("beforeend", (m.hook && DATA.hook ? '<div class="iq-hook"><b>🔭 오늘의 현상</b>' + DATA.hook + '</div>' : '') +
+        '<div class="iq-talk">' + sc.map(function (x, i) {
+          return '<div class="iq-say ' + (i ? "r" : "l") + '"><span class="who">' + esc(NAMES[i] || "친구") + '</span><p>' + x + '</p></div>';
+        }).join("") + '</div>' +
+        '<div class="iq-pick" data-pick="side">' + [NAMES[0], NAMES[1], "둘 다 일리 있어요", "아직 모르겠어요"].map(function (x) {
+          return '<button type="button" data-v="' + esc(x) + '" class="' + (state.side === x ? "on" : "") + '">' + esc(x) + '</button>';
+        }).join("") + '</div>' + ta("IQ_첫생각", "그렇게 생각한 까닭을 한 줄로 적어 보세요.", 1));
+      pickWire(c, '[data-pick="side"]', "side");
+      saveRow(c, "내 생각 기록하기", function (msg) {
+        if (!state.side) { msg.textContent = "먼저 한쪽을 골라 주세요."; return false; }
+        log("1 질문 만들기", "첫 생각", state.side + (state["IQ_첫생각"] ? " · " + state["IQ_첫생각"] : "")); done(id);
+      });
+      return c;
+    },
+    cloud: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "워드 클라우드 · 지금 떠오르는 낱말", "정답을 쓰는 게 아니에요. 떠오르는 낱말을 모아 반 전체의 생각을 한눈에 봐요.");
+      var w = state.cloud || [];
+      c.insertAdjacentHTML("beforeend", '<div class="iq-q"><div class="iq-qt">☁️ ' + esc(m.q || "이 주제를 들으면 떠오르는 낱말 3개") + '</div>' +
+        '<div class="iq-cloud-in">' + [0, 1, 2].map(function (i) { return '<input class="iq-in" data-cw="' + i + '" maxlength="12" placeholder="낱말 ' + (i + 1) + '" value="' + esc(w[i] || "") + '">'; }).join("") + '</div>' +
+        '<div class="iq-cloud-me"></div><small class="iq-note">반 친구들의 낱말은 선생님 대시보드의 \'학생 생각 모아보기\'에 워드 클라우드로 모여요.</small></div>');
+      var paint = function () { c.querySelector(".iq-cloud-me").innerHTML = (state.cloud || []).filter(Boolean).map(function (x, i) { return '<span class="s' + i + '">' + esc(x) + '</span>'; }).join(""); };
+      c.querySelectorAll("[data-cw]").forEach(function (x) { x.addEventListener("input", function () { state.cloud = state.cloud || []; state.cloud[x.dataset.cw] = x.value.trim(); persist(); paint(); }); });
+      paint();
+      saveRow(c, "낱말 보내기", function (msg) {
+        var ws = (state.cloud || []).filter(Boolean);
+        if (!ws.length) { msg.textContent = "낱말을 하나 이상 적어 주세요."; return false; }
+        log("1 도입", "워드 클라우드", ws.join(", ")); done(id);
+      });
+      return c;
+    },
+    questions: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "질문 만들기", "이 현상을 보고 떠오르는 나의 질문을 만들어요.");
+      c.insertAdjacentHTML("beforeend", (m.hook && DATA.hook ? '<div class="iq-hook"><b>🔭 오늘의 현상</b>' + DATA.hook + '</div>' : '') +
+        '<div class="iq-q"><div class="iq-stems">' + ["왜 ~할까?", "만약 ~라면 어떻게 될까?", "~와 ~은 무엇이 다를까?", "~을 어떻게 측정할 수 있을까?"].map(function (s) {
+          return '<button type="button">' + s + '</button>';
+        }).join("") + '</div>' +
+        [1, 2, 3].map(function (i) { return '<input class="iq-in" id="IQ_질문' + i + '" placeholder="나의 질문 ' + i + (i > 1 ? " (선택)" : "") + '" value="' + esc(state["IQ_질문" + i] || "") + '">'; }).join("") + '</div>');
+      var last = null;
+      c.querySelectorAll(".iq-in").forEach(function (i) { i.addEventListener("focus", function () { last = i; }); });
+      c.querySelector(".iq-stems").addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        var t = last || Array.prototype.find.call(c.querySelectorAll(".iq-in"), function (i) { return !i.value; }) || c.querySelector(".iq-in");
+        if (!t.value) t.value = b.textContent; t.focus(); state[t.id] = t.value; persist();
+      });
+      saveRow(c, "질문 등록하기", function (msg) {
+        var qs = [1, 2, 3].map(function (i) { return (state["IQ_질문" + i] || "").trim(); }).filter(function (x) { return x && !/^(왜 ~할까\?|만약 ~라면 어떻게 될까\?|~와 ~은 무엇이 다를까\?|~을 어떻게 측정할 수 있을까\?)$/.test(x); });
+        if (!qs.length) { msg.textContent = "나의 질문을 하나 이상 적어 주세요."; return false; }
+        qs.forEach(function (q, i) { log("1 질문 만들기", "나의 질문 " + (i + 1), q); }); done(id);
+      });
+      return c;
+    },
+    predict: function (id, st, n, m) {
+      var p = m.k === "vote" ? (DES.vote || {}) : (DATA.predict || {});
+      var c = stageCard(id, st, n, m, m.k === "vote" ? "오개념 투표" : "예측하기", m.k === "vote" ? "가장 그럴듯한 답에 한 표! 반 전체 투표 결과는 선생님 화면에 모이고, 정답은 수업 끝에 함께 확인해요." : "정답을 맞히는 시간이 아니에요. 지금의 내 생각을 기록해 두고 나중에 비교해요.");
+      c.insertAdjacentHTML("beforeend",
+        '<div class="iq-q"><div class="iq-qt">' + (m.k === "vote" ? "🗳️ " : "🔮 ") + p.q + '</div><div class="iq-pick col" data-pick="pred">' + (p.opts || []).map(function (o, i) {
+          return '<button type="button" data-v="' + i + '" class="' + (String(state.pred) === String(i) ? "on" : "") + '"><b>' + "ABCDE"[i] + '</b>' + o + '</button>';
+        }).join("") + '</div>' + ta("IQ_예측이유", "왜 그렇게 생각했나요? 경험이나 알고 있는 것을 근거로 적어 보세요.", 2) + '</div>' +
+        '<div class="iq-q"><div class="iq-qt">📏 이 주제를 지금 얼마나 알고 있나요?</div>' + conf("conf0", state.conf0) + '</div>');
+      pickWire(c, '[data-pick="pred"]', "pred");
+      saveRow(c, m.k === "vote" ? "투표하기" : "예측 기록하기", function (msg) {
+        if (state.pred == null) { msg.textContent = "하나를 골라 주세요."; return false; }
+        log("2 예측", "예측", "ABCDE"[state.pred] + ". " + (p.opts || [])[state.pred] + (state["IQ_예측이유"] ? " · 이유: " + state["IQ_예측이유"] : ""), confLog(state.conf0));
+        done(id);
+      });
+      return c;
+    },
+    goal: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "오늘의 핵심 질문과 목표", m.prev ? "" : "이 질문에 답할 수 있으면 오늘 수업을 해낸 거예요.");
+      c.insertAdjacentHTML("beforeend", (m.prev ? '<div class="iq-try"><b>🔗 지난 시간과 잇기</b><p>' + esc(m.prev) + '</p></div>' : '') +
+        '<div class="iq-dq"><span>이번 시간의 핵심 질문</span><b>' + esc(DATA.dq) + '</b></div>' +
+        '<div class="iq-goals"><b>🎯 오늘 수업이 끝나면 우리는</b><ol>' + (DATA.goals || []).map(function (g) { return "<li>" + g + "</li>"; }).join("") + '</ol></div>');
+      done(id);
+      return c;
+    },
+    cer: function (id, st, n, m) {
+      var c = step4(); c.id = id; ALIAS["iq-s4"] = id;
+      c.querySelector(".iq-step").textContent = st + " " + n;
+      c.classList.add("iq-st-out");
+      return c;
+    },
+    explain: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "설명하기", "관찰한 것을 근거로, 처음 현상이 왜 그렇게 보였는지 내 말로 설명해요.");
+      c.insertAdjacentHTML("beforeend", '<div class="iq-dq small"><span>핵심 질문</span><b>' + esc(DATA.dq) + '</b></div>' +
+        '<div class="iq-q"><div class="iq-qt">💬 ' + esc(m.q || "관찰한 것을 근거로 설명해 보세요.") + '</div>' + ta("IQ_설명", m.ph || "~을 관찰했더니 ~였다. 그 까닭은 ~ 때문이다.", 3) + '</div>');
+      saveRow(c, "설명 기록하기", function (msg) {
+        if (!(state["IQ_설명"] || "").trim()) { msg.textContent = "설명을 적어 주세요."; return false; }
+        log("4 설명", "설명", state["IQ_설명"]); done(id);
+      });
+      return c;
+    },
+    exit: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "출구 티켓", "교실을 나가기 전, 한 문장으로 답해요.");
+      c.insertAdjacentHTML("beforeend", '<div class="iq-q"><div class="iq-qt">🎟️ ' + esc(m.q || DATA.dq) + '</div>' + ta("IQ_출구", m.ph || "한 문장으로 답해요.", 2) + '</div>' +
+        '<div class="iq-q"><div class="iq-qt">📏 학습을 마친 지금, 나의 이해 정도</div>' + conf("conf2", state.conf2) + '</div>');
+      saveRow(c, "출구 티켓 내기", function (msg) {
+        if (!(state["IQ_출구"] || "").trim()) { msg.textContent = "한 문장을 적어 주세요."; return false; }
+        log("5 출구 티켓", "출구 티켓", state["IQ_출구"], confLog(state.conf2)); done(id);
+      });
+      return c;
+    },
+    summary3: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "3줄 요약", "오늘 배운 것을 세 줄로 정리해요.");
+      var L = m.lines || ["1) 오늘 알게 된 사실", "2) 그 까닭(원리)", "3) 생활이나 다른 현상에 적용하면"];
+      c.insertAdjacentHTML("beforeend", L.map(function (t, i) { return '<div class="iq-q"><div class="iq-qt">' + esc(t) + '</div>' + ta("IQ_요약" + i, "", 1) + '</div>'; }).join("") +
+        '<div class="iq-q"><div class="iq-qt">📏 학습을 마친 지금, 나의 이해 정도</div>' + conf("conf2", state.conf2) + '</div>');
+      saveRow(c, "요약 기록하기", function (msg) {
+        var v = L.map(function (t, i) { return (state["IQ_요약" + i] || "").trim(); });
+        if (!v.some(Boolean)) { msg.textContent = "한 줄 이상 적어 주세요."; return false; }
+        log("5 3줄 요약", "3줄 요약", v.join(" / "), confLog(state.conf2)); done(id);
+      });
+      return c;
+    },
+    check: function (id, st, n, m) {
+      var p = m.vote ? (DES.vote || {}) : (DATA.predict || {});
+      var c = stageCard(id, st, n, m, "처음 생각 다시 보기", "도입에서 고른 내 생각과 과학적 설명을 비교하고, 생각이 어떻게 바뀌었는지 적어요.");
+      c.insertAdjacentHTML("beforeend", '<div class="iq-then"></div>' +
+        '<div class="iq-check"><button type="button" class="btn ghost small" data-reveal>정답과 설명 확인하기</button><div class="iq-ans" hidden></div></div>' +
+        '<div class="iq-q"><div class="iq-qt">🔄 처음 생각과 지금 생각은 어떻게 달라졌나요? 무엇을 보고 달라졌나요?</div>' + ta("IQ_변화", "처음에는 ~라고 생각했는데, ~을 보고 ~라고 생각이 바뀌었다.", 3) + '</div>' +
+        '<div class="iq-q"><div class="iq-qt">📏 학습을 마친 지금, 나의 이해 정도</div>' + conf("conf2", state.conf2) + '</div>');
+      var paintThen = function () {
+        var o = (p.opts || [])[state.pred];
+        c.querySelector(".iq-then").innerHTML = (state.side ? '<div><span>처음 고른 편</span><b>' + esc(state.side) + '</b>' + (state["IQ_첫생각"] ? '<small>' + esc(state["IQ_첫생각"]) + '</small>' : '') + '</div>' : '') +
+          '<div><span>' + (m.vote ? "처음 투표" : "처음 예측") + '</span><b>' + (o ? "ABCDE"[state.pred] + ". " + esc(o) : "—") + '</b><small>이해도: ' + (confLabel(state.conf0) || "—") + '</small></div>';
+      };
+      paintThen(); c.addEventListener("mouseenter", paintThen);
+      c.querySelector("[data-reveal]").addEventListener("click", function () {
+        var a = c.querySelector(".iq-ans"); if (p.ans == null) return;
+        var hit = String(state.pred) === String(p.ans);
+        a.hidden = false; a.className = "iq-ans " + (state.pred == null ? "" : hit ? "ok" : "no");
+        a.innerHTML = (state.pred == null ? "" : hit ? "🎯 처음 생각이 과학적 설명과 같았어요. " : "🔍 처음 생각과 과학적 설명이 달랐어요. 생각이 자란 순간이에요! ") +
+          "<b>" + "ABCDE"[p.ans] + ". " + esc(p.opts[p.ans]) + "</b>" + (p.why ? "<span>" + p.why + "</span>" : "");
+        log("5 돌아보기", "예측 확인", hit ? "처음 예측과 같음" : "처음 예측과 다름", { result: hit ? "O" : "X" });
+      });
+      saveRow(c, "생각의 변화 기록하기", function (msg) {
+        if (!(state["IQ_변화"] || "").trim()) { msg.textContent = "생각의 변화를 적어 주세요."; return false; }
+        log("5 돌아보기", "생각의 변화", state["IQ_변화"], confLog(state.conf2)); done(id);
+      });
+      return c;
+    },
+    reflect: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "자기·동료 성찰", "새로 알게 된 것, 헷갈리는 것, 모둠에서 내가 한 일을 돌아봐요.");
+      var Q = [["IQ_알게된것", "💡 새롭게 알게 된 것"], ["IQ_헷갈림", "🌀 아직 헷갈리는 것"]].concat(m.team ? [["IQ_기여", "🤝 모둠에서 내가 맡은 일과 친구에게 고마운 점"]] : []);
+      c.insertAdjacentHTML("beforeend", Q.map(function (q) { return '<div class="iq-q"><div class="iq-qt">' + q[1] + '</div>' + ta(q[0], "", 2) + '</div>'; }).join("") +
+        '<div class="iq-q"><div class="iq-qt">📏 학습을 마친 지금, 나의 이해 정도</div>' + conf("conf2", state.conf2) + '</div>');
+      saveRow(c, "성찰 기록하기", function (msg) {
+        if (!Q.some(function (q) { return (state[q[0]] || "").trim(); })) { msg.textContent = "한 칸 이상 적어 주세요."; return false; }
+        Q.forEach(function (q, i) { if ((state[q[0]] || "").trim()) log("5 성찰", q[1].replace(/^\S+\s/, ""), state[q[0]], i === 0 ? confLog(state.conf2) : null); });
+        done(id);
+      });
+      return c;
+    },
+    idea: function (id, st, n, m) {
+      var c = stageCard(id, st, n, m, "핵심 아이디어와 잇기", "맨 위 '큰 생각' 카드를 다시 보고, 오늘 배운 것이 어느 부분을 설명하는지 적어요.");
+      c.insertAdjacentHTML("beforeend", '<div class="iq-q">' + ta("IQ_아이디어", "예) 오늘 배운 ~는 큰 생각 중 '~' 부분을 설명해 준다. 왜냐하면 ~", 2) + '</div>');
+      saveRow(c, "기록하기", function (msg) {
+        if (!(state["IQ_아이디어"] || "").trim()) { msg.textContent = "한 줄 이상 적어 주세요."; return false; }
+        log("5 돌아보기", "핵심 아이디어 잇기", state["IQ_아이디어"]); done(id);
+      });
+      return c;
+    },
+    next: function (id, st, n, m) {
+      var c = step6(); c.id = id; ALIAS["iq-s6"] = id;
+      c.querySelector(".iq-step").textContent = st + " " + n;
+      c.classList.add("iq-st-out");
+      return c;
+    },
+    x: function (id, st, n, m) {
+      var c = extraCard(DES.extras[m.i], m.i, id);
+      c.querySelector(".iq-step").textContent = st + " " + n;
+      c.classList.add(st === "도입" ? "iq-st-in" : "iq-st-out");
+      return c;
+    }
+  };
+  MODS.vote = MODS.predict;
+
+  function startFlow(wrap, kids, hero) {
+    var intro = (DES.intro || []).map(norm), close = (DES.close || []).map(norm);
+    // 단계 막대: 도입 모듈 · 전개 · 평가 모듈
+    STEPS.length = 0;
+    intro.forEach(function (m, i) { m.id = "iq-m" + i; STEPS.push({ id: m.id, n: STEPS.length + 1, name: modName(m), st: "in" }); });
+    STEPS.push({ id: "iq-act", n: STEPS.length + 1, name: DES.devName || "전개 활동", st: "dev" });
+    close.forEach(function (m, i) { m.id = "iq-c" + i; STEPS.push({ id: m.id, n: STEPS.length + 1, name: modName(m), st: "out" }); });
+    var r = rail(), lb = linkBar(), plan = planCard();
+    if (hero) hero.after(r); else wrap.insertBefore(r, wrap.firstChild);
+    r.after(lb); lb.after(plan);
+    var at = plan;
+    var head = function (label, title, sub) { var d = el("div", "iq-divider iq-stage", '<span>' + label + '</span><b>' + title + '</b><small>' + sub + '</small>'); return d; };
+    var h1 = head("도입", DES.introName || "생각 깨우기", esc(DES.introWhy || "")); at.after(h1); at = h1;
+    intro.forEach(function (m, i) { var c = MODS[m.k](m.id, "도입", i + 1, m); at.after(c); at = c; });
+    var acts = actCards();
+    var secs = acts.length ? acts : kids("section").filter(function (x) { return !x.classList.contains("iq-card") && x.dataset.part !== "submit"; });
+    var subs = wrap.querySelectorAll('[data-part="submit"]');
+    var sub = subs.length ? subs[subs.length - 1] : null;
+    if (sub) sub.id = sub.id || "iq-submit";
+    var first = secs.find(function (x) { return x.compareDocumentPosition(at) & Node.DOCUMENT_POSITION_PRECEDING; }) || secs[0];
+    var actHead = head("전개", esc(DES.devName || "전개 활동"), esc(DES.devWhy || "아래 활동을 차례로 하고, 막히면 🤖 AI 힌트 도우미에게 물어보세요."));
+    actHead.id = "iq-act";
+    if (first) first.before(actHead); else at.after(actHead);
+    (DES.extras || []).forEach(function (x, i) { if (x.at === "dev" || x.at === "afterS2") x._c = extraCard(x, i); });
+    var devX = (DES.extras || []).filter(function (x) { return x._c; });
+    devX.reduce(function (prev, x) { prev.after(x._c); return x._c; }, actHead);
+    devX.forEach(function (x) { x._c.querySelector(".iq-step").textContent = "전개 · " + (x.step || "활동"); });
+    if (DES.mid !== false) {
+      var later = secs.slice(1);
+      var anchor = later.find(function (x) { return /스스로 확인|5분 테스트|결과 정리|스스로 점검|확인 문제|문제 풀이|워크시트/.test(cardName(x)); }) || null;
+      if (anchor) { var mc = midCheck(); mc.querySelector(".iq-step").textContent = "전개 · 점검"; anchor.before(mc); }
+    }
+    (DES.extras || []).forEach(function (x, i) { if (x.at === "beforeQuiz" && anchorQuiz()) anchorQuiz().before(extraCard(x, i)); });
+    function anchorQuiz() { return secs.find(function (x) { return /스스로 확인|5분 테스트|결과 정리/.test(cardName(x)); }); }
+    var endAt = sub || kids("footer")[0] || null;
+    var h3 = head("평가", DES.closeName || "정리하고 확인하기", esc(DES.closeWhy || ""));
+    var outs = [h3].concat(close.map(function (m, i) { return MODS[m.k](m.id, "평가", i + 1, m); }));
+    outs.forEach(function (x) { if (endAt) endAt.before(x); else wrap.appendChild(x); });
+    document.querySelectorAll(".iq-card").forEach(function (c) { if (!c.dataset.kept) { wireConf(c); keep(c); c.dataset.kept = 1; } });
   }
 
   // ── AI 힌트 도우미 ─────────────────────────────────
@@ -672,6 +932,7 @@
     document.body.classList.add("iq-on");
     var kids = function (sel) { return Array.prototype.filter.call(wrap.querySelectorAll(sel), function (x) { return x.parentNode === wrap; }); };
     var hero = wrap.querySelector(".lb-hero") || kids("header")[0] || kids(".kispp-back")[0] || null;
+    if (DES && DES.intro) { startFlow(wrap, kids, hero); return finish(); }
     var r = rail(), lb = linkBar(), s1 = step1(), s2 = step2();
     if (hero) hero.after(r); else wrap.insertBefore(r, wrap.firstChild);
     r.after(lb);
@@ -713,6 +974,9 @@
     document.querySelectorAll(".iq-card").forEach(function (c) { wireConf(c); keep(c); });
     document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#iq-s1, #iq-s2")) document.dispatchEvent(new Event("iq:changed")); });
     document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#iq-s1 .iq-pick, #iq-s2 .iq-pick")) setTimeout(function () { document.dispatchEvent(new Event("iq:changed")); }, 0); });
+    finish();
+  }
+  function finish() {
     syncSubmitFields();
     paintRail(); paintLink();
     // 레일: 화면에 보이는 단계 표시

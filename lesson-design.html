@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="locked">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>과학 수업 설계 지도</title>
 <meta name="claude:search" content="과학 수업 차시 유형 32가지와 학습 모델 34가지를 서로 연결해 탐색하는 인터랙티브 안내서입니다. 교육과정 영역을 고르면 어울리는 차시 유형과 학습 모델, 도입·전개·평가 흐름, 중학교 수업 주제가 함께 펼쳐집니다. 카드와 연결 지도(행렬), 메뉴판, 비교표로 구성된 흰 바탕의 과학 도판 같은 페이지입니다. 수업 설계 가이드, 교수 모형 사전.">
@@ -134,10 +135,54 @@ body.open #panel{transform:none}
 .pair{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:8px}
 .pair b{display:block;margin-bottom:4px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+html.locked body>*:not(#gate){display:none!important}
+#gate{display:none}html.locked #gate{display:grid;place-items:center;min-height:100vh;padding:16px;background:var(--blue)}
+.gbox{background:var(--bg);border-radius:16px;padding:28px;width:min(420px,100%)}
+#gateKey{font:inherit;font-size:16px;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px;min-height:44px}
+#gateGo{width:100%}
 </style>
+<script src="js/config.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="gate" role="dialog" aria-labelledby="gateT">
+ <form id="gateF" class="gbox">
+  <h1 id="gateT" style="font-size:28px">과학 수업 설계 지도</h1>
+  <p class="note" style="margin:8px 0 16px">교사용 도구입니다. 교사 대시보드와 같은 입장 코드를 넣어 주세요.</p>
+  <input id="gateKey" type="password" placeholder="입장 코드" autocomplete="current-password" aria-label="입장 코드">
+  <button class="btn solid" id="gateGo" type="submit">들어가기</button>
+  <p id="gateMsg" class="note" style="margin:12px 0 0;min-height:1.5em" aria-live="polite"></p>
+  <p style="margin:6px 0 0"><a href="./">← KISPP 과학실로 돌아가기</a></p>
+ </form>
+</div>
+<script>
+{
+const html=document.documentElement, $=id=>document.getElementById(id);
+const URLS=(window.KISPP_CONFIG&&KISPP_CONFIG.SUBMIT_URLS)||{};
+const order=['중1','중2','중3','고1'].filter(g=>URLS[g]);
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+const open=()=>{html.classList.remove('locked');ss.set('kispp-design-ok','1');};
+const msg=t=>{$('gateMsg').textContent=t;};
+async function check(key){
+  msg('확인하는 중…');$('gateGo').disabled=true;
+  let reason='시트에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
+  for(const g of order){
+    try{
+      const r=await fetch(URLS[g]+'?action=dash&key='+encodeURIComponent(key)+'&ws=__gate__&days=1',{cache:'no-store'});
+      const j=JSON.parse(await r.text());
+      if(j.ok){ss.set('kispp-tkey',key);open();return;}
+      if(j.error==='bad_key'){reason='입장 코드가 맞지 않아요.';break;}
+      reason=j.message||reason;
+    }catch(e){}
+  }
+  $('gateGo').disabled=false;msg(reason);$('gateKey').select();
+}
+if(ss.get('kispp-design-ok')==='1')open();
+else{const k=ss.get('kispp-tkey');if(k){$('gateKey').value=k;check(k);}else $('gateKey').focus();}
+$('gateF').addEventListener('submit',e=>{e.preventDefault();const k=$('gateKey').value.trim();if(k)check(k);else $('gateKey').focus();});
+}
+</script>
+
 <nav class="top" aria-label="목차"><div class="wrap scroll">
 <a href="./" style="font-weight:700">← KISPP 과학실</a><a href="#design">설계 도우미</a><a href="#types">차시 유형 32</a><a href="#models">학습 모델 34</a><a href="#map">연결 지도</a><a href="#menu">도입·전개·평가</a><a href="#curriculum">교육과정 모델</a><a href="#assess">평가 틀</a><a href="#pairs">헷갈리는 짝</a><a href="#examples">적용 예시</a><a href="#sources">출처</a>
 </div></nav>

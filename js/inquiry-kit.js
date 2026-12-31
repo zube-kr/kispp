@@ -13,6 +13,8 @@
   var m = location.pathname.match(/materials\/([a-z0-9]+-\d+)\/([\w-]+)\.html/);
   var SLUG = m ? m[1] + "/" + m[2] : "";
   var DATA = (window.KISPP_INQUIRY || {})[SLUG];
+  // 차시 설계(차시 유형·학습 모델·핵심 아이디어)가 있으면 단계 이름과 추가 활동을 그 모델에 맞춤 (data/inquiry-g1.js 의 design)
+  var DES = (DATA && DATA.design) || null;
   var CFG = window.KISPP_CONFIG || {};
   var URL_ = CFG.LMS_URL || "";
   var GRADE_NO = (CFG.GRADE_TAB || "").replace(/[^0-9]/g, "") || "1";
@@ -79,6 +81,7 @@
     { id: "iq-s5", n: 5, name: "돌아보기" },
     { id: "iq-s6", n: 6, name: "다음 질문" }
   ];
+  if (DES && DES.rail) STEPS.forEach(function (s, i) { if (DES.rail[i]) s.name = DES.rail[i]; });
   function done(id) { state.done = state.done || {}; state.done[id] = 1; persist(); paintRail(); }
 
   function rail() {
@@ -97,7 +100,7 @@
       a.classList.toggle("ok", ok);
     });
     var p = actProgress(), lab = document.querySelector('.iq-rail a[data-step="iq-act"] span');
-    if (lab && p.total) lab.textContent = "탐구·개념 " + p.done + "/" + p.total;
+    if (lab && p.total) lab.textContent = STEPS[2].name + " " + p.done + "/" + p.total;
   }
   function actCards() {
     return Array.prototype.filter.call(document.querySelectorAll("section.card"), function (s) {
@@ -159,6 +162,8 @@
   }
 
   function card(id, step, title, sub) {
+    var tt = DES && DES.titles && DES.titles[id.replace("iq-", "")];
+    if (tt) { title = tt[0] || title; sub = tt[1] || sub; }
     var c = el("section", "card iq-card");
     c.id = id; c.setAttribute("data-nocheck", "");
     c.innerHTML = '<div class="iq-head"><span class="iq-step">STEP ' + step + '</span><div><h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>';
@@ -224,7 +229,7 @@
       '<div class="iq-reveal" ' + (state.done && state.done["iq-s1"] ? "" : "hidden") + '>' +
       '<div class="iq-dq"><span>이번 시간의 핵심 질문</span><b>' + esc(DATA.dq) + '</b></div>' +
       '<div class="iq-goals"><b>🎯 학습 목표와 성공 기준</b><ol>' + (DATA.goals || []).map(function (g) { return "<li>" + g + "</li>"; }).join("") + '</ol>' +
-      '<div class="iq-path">학습 순서 · 예측하기 → 탐구·개념 활동 → 중간 점검 → 주장·근거·이유로 설명하기 → 돌아보기 → 나의 다음 질문</div></div></div>');
+      '<div class="iq-path">학습 순서 · ' + (DES && DES.rail ? esc(DES.rail.slice(1).join(" → ")) : "예측하기 → 탐구·개념 활동 → 중간 점검 → 주장·근거·이유로 설명하기 → 돌아보기 → 나의 다음 질문") + '</div></div></div>');
     c.querySelector('[data-pick="side"]').addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
@@ -338,6 +343,7 @@
       ["실험·시뮬레이션 직접 해 보기", "그림·그래프 해석하기", "친구와 토의하기", "AI 힌트 도우미에게 묻기", "개념 정리 다시 읽기"].map(function (x) {
         return '<button type="button" data-v="' + x + '" class="' + (state.strat === x ? "on" : "") + '">' + x + '</button>';
       }).join("") + '</div></div>' +
+      (DES ? '<div class="iq-q"><div class="iq-qt">🧩 핵심 아이디어와 잇기: 오늘 배운 것은 맨 위 \'단원의 큰 생각\'의 어느 부분을 설명해 주나요? <small>(선택)</small></div>' + ta("IQ_아이디어", "예) 오늘 배운 ~는 큰 생각 중 '~' 부분을 설명해 준다. 왜냐하면 ~", 2) + '</div>' : '') +
       '<div class="iq-q"><div class="iq-qt">📏 학습을 마친 지금, 나의 이해 정도</div>' + conf("conf2", state.conf2) + '</div>');
     var paintThen = function () {
       var o = (p.opts || [])[state.pred];
@@ -366,6 +372,7 @@
       if (!(state["IQ_변화"] || "").trim()) { msg.textContent = "생각의 변화를 적어 주세요."; return false; }
       log("5 돌아보기", "생각의 변화", state["IQ_변화"], { conf: confLabel(state.conf2) });
       if (state.strat) log("5 돌아보기", "도움이 된 방법", state.strat);
+      if ((state["IQ_아이디어"] || "").trim()) log("5 돌아보기", "핵심 아이디어 잇기", state["IQ_아이디어"]);
       done("iq-s5");
     });
     return c;
@@ -384,6 +391,115 @@
       done("iq-s6");
     });
     return c;
+  }
+
+  // ── 차시 설계 카드 · 모델별 추가 활동 ─────────────────────
+  function listHtml(a) { return (Array.isArray(a) ? a : a ? [a] : []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
+  function planCard() {
+    var c = el("section", "card iq-card iq-plan");
+    c.id = "iq-plan"; c.setAttribute("data-nocheck", "");
+    var f = DES.focus || {}, m = DES.model || {};
+    c.innerHTML = '<div class="iq-head"><span class="iq-step">큰 생각</span><div><h2>이 차시는 단원의 어떤 큰 생각과 이어질까?</h2>' +
+      '<p>2022 개정 교육과정의 핵심 아이디어와 성취기준이에요. 차시를 마칠 때 다시 돌아와 확인해요.</p></div></div>' +
+      '<div class="iq-idea"><span>핵심 아이디어 · 지구와 우주</span><ul>' + listHtml(DES.idea) + '</ul>' +
+      (DES.unit ? '<div class="iq-unit"><b>단원의 큰 생각 (쉬운 말로)</b>' + esc(DES.unit) + '</div>' : '') +
+      (DES.ideaNote ? '<small>' + esc(DES.ideaNote) + '</small>' : '') + '</div>' +
+      '<div class="iq-std"><b>📜 성취기준</b><ul>' + listHtml(DES.std) + '</ul>' + (DES.stdNote ? '<small>' + esc(DES.stdNote) + '</small>' : '') + '</div>' +
+      '<div class="iq-focus">' +
+      '<div><span>지식·이해</span>' + esc(f.know || "") + '</div>' +
+      '<div><span>과정·기능</span>' + esc(f.skill || "") + '</div>' +
+      '<div><span>가치·태도</span>' + esc(f.value || "") + '</div></div>' +
+      '<details class="iq-design"><summary>수업 설계 보기 · 차시 유형 ' + esc((DES.type || [])[0]) + ' ' + esc((DES.type || [])[1]) + ' · ' + esc(m.name || "") + '</summary>' +
+      '<div class="iq-design-in"><div class="iq-tags"><span class="t1">차시 유형 ' + esc((DES.type || [])[0]) + ' · ' + esc((DES.type || [])[1]) + '</span>' +
+      '<span class="t2">학습 모델 · ' + esc(m.name || "") + '</span>' + (m.sub ? '<span class="t3">보조 · ' + esc(m.sub) + '</span>' : '') + '</div>' +
+      (m.flow ? '<div class="iq-flow">' + m.flow.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("<i>→</i>") + '</div>' : '') +
+      (DES.why ? '<p>' + esc(DES.why) + '</p>' : '') + '</div></details>';
+    return c;
+  }
+  var EXTRA_STEP = { afterS2: "2+", beforeMid: "3+", beforeS4: "3+", afterS4: "4+", afterS5: "5+" };
+  var EXTRA_LOG = { afterS2: "2", beforeMid: "3", beforeS4: "3", afterS4: "4", afterS5: "5" };
+  function extraCard(x, i) {
+    var id = "iq-x" + i, c = card(id, x.step || EXTRA_STEP[x.at] || "+", esc(x.title || ""), esc(x.sub || ""));
+    c.classList.add("iq-extra");
+    var stepLog = (EXTRA_LOG[x.at] || "3") + " " + (x.step || "활동");
+    var html = "";
+    if (x.kind === "jigsaw") {
+      html += '<div class="iq-q"><div class="iq-qt">👥 내가 맡은 전문가 모둠</div><div class="iq-pick col" data-pick="jig">' + (x.groups || []).map(function (g, k) {
+        return '<button type="button" data-v="' + k + '" class="' + (String(state["JIG_" + i]) === String(k) ? "on" : "") + '"><b>' + esc(g.name) + '</b>' + esc(g.task) + '</button>';
+      }).join("") + '</div></div>';
+    }
+    if (x.kind === "sketch") {
+      var ref = x.ref ? state["SK_" + x.ref] : null;
+      html += '<div class="iq-try"><b>✏️ 그리기 과제</b><p>' + esc(x.prompt || "") + '</p></div>' +
+        (x.ref ? '<div class="iq-sk-ref"><span>처음 모형</span>' + (ref ? '<img alt="처음 그린 모형" src="' + ref + '">' : '<em>처음 모형을 아직 그리지 않았어요.</em>') +
+          (state["IQ_" + x.ref] ? '<small>' + esc(state["IQ_" + x.ref]) + '</small>' : '') + '</div>' : '') +
+        '<div class="iq-sk"><div class="iq-sk-bar">' + (x.ref ? '<button type="button" data-pen="#dc2626" class="on">빨강</button><button type="button" data-pen="#1f2937">검정</button>'
+          : '<button type="button" data-pen="#1f2937" class="on">검정</button><button type="button" data-pen="#f59e0b">노랑(빛)</button><button type="button" data-pen="#2563eb">파랑</button>') +
+        '<button type="button" data-clear>모두 지우기</button></div><canvas width="760" height="340"></canvas></div>' +
+        ta("IQ_" + x.key, x.ref ? "맞은 점: ~ / 고친 점: ~ / 고치게 만든 증거: ~" : "내 모형 설명: ~이기 때문에 ~처럼 보인다.", 3);
+    }
+    if (x.chips) html += '<div class="iq-stems" data-chips>' + x.chips.map(function (w) { return '<button type="button">' + esc(w) + '</button>'; }).join("") + '</div>';
+    if (x.checks) html += '<div class="iq-self">' + x.checks.map(function (t, k) {
+      return '<label><input type="checkbox" data-xc="' + k + '"' + ((state["XC_" + i] || [])[k] ? " checked" : "") + '> ' + esc(t) + '</label>';
+    }).join("") + '</div>';
+    (x.qs || []).forEach(function (q) {
+      html += '<div class="iq-q"><div class="iq-qt">' + esc(q.q) + '</div>' + ta("IQ_" + q.key, q.ph || "", q.rows || 2) + '</div>';
+    });
+    c.insertAdjacentHTML("beforeend", html);
+    var jp = c.querySelector('[data-pick="jig"]');
+    if (jp) jp.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      jp.querySelectorAll("button").forEach(function (y) { y.classList.toggle("on", y === b); });
+      state["JIG_" + i] = b.dataset.v; persist();
+    });
+    c.querySelectorAll("[data-xc]").forEach(function (cb) {
+      cb.addEventListener("change", function () { var a = state["XC_" + i] = state["XC_" + i] || []; a[cb.dataset.xc] = cb.checked; persist(); });
+    });
+    var chips = c.querySelector("[data-chips]");
+    if (chips) {
+      var tgt = c.querySelector("textarea");
+      c.querySelectorAll("textarea").forEach(function (t) { t.addEventListener("focus", function () { tgt = t; }); });
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b || !tgt) return;
+        var v = tgt.value, add = b.textContent;
+        tgt.value = v + (v && !/[\s\n]$/.test(v) ? " " : "") + add; tgt.focus();
+        state[tgt.dataset.key] = tgt.value; persist();
+      });
+    }
+    if (x.kind === "sketch") wireSketch(c, x);
+    keep(c);
+    saveRow(c, "기록하기", function (msg) {
+      var texts = (x.qs || []).map(function (q) { return [q.q, (state["IQ_" + q.key] || "").trim()]; });
+      if (x.kind === "sketch") texts.push([x.title, (state["IQ_" + x.key] || "").trim()]);
+      if (x.kind === "jigsaw" && state["JIG_" + i] == null) { msg.textContent = "먼저 맡은 전문가 모둠을 골라 주세요."; return false; }
+      if (!texts.some(function (t) { return t[1]; })) { msg.textContent = "한 칸 이상 적어 주세요."; return false; }
+      if (x.kind === "jigsaw") log(stepLog, "전문가 모둠", (x.groups[state["JIG_" + i]] || {}).name || "");
+      if (x.checks) log(stepLog, x.title + " 체크", (state["XC_" + i] || []).filter(Boolean).length + "/" + x.checks.length);
+      texts.forEach(function (t) { if (t[1]) log(stepLog, String(t[0]).replace(/^[^\w가-힣\[]+/, "").slice(0, 80), t[1]); });
+      done(id);
+    });
+    return c;
+  }
+  function wireSketch(c, x) {
+    var cv = c.querySelector("canvas"), g = cv.getContext("2d"), pen = c.querySelector("[data-pen].on").dataset.pen, drawing = false, key = "SK_" + x.key;
+    var paintBg = function () { g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); };
+    paintBg();
+    if (state[key]) { var im = new Image(); im.onload = function () { g.drawImage(im, 0, 0); }; im.src = state[key]; }
+    else if (x.ref && state["SK_" + x.ref]) { var im2 = new Image(); im2.onload = function () { g.globalAlpha = 0.45; g.drawImage(im2, 0, 0); g.globalAlpha = 1; }; im2.src = state["SK_" + x.ref]; }
+    var pos = function (e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.addEventListener("pointerdown", function (e) { drawing = true; cv.setPointerCapture(e.pointerId); var p = pos(e); g.beginPath(); g.moveTo(p[0], p[1]); e.preventDefault(); });
+    cv.addEventListener("pointermove", function (e) {
+      if (!drawing) return; var p = pos(e);
+      g.strokeStyle = pen; g.lineWidth = pen === "#f59e0b" ? 6 : 3; g.lineCap = "round"; g.lineJoin = "round"; g.lineTo(p[0], p[1]); g.stroke();
+    });
+    var end = function () { if (!drawing) return; drawing = false; try { state[key] = cv.toDataURL("image/jpeg", 0.7); persist(); } catch (e) {} };
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    c.querySelector(".iq-sk-bar").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-clear")) { paintBg(); delete state[key]; persist(); return; }
+      c.querySelectorAll("[data-pen]").forEach(function (y) { y.classList.toggle("on", y === b); });
+      pen = b.dataset.pen;
+    });
   }
 
   // ── AI 힌트 도우미 ─────────────────────────────────
@@ -558,7 +674,10 @@
     var hero = wrap.querySelector(".lb-hero") || kids("header")[0] || kids(".kispp-back")[0] || null;
     var r = rail(), lb = linkBar(), s1 = step1(), s2 = step2();
     if (hero) hero.after(r); else wrap.insertBefore(r, wrap.firstChild);
-    r.after(lb); lb.after(s1); s1.after(s2);
+    r.after(lb);
+    var plan = DES ? planCard() : null;
+    if (plan) { lb.after(plan); plan.after(s1); } else lb.after(s1);
+    s1.after(s2);
     // 기존 활동: [확인하기]가 있는 카드(ws-kit), 없으면 본문의 구간(section)들
     var acts = actCards();
     var secs = acts.length ? acts : kids("section").filter(function (x) { return !x.classList.contains("iq-card") && x.dataset.part !== "submit"; });
@@ -566,7 +685,7 @@
     var sub = subs.length ? subs[subs.length - 1] : null;
     if (sub) sub.id = sub.id || "iq-submit";
     var first = secs.find(function (x) { return x.compareDocumentPosition(s2) & Node.DOCUMENT_POSITION_PRECEDING; }) || secs[0];
-    var actHead = el("div", "iq-divider", '<span>STEP 3</span><b>탐구·개념 활동</b><small>' + (acts.length
+    var actHead = el("div", "iq-divider", '<span>STEP 3</span><b>' + (DES ? esc(STEPS[2].name) + ' 활동' : '탐구·개념 활동') + '</b><small>' + (acts.length
       ? "각 활동 끝의 [확인하기]로 스스로 점검해요. 처음 틀리면 힌트가, 한 번 더 확인하면 해설이 열려요."
       : "아래 활동을 차례로 해 보고, 막히면 🤖 AI 힌트 도우미에게 물어보세요.") + '</small>');
     actHead.id = "iq-act";
@@ -575,11 +694,22 @@
     var later = secs.slice(1);
     var anchor = later.find(function (x) { return /스스로 확인|5분 테스트|결과 정리|스스로 점검|확인 문제|문제 풀이|워크시트/.test(cardName(x)); }) ||
       later.find(function (x) { return /quiz/.test(x.dataset.part || ""); }) || secs[Math.max(1, Math.round(secs.length * 0.66))] || null;
-    if (anchor) anchor.before(midCheck());
+    var mid = midCheck();
+    if (anchor) anchor.before(mid);
     var s4 = step4(), s5 = step5(), s6 = step6();
     var endHead = el("div", "iq-divider", '<span>마무리</span><b>설명하고 돌아보기</b><small>배운 것을 내 말로 설명하고, 생각의 변화를 기록해요.</small>');
     var endAt = sub || kids("footer")[0] || null;
     [endHead, s4, s5, s6].forEach(function (x) { if (endAt) endAt.before(x); else wrap.appendChild(x); });
+    // 모델별 추가 활동
+    ((DES && DES.extras) || []).forEach(function (x, i) {
+      var c = extraCard(x, i);
+      if (x.at === "afterS2") actHead.before(c);
+      else if (x.at === "beforeMid" && mid.parentNode) mid.before(c);
+      else if (x.at === "beforeS4") s4.before(c);
+      else if (x.at === "afterS4") s4.after(c);
+      else if (x.at === "afterS5") s5.after(c);
+      else s4.before(c);
+    });
     document.querySelectorAll(".iq-card").forEach(function (c) { wireConf(c); keep(c); });
     document.addEventListener("input", function (e) { if (e.target.closest && e.target.closest("#iq-s1, #iq-s2")) document.dispatchEvent(new Event("iq:changed")); });
     document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#iq-s1 .iq-pick, #iq-s2 .iq-pick")) setTimeout(function () { document.dispatchEvent(new Event("iq:changed")); }, 0); });

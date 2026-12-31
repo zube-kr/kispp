@@ -168,3 +168,42 @@ section.card.iq-card::before{ content:""; position:absolute; inset:0 0 auto 0; h
 :where(.iq-card, .iq-link, .iq-ai) .btn:disabled{ opacity:.5; }
 .iq-on .iq-rail, .iq-on .iq-link, .iq-on .iq-card, .iq-on .iq-divider{ margin-top:16px; margin-bottom:16px; }
 .iq-on .wrap > .iq-rail, .iq-on .wrap > .iq-link, .iq-on .wrap > .iq-card, .iq-on .wrap > .iq-divider{ margin-top:0; margin-bottom:0; }
+
+/* 차시 설계 카드 (data의 design이 있을 때) */
+.iq-plan .iq-step{ background:linear-gradient(135deg,#7c3aed,#4f46e5); }
+.iq-plan::before{ background:linear-gradient(90deg,#7c3aed,#4f46e5) !important; }
+.iq-idea{ background:linear-gradient(135deg,#f5f3ff,#eef2ff); border:1px solid #ddd6fe; border-radius:14px; padding:12px 16px; margin-bottom:10px; }
+.iq-idea > span{ display:block; font-size:12px; font-weight:800; color:#6d28d9; letter-spacing:.03em; margin-bottom:4px; }
+.iq-idea ul, .iq-std ul{ margin:0; padding-left:18px; }
+.iq-idea li{ font-size:15px; font-weight:700; line-height:1.6; color:#2e1065; }
+.iq-idea small, .iq-std small{ display:block; margin-top:6px; font-size:12px; color:var(--ink-soft, #5e7375); line-height:1.55; }
+.iq-unit{ margin-top:8px; font-size:14px; line-height:1.6; color:#3b0764; }
+.iq-unit b{ display:block; font-size:12px; color:#7c3aed; }
+.iq-std{ font-size:13.5px; line-height:1.6; margin-bottom:10px; }
+.iq-std b{ display:block; margin-bottom:2px; }
+.iq-focus{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom:10px; }
+.iq-focus > div{ border:1px solid #e5e7eb; border-radius:12px; padding:8px 12px; font-size:13px; line-height:1.55; background:#fafafa; }
+.iq-focus span{ display:block; font-size:11.5px; font-weight:800; margin-bottom:2px; }
+.iq-focus > div:nth-child(1) span{ color:#2563eb; } .iq-focus > div:nth-child(2) span{ color:#059669; } .iq-focus > div:nth-child(3) span{ color:#d97706; }
+.iq-design summary{ cursor:pointer; font-size:13px; font-weight:700; color:var(--iq-a); padding:6px 0; }
+.iq-design-in{ border-top:1px dashed #d7dcef; padding-top:10px; font-size:13.5px; line-height:1.65; }
+.iq-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.iq-tags span{ font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; }
+.iq-tags .t1{ background:#fef3c7; color:#92400e; } .iq-tags .t2{ background:#e0e7ff; color:#3730a3; } .iq-tags .t3{ background:#ecfeff; color:#155e75; }
+.iq-flow{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-bottom:8px; }
+.iq-flow span{ font-size:12.5px; font-weight:700; background:#f1f5f9; border-radius:8px; padding:3px 9px; }
+.iq-flow i{ font-style:normal; color:#94a3b8; font-size:12px; }
+
+/* 모델별 추가 활동 */
+.iq-extra .iq-step{ background:linear-gradient(135deg,#0ea5a8,#10b981); }
+.iq-extra::before{ background:linear-gradient(90deg,#0ea5a8,#10b981) !important; }
+.iq-sk{ border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; margin:8px 0; background:#fff; }
+.iq-sk-bar{ display:flex; gap:6px; padding:6px 8px; background:#f8fafc; border-bottom:1px solid #e2e8f0; }
+.iq-sk-bar button{ font:inherit; font-size:12.5px; font-weight:700; border:1px solid #cbd5e1; background:#fff; border-radius:8px; padding:4px 10px; cursor:pointer; }
+.iq-sk-bar button.on{ background:var(--iq-a); color:#fff; border-color:var(--iq-a); }
+.iq-sk-bar button[data-clear]{ margin-left:auto; }
+.iq-sk canvas{ display:block; width:100%; height:auto; aspect-ratio:760/340; touch-action:none; cursor:crosshair; }
+.iq-sk-ref{ display:flex; flex-direction:column; gap:4px; margin:6px 0; font-size:13px; }
+.iq-sk-ref > span{ font-size:12px; font-weight:800; color:var(--ink-soft, #5e7375); }
+.iq-sk-ref img{ max-width:380px; width:100%; border:1px solid #e2e8f0; border-radius:10px; }
+.iq-extra [data-pick="jig"] button b{ width:auto; height:auto; padding:2px 8px; white-space:nowrap; }

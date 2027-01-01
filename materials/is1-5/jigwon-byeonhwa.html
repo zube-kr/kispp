@@ -8,6 +8,14 @@
 <title>통합과학1 Ⅲ-1-2 — 지권의 변화와 영향</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동</span>화산 활동을 소재로 시나리오 만들기</div>
     <div class="card-hint">카드를 시간 순서로 나열해 화산 활동 시나리오를 만들어 보세요. 아래 정답은 하나의 예시 순서예요.</div>
+    <figure class="fig mid"><img src="img/jigwon-byeonhwa-p102-scenario.jpg" alt="화산 활동과 관련된 다양한 모습 (가)~(마)" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 102쪽</span>화산 활동과 관련된 다양한 모습 (가)~(마)</figcaption></figure>
     <div class="q" data-why="예시 시나리오: 화산체가 높아지고 지진이 늘어나는 전조 현상(가) → 격렬한 폭발(나) → 용암과 분출물로 피해 발생(라) → 화산 가스로 호수가 산성화되고 나무가 말라 죽음(마) → 오랜 시간 뒤 화산재가 쌓인 비옥한 토양에서 작물을 기름(다).">
       <ol class="order-list" data-key="vs_order" data-answer="ga,na,ra,ma,da">
         <li data-id="da"><span class="txt">(다) 화산재가 쌓인 토양에서 작물을 기른다.</span></li>
@@ -43,6 +52,7 @@
   <!-- 2. 개념: 지진대 화산대 판 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>지진대·화산대와 판 구조론</div>
+    <figure class="fig"><img src="img/jigwon-byeonhwa-p104-plates.jpg" alt="그림 Ⅲ-7 전 세계 판의 분포와 이동 방향" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 104쪽</span>그림 Ⅲ-7 전 세계 판의 분포와 이동 방향</figcaption></figure>
     <p class="read-text">지진과 화산 활동은 한 지점에 축적된 <b>지구 내부 에너지</b>가 급격히 방출될 때 일어나요. 지진이 자주 일어나는 지역을 <b>지진대</b>, 화산 활동이 자주 일어나는 지역을 <b>화산대</b>라고 하며, 둘은 거의 일치하고 주로 대륙의 주변부에 띠 모양으로 분포해요. 태평양을 둘러싼 <b>환태평양 화산대</b>는 '불의 고리'라고 불려요.</p>
     <p class="read-text"><b>판</b>은 지각과 맨틀의 윗부분을 포함하는 단단한 층(암석권)이고, 그 아래 <b>연약권</b>은 맨틀 물질이 부분적으로 용융되어 유동성이 있어 대류가 일어나며 판을 움직이는 원동력이 돼요. 판이 맨틀 대류를 따라 이동하면서 판 경계에서 지각변동이 일어난다는 이론이 <b>판 구조론</b>이에요.</p>
     <div class="q" data-why="지진대와 화산대는 거의 일치해요. 판은 암석권이라고도 하고, 연약권의 대류(맨틀 대류)가 판을 움직여요.">
@@ -56,6 +66,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>판 경계 단면 관찰하기</div>
     <div class="card-hint">경계 종류를 고르면 판이 움직이며 지진(⭐)과 화산(🌋)이 어디서 일어나는지, 어떤 지형이 생기는지 보여 줘요. [재생/정지]로 판의 움직임을 관찰하세요.</div>
+    <figure class="fig"><img src="img/jigwon-byeonhwa-p105-boundary.jpg" alt="그림 Ⅲ-8 여러 가지 판 경계와 지형 — 발산형, 보존형, 수렴형 경계" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 105쪽</span>그림 Ⅲ-8 여러 가지 판 경계와 지형 — 발산형, 보존형, 수렴형 경계</figcaption></figure>
     <div class="seg" id="pb-pick" style="margin-bottom:8px"></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="pb-svg" viewBox="0 0 460 260" aria-label="판 경계 단면"></svg></div>
@@ -101,6 +112,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>지진과 화산 분출로 나타나는 피해 조사와 대책 수립</div>
     <div class="card-hint">(가) 튀르키예·시리아 대지진과 (나) 통가 해저 화산 폭발 같은 지권의 변화는 지구시스템에 피해와 이점을 모두 줘요. 각 항목이 무엇에 해당하는지 고르세요.</div>
+    <figure class="fig mid"><img src="img/jigwon-byeonhwa-p106-damage.jpg" alt="(가) 지진이 일어난 뒤의 모습, (나) 화산이 폭발하는 모습" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 106쪽</span>(가) 지진이 일어난 뒤의 모습, (나) 화산이 폭발하는 모습</figcaption></figure>
     <div class="q" data-why="숲 파괴·수질 오염·생태계 파괴는 환경적 피해, 도로·건물 붕괴와 물류 마비는 사회 경제적 피해예요. 지진계 설치, 인공위성 지형 관측, 내진 설계, 제방 쌓기, 안전 교육은 대책이고, 온천·지열 발전·비옥한 토양은 화산 활동의 이점이에요.">
       <table class="t" id="dm-table"></table>
       <span class="fb"></span>

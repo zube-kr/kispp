@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .code-tbl{ display:grid; grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); gap:6px; margin:8px 0; }
   .code-tbl div{ border:1px solid var(--line); border-radius:8px; padding:6px; text-align:center; font-size:13px; background:#FBFDFD; }
   .code-tbl b{ display:block; font-family:ui-monospace,Consolas,monospace; color:#0b6f73; }
@@ -28,7 +34,7 @@
 <div class="wrap">
   <a class="kispp-back" href="../../index.html#/is1/7">← KISPP 과학실 · 통합과학1 Ⅲ. 시스템과 상호작용 · 3. 생명 시스템</a>
   <header>
-    <div class="eyebrow">Ⅲ. 시스템과 상호작용 · 3. 생명 시스템 · 02 생명 시스템에서 정보의 흐름 (교과서 134~141쪽)</div>
+    <div class="eyebrow">Ⅲ. 시스템과 상호작용 · 3. 생명 시스템 · 02 생명 시스템에서 정보의 흐름 (교과서 136~141쪽)</div>
     <h1>DNA → RNA → 단백질 — <span>생명 시스템에서 정보의 흐름</span></h1>
     <p class="sub">숫자 암호를 풀어 보며 유전부호의 의미를 생각하고, 아미노산 하나를 지정하는 데 염기가 몇 개 필요한지 추론해 보세요. 전사·번역 실험실에서 DNA 가닥으로부터 RNA를 만들고 코돈을 읽어 단백질을 합성한 뒤, 염기 1개가 바뀌면 어떤 일이 생기는지 확인해요.</p>
     <div class="goals"><span>🎯 유전자와 단백질의 관계를 설명할 수 있다.</span><span>🎯 세포 내 정보의 흐름을 유전자로부터 단백질이 만들어지는 과정을 중심으로 설명할 수 있다.</span></div>
@@ -50,6 +56,7 @@
   <!-- 2. 유전자와 단백질 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>유전자와 단백질 — 유전자에 저장된 정보 추론하기</div>
+    <figure class="fig mid"><img src="img/jeongbo-heureum-p137-gene.jpg" alt="그림 Ⅲ-31 유전자와 단백질 — 염색체를 구성하는 DNA의 특정 부분이 유전자이다." loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 137쪽</span>그림 Ⅲ-31 유전자와 단백질 — 염색체를 구성하는 DNA의 특정 부분이 유전자이다.</figcaption></figure>
     <p class="read-text">사람의 키, 귓불 모양처럼 생물이 나타내는 특성을 <b>형질</b>이라고 해요. 형질을 결정하는 유전정보는 부모에게서 물려받은 염색체의 DNA에 저장되어 있고, 유전정보가 저장된 DNA의 특정 부분을 <b>유전자</b>라고 해요.</p>
     <div class="tip">(가) 백색증 토끼는 <b>멜라닌합성효소</b>를 만들지 못해 털색이 희고 눈 색이 빨갛다.<br>(나) 낫모양적혈구빈혈증 환자는 적혈구의 <b>헤모글로빈</b>에 이상이 생겨 적혈구가 낫 모양으로 변형되어 있다.</div>
     <div class="q" data-why="멜라닌합성효소와 헤모글로빈은 모두 단백질이에요. 유전자에 이상이 생기면 단백질에 이상이 생기므로, 유전자는 단백질에 관한 정보를 저장해요.">
@@ -77,6 +84,7 @@
   <section class="card" data-part="sim lab">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>유전정보가 전달되어 단백질이 합성되는 과정 — 전사·번역 실험실</div>
     <div class="card-hint">① <b>전사</b>: DNA 가닥(틀)의 각 염기 아래 RNA 칸을 눌러 상보적인 염기를 맞추세요(누를 때마다 A→U→G→C). RNA에는 T 대신 <b>U</b>가 있어서 DNA의 A는 RNA의 U로 전사돼요.<br>② <b>번역</b>: RNA를 왼쪽 첫 번째 염기부터 3개씩 읽어 코돈마다 아미노산을 고르세요. 아래 유전부호표를 참고하세요.</div>
+    <figure class="fig"><img src="img/jeongbo-heureum-p140-synthesis.jpg" alt="그림 Ⅲ-33 유전정보의 전달과 단백질 합성" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 140쪽</span>그림 Ⅲ-33 유전정보의 전달과 단백질 합성</figcaption></figure>
     <div style="overflow-x:auto">
       <div style="font-size:12px;font-weight:800;margin:4px 0">DNA (전사에 이용된 가닥)</div>
       <div class="seq" id="dna-seq"></div>
@@ -111,6 +119,7 @@
   <!-- 6. 생명중심원리 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>생명중심원리와 공통 유전부호</div>
+    <figure class="fig mid"><img src="img/jeongbo-heureum-p138-dogma.jpg" alt="그림 Ⅲ-32 생명중심원리 — DNA → RNA → 단백질" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 138쪽</span>그림 Ⅲ-32 생명중심원리 — DNA → RNA → 단백질</figcaption></figure>
     <p class="read-text">유전자는 핵 속의 DNA에 있지만 단백질은 세포질의 라이보솜에서 만들어지고, DNA는 분자가 커서 핵막을 통과할 수 없어요. <b>크릭</b>은 DNA의 유전정보가 RNA를 거쳐 단백질로 전달된다는 <b>생명중심원리</b>를 제안했어요. 덕분에 DNA는 핵 속에 안전하게 보존돼요. 세균부터 사람까지 모든 생명체는 같은 유전부호 체계를 사용해요(예: UUU는 사람과 대장균 모두에서 페닐알라닌).</p>
     <div class="q" data-why="DNA → (전사, 핵) → RNA → (번역, 라이보솜) → 단백질 → 형질의 순서예요.">
       <ol class="order-list" data-key="cd_order" data-answer="dna,tr,rna,tl,pro">
@@ -171,7 +180,7 @@
     <div class="summary" id="ws-summary"></div>
   </section>
 
-  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 통합과학1 Ⅲ-3-2 생명 시스템에서 정보의 흐름 · 비상교육 통합과학1 교과서 134~141쪽 바탕</footer>
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 통합과학1 Ⅲ-3-2 생명 시스템에서 정보의 흐름 · 비상교육 통합과학1 교과서 136~141쪽 바탕</footer>
 </div>
 
 <script src="../../js/ws-kit.js"></script>

@@ -8,12 +8,20 @@
 <title>통합과학1 Ⅲ-3-1 — 생명 시스템과 화학 반응</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
   <a class="kispp-back" href="../../index.html#/is1/7">← KISPP 과학실 · 통합과학1 Ⅲ. 시스템과 상호작용 · 3. 생명 시스템</a>
   <header>
-    <div class="eyebrow">Ⅲ. 시스템과 상호작용 · 3. 생명 시스템 · 01 생명 시스템과 화학 반응 (교과서 126~133쪽)</div>
+    <div class="eyebrow">Ⅲ. 시스템과 상호작용 · 3. 생명 시스템 · 01 생명 시스템과 화학 반응 (교과서 128~135쪽)</div>
     <h1>세포라는 작은 도시 — <span>생명 시스템과 화학 반응</span></h1>
     <p class="sub">세포소기관을 도시의 시설에 비유해 보고, 세포막을 통해 물질이 드나드는 모습과 삼투를 시뮬레이션으로 관찰하세요. 카탈레이스 가상 실험으로 효소의 작용 원리를 확인하고, 생활 속 효소 활용 사례도 찾아봐요.</p>
     <div class="goals"><span>🎯 생명 시스템을 유지하기 위해 다양한 화학 반응과 물질 출입이 필요하다는 것을 설명할 수 있다.</span><span>🎯 일상생활에서 활용되는 화학 반응 사례를 조사하여 발표할 수 있다.</span></div>
@@ -23,6 +31,7 @@
   <section class="card" data-part="lab concept">
     <div class="card-title"><span class="badge lab">활동</span>세포를 도시에 비유하기</div>
     <div class="card-hint">세포소기관은 유기적으로 상호작용 하며 생명활동을 수행해요. 각 세포소기관의 기능에 가장 잘 맞는 도시 시설을 골라 보세요. (다른 비유도 가능해요. 해설을 참고하세요.)</div>
+    <figure class="fig"><img src="img/saengmyeong-hwahak-p129-cell.jpg" alt="그림 Ⅲ-24 동물 세포와 식물 세포의 구조와 기능" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 129쪽</span>그림 Ⅲ-24 동물 세포와 식물 세포의 구조와 기능</figcaption></figure>
     <div class="q" data-why="핵(DNA, 생명활동 조절) = 시청, 라이보솜(단백질 합성) = 공장, 소포체(물질 운반 통로) = 도로, 골지체(단백질 포장·분비) = 물류 센터, 마이토콘드리아(세포 호흡으로 에너지 생산) = 발전소, 엽록체(광합성) = 태양광 발전소, 세포막(물질 출입 조절) = 출입국 관리소예요.">
       <table class="t" id="city-table"></table>
       <span class="fb"></span>
@@ -44,6 +53,7 @@
   <section class="card" data-part="sim concept">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>세포막을 통한 물질의 이동</div>
     <div class="card-hint">세포막의 주성분은 <b>인지질</b>과 <b>단백질</b>이에요. 인지질은 친수성 머리와 소수성 꼬리가 있어 꼬리끼리 마주 보는 <b>인지질 중층</b>을 이뤄요. 물질을 골라 [이동 시작]을 누르면 물질이 농도가 높은 쪽에서 낮은 쪽으로 확산해요. 어느 길로 지나가는지 보세요.</div>
+    <figure class="fig mid"><img src="img/saengmyeong-hwahak-p131-membrane.jpg" alt="그림 Ⅲ-25 세포막을 통한 물질의 이동" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 131쪽</span>그림 Ⅲ-25 세포막을 통한 물질의 이동</figcaption></figure>
     <div class="seg" id="mb-pick" style="margin-bottom:8px"><button type="button" class="on" data-m="o2">산소 O₂</button><button type="button" data-m="co2">이산화 탄소 CO₂</button><button type="button" data-m="na">나트륨 이온 Na⁺</button><button type="button" data-m="glu">포도당</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="mb-svg" viewBox="0 0 440 260" aria-label="세포막 물질 이동"></svg></div>
@@ -60,6 +70,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>세포막을 통한 물질의 이동과 세포막의 역할 — 삼투</div>
     <div class="card-hint">문제 인식: 세포막은 세포의 생명활동을 유지하는 데 어떤 역할을 할까?<br>세포와 용액을 골라 세포의 변화를 관찰하세요. 물은 세포막을 경계로 용액의 농도가 <b>낮은 쪽에서 높은 쪽</b>으로 이동해요(삼투).</div>
+    <figure class="fig mid"><img src="img/saengmyeong-hwahak-p131-rbc.jpg" alt="그림 Ⅲ-26 삼투에 의한 적혈구의 모양 변화" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 131쪽</span>그림 Ⅲ-26 삼투에 의한 적혈구의 모양 변화</figcaption></figure>
     <div class="seg" id="os-cell" style="margin-bottom:6px"><button type="button" class="on" data-c="rbc">🩸 적혈구</button><button type="button" data-c="onion">🧅 적양파 표피 세포</button></div>
     <div class="seg" id="os-sol" style="margin-bottom:8px"><button type="button" data-s="water">증류수</button><button type="button" class="on" data-s="iso">세포와 같은 농도</button><button type="button" data-s="salt">진한 소금물</button></div>
     <div class="sim-wrap">
@@ -129,6 +140,7 @@
   <section class="card" data-part="sim concept">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>효소와 활성화에너지</div>
     <div class="card-hint">화학 반응을 일으키는 데 필요한 최소한의 에너지를 <b>활성화에너지</b>라고 해요. 효소 버튼을 켜고 끄며 에너지 그래프를 비교하세요. 효소의 주성분은 단백질이고, 구조에 맞는 특정 반응물과만 결합해요.</div>
+    <figure class="fig mid"><img src="img/saengmyeong-hwahak-p133-enzyme.jpg" alt="그림 Ⅲ-28 효소의 작용" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 133쪽</span>그림 Ⅲ-28 효소의 작용</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="ae-svg" viewBox="0 0 420 240" aria-label="활성화에너지 그래프"></svg></div>
       <div class="panel"><button type="button" class="btn main small" id="ae-tog">🧪 효소 넣기</button><div class="readout" id="ae-read"></div></div>
@@ -143,6 +155,7 @@
   <!-- 6. 탐구: 효소 활용 -->
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>일상생활에서 효소가 활용되는 사례 탐색</div>
+    <figure class="fig"><img src="img/saengmyeong-hwahak-p135-uses.jpg" alt="그림 Ⅲ-30 효소의 다양한 활용 — 생활용품, 의약품, 식품" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 135쪽</span>그림 Ⅲ-30 효소의 다양한 활용 — 생활용품, 의약품, 식품</figcaption></figure>
     <div class="q" data-why="세탁 세제는 단백질·지방 분해 효소로 찌든 때를 없애고, 소화제는 단백질·지방·녹말 분해 효소로 소화를 도와요. 청바지는 섬유소분해효소로 부드럽게 가공하고, 요검사지는 포도당분해효소로 소변 속 포도당을 검출해요. 과즙 음료는 펙틴분해효소로 맑게 만들어요.">
       <table class="t" id="ez-table"></table>
       <span class="fb"></span>
@@ -188,7 +201,7 @@
     <div class="summary" id="ws-summary"></div>
   </section>
 
-  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 통합과학1 Ⅲ-3-1 생명 시스템과 화학 반응 · 비상교육 통합과학1 교과서 126~133쪽 바탕</footer>
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 통합과학1 Ⅲ-3-1 생명 시스템과 화학 반응 · 비상교육 통합과학1 교과서 128~135쪽 바탕</footer>
 </div>
 
 <script src="../../js/ws-kit.js"></script>

@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .scale-axis text{ font-size:11px; fill:var(--ink-soft); font-family:inherit; }
   .scale-axis .obj text{ font-size:12px; fill:var(--ink); }
   .big-obj{ display:flex; align-items:center; gap:12px; }
@@ -73,6 +79,7 @@
   <!-- 2. 개념 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>미시 세계와 거시 세계, 그리고 규모</div>
+    <figure class="fig"><img src="img/sigan-gonggan-p19-scale.jpg" alt="그림 Ⅰ-3 시간 규모와 공간 규모" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 19쪽</span>그림 Ⅰ-3 시간 규모와 공간 규모</figcaption></figure>
     <p class="read-text">우리가 사는 자연 세계는 사과나무, 태풍, 지진처럼 큰 물체나 현상을 다루는 <b>거시 세계</b>와, 원자·분자·이온처럼 아주 작은 물체나 현상을 다루는 <b>미시 세계</b>로 이루어져 있어요.</p>
     <p class="read-text">수소 원자부터 태양계까지 다양한 범위의 자연 세계는 시간과 공간의 범위를 구분 짓는 <b>규모(scale)</b>로 나타낼 수 있어요.</p>
     <div class="box">
@@ -164,6 +171,7 @@
   <section class="card" data-part="sim lab">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>에라토스테네스처럼 지구의 둘레 재기</div>
     <div class="card-hint">고대 그리스의 에라토스테네스는 하짓날 정오에 시에네에서는 막대의 그림자가 생기지 않고, 북쪽의 알렉산드리아에서는 막대와 햇빛이 7.2° 기울어진다는 사실을 이용했어요. 두 도시 사이 거리는 약 925 km 예요. 슬라이더로 값을 바꾸며 원리를 살펴보세요. (그림은 잘 보이도록 각을 3배로 과장했어요.)</div>
+    <figure class="fig mid"><img src="img/sigan-gonggan-p18-measure.jpg" alt="(가) 에라토스테네스는 원의 성질로 지구의 크기를 측정했고, (나) 현대에는 인공위성으로 지구의 크기와 자전 시간을 측정한다." loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 18쪽</span>(가) 에라토스테네스는 원의 성질로 지구의 크기를 측정했고, (나) 현대에는 인공위성으로 지구의 크기와 자전 시간을 측정한다.</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="era-svg" class="era" viewBox="0 0 440 330" aria-label="에라토스테네스의 지구 둘레 측정"></svg></div>
       <div class="panel">
@@ -198,6 +206,7 @@
   <!-- 6. 개념: 측정의 발전 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>자연 세계에서 시간과 공간의 측정</div>
+    <figure class="fig"><img src="img/sigan-gonggan-p18-gps.jpg" alt="그림 Ⅰ-1 공간 규모 측정의 현대적 방법 — 위성 위치 확인 시스템(GPS)과 전자 현미경" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 18쪽</span>그림 Ⅰ-1 공간 규모 측정의 현대적 방법 — 위성 위치 확인 시스템(GPS)과 전자 현미경</figcaption></figure>
     <p class="read-text">사람들은 처음에 자신이 경험한 범위에서 자연을 설명했어요. 고대에는 천체 현상으로 시간을, 낙타 걸음으로 길이를 쟀지요. 과학자들은 다양한 도구와 방법을 개발하여 측정 범위를 넓혀 왔어요.</p>
     <div class="timeline">
       <div><b>📏 공간 측정</b>위성 위치 확인 시스템(GPS)은 위성 신호로 위치를 재며, 넓은 영역과 미세한 이동 거리도 측정해요. 전자 현미경은 광학 현미경보다 확대율이 높아 나노 단위로 물체를 관찰해요.</div>

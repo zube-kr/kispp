@@ -8,6 +8,14 @@
 <title>통합과학1 Ⅲ-2-1 — 중력을 받는 물체의 운동</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -39,6 +47,7 @@
   <!-- 2. 개념 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>중력과 역학 시스템</div>
+    <figure class="fig"><img src="img/jungryeok-undong-p113-gravity.jpg" alt="그림 Ⅲ-15 지구 표면과 지구 주위에서 중력이 작용하여 나타나는 현상" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 113쪽</span>그림 Ⅲ-15 지구 표면과 지구 주위에서 중력이 작용하여 나타나는 현상</figcaption></figure>
     <p class="read-text"><b>중력</b>은 질량이 있는 모든 물체가 상호작용 하여 서로 끌어당기는 힘이에요. 사과가 떨어질 때 지구가 사과를 당기는 만큼 사과도 지구를 크기가 같고 방향이 반대인 힘으로 당겨요. 지표면 근처에서 가만히 놓은 물체는 <b>자유 낙하</b>하여 속도가 1초마다 약 9.8 m/s씩 증가하는 <b>가속도 운동</b>을 해요. 단위 시간당 속도 변화량을 <b>가속도</b>라고 하며, 단위는 m/s²예요.</p>
     <div class="q" data-why="중력은 상호작용 하는 힘이에요. 자유 낙하 하는 물체는 1초마다 속도가 약 9.8 m/s씩 증가하므로 3초 뒤 속도는 약 29.4 m/s예요.">
       <div class="q-text"><span class="q-num">1</span>확인하기: 중력은 질량이 있는 모든 물체가 <input class="blank w-s" data-key="c_inter" data-answer="상호작용"> 하여 서로 끌어당기는 힘이다.</div>
@@ -51,6 +60,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>자유 낙하와 수평 방향으로 던진 물체의 운동 비교 — 다중 섬광 사진</div>
     <div class="card-hint">문제 인식: 자유 낙하와 수평 방향으로 던진 물체의 운동은 어떻게 다를까?<br>1 m 높이에서 쇠구슬 A는 아래로 떨어지고 동시에 B는 옆으로 날아가요. 0.1초마다 찍힌 위치가 모눈종이(한 칸 = 5 cm)에 나타나요. B의 수평 속력을 바꿔 다시 찍어 보세요.</div>
+    <figure class="fig small"><img src="img/jungryeok-undong-p115-strobe.jpg" alt="그림 Ⅲ-16 수평 방향으로 던진 물체의 운동" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 115쪽</span>그림 Ⅲ-16 수평 방향으로 던진 물체의 운동</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="ms-svg" viewBox="0 0 440 320" aria-label="다중 섬광 사진"></svg></div>
       <div class="panel">
@@ -79,6 +89,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>뉴턴의 사고 실험 — 산꼭대기의 대포</div>
     <div class="card-hint">아주 높은 산꼭대기에서 대포알을 수평 방향으로 발사해요(산 높이는 크게 과장했고, 공기 저항은 무시해요). 발사 속력을 점점 높여 대포알이 떨어지지 않고 지구 주위를 도는 속력을 찾아보세요.</div>
+    <figure class="fig"><img src="img/jungryeok-undong-p117-satellite.jpg" alt="그림 Ⅲ-19 지구 주위를 원운동하는 인공위성" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 117쪽</span>그림 Ⅲ-19 지구 주위를 원운동하는 인공위성</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="nc-svg" viewBox="0 0 400 400" aria-label="뉴턴의 대포"></svg></div>
       <div class="panel">

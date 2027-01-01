@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .sph{ display:inline-block; font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 8px; color:#fff; }
   .layer-btns{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
 </style>
@@ -48,6 +54,7 @@
   <section class="card" data-part="sim concept">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>지구시스템의 성층 구조 탐색</div>
     <div class="card-hint">지권, 기권, 수권은 층 구조(성층 구조)를 이루어요. 권역을 고른 뒤 그림의 층을 눌러 특징을 확인하세요. 그래프는 높이(깊이)에 따른 온도 변화예요.</div>
+    <figure class="fig mid"><img src="img/jigu-system-p97-layers.jpg" alt="그림 Ⅲ-1 지구시스템의 구성 요소와 성층 구조" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 97쪽</span>그림 Ⅲ-1 지구시스템의 구성 요소와 성층 구조</figcaption></figure>
     <div class="seg" id="ly-pick" style="margin-bottom:8px"><button type="button" class="on" data-s="atm">🌤️ 기권</button><button type="button" data-s="hyd">🌊 수권</button><button type="button" data-s="geo">🌍 지권</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="ly-svg" viewBox="0 0 420 300" aria-label="성층 구조"></svg></div>
@@ -65,6 +72,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">해 보기</span>지구시스템의 상호작용 알아보기</div>
     <div class="card-hint">각 자연 현상에서 영향을 주는 권역(출발)과 영향을 받는 권역(도착)을 고르세요. 고른 대로 오른쪽 그림에 화살표가 그려져요.</div>
+    <figure class="fig mid"><img src="img/jigu-system-p98-events.jpg" alt="지구시스템에서 일어나는 다양한 자연 현상 — (가) 화산 폭발, (나) 태풍, (다) 하천 지형, (라) 광합성" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 98쪽</span>지구시스템에서 일어나는 다양한 자연 현상 — (가) 화산 폭발, (나) 태풍, (다) 하천 지형, (라) 광합성</figcaption></figure>
     <div class="sim-wrap">
       <div id="ia-list"></div>
       <div class="stage"><svg id="ia-svg" viewBox="0 0 320 300" aria-label="권역 간 상호작용"></svg></div>
@@ -76,6 +84,7 @@
   <section class="card" data-part="sim concept">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>에너지 흐름과 물질 순환 — 물의 순환과 탄소 순환</div>
     <div class="card-hint">지구시스템의 에너지원에는 <b>태양 에너지</b>(가장 많음, 모든 권역), <b>지구 내부 에너지</b>(맨틀 대류, 지진·화산, 지구 자기장), <b>조력 에너지</b>(밀물·썰물)가 있어요. 순환 과정을 눌러 물질과 에너지가 어떻게 움직이는지 확인하세요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/jigu-system-p99-water.jpg" alt="그림 Ⅲ-3 물의 순환" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 99쪽</span>그림 Ⅲ-3 물의 순환</figcaption></figure><figure class="fig"><img src="img/jigu-system-p100-carbon.jpg" alt="그림 Ⅲ-4 탄소 순환" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 100쪽</span>그림 Ⅲ-4 탄소 순환</figcaption></figure></div>
     <div class="seg" id="cy-pick" style="margin-bottom:8px"><button type="button" class="on" data-c="water">💧 물의 순환</button><button type="button" data-c="carbon">⚫ 탄소 순환</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="cy-svg" viewBox="0 0 440 280" aria-label="물질 순환"></svg></div>

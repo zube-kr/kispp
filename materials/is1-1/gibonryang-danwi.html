@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .spec{ width:100%; border-collapse:collapse; font-size:13px; }
   .spec th, .spec td{ border:1px solid var(--line); padding:8px; vertical-align:middle; text-align:left; }
   .spec th{ background:var(--main-soft); }
@@ -84,6 +90,7 @@
   <!-- 2. 개념: 기본량 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>기본량의 중요성과 확립 과정</div>
+    <figure class="fig mid"><img src="img/gibonryang-danwi-p21-cartoon.jpg" alt="그림 Ⅰ-4 약속된 기본량과 단위가 없을 때 생길 수 있는 상황" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 21쪽</span>그림 Ⅰ-4 약속된 기본량과 단위가 없을 때 생길 수 있는 상황</figcaption></figure>
     <p class="read-text"><b>기본량</b>은 어떤 물체나 현상의 성질을 정의하는 데 기본이 되는 양으로, 시간, 길이, 질량, 전류, 온도, 광도, 물질량이 있어요. 요리할 때 재료의 질량과 조리 시간·온도를 맞추고, 인덕션의 버튼으로 전류의 세기를 조절하는 것처럼 생활 곳곳에 쓰여요.</p>
     <p class="read-text">과거에는 기본량과 단위가 약속되지 않아 혼란이 생겼어요. 아래 상황을 보고 문제를 찾아보세요.</p>
     <div class="tip">📢 공고문 "세금으로 감자를 한 자루씩 납부하여 주시기 바랍니다."<br>🧑‍🌾 "감자 개수가 많으니까 내가 더 많이 가져온 거야." 👩‍🌾 "아니야. 내 감자가 더 크니까 내가 더 많이 가져온 거야."</div>
@@ -112,6 +119,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>국제단위계(SI) 바퀴 완성하기</div>
     <div class="card-hint">아래 단위 카드를 하나 누른 뒤, 바퀴에서 그 단위에 맞는 기본량 칸을 누르세요. 잘못 넣었으면 그 칸을 다시 눌러 빼면 돼요.</div>
+    <figure class="fig small"><img src="img/gibonryang-danwi-p22-si.jpg" alt="그림 Ⅰ-7 국제단위계의 기본량과 단위" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 22쪽</span>그림 Ⅰ-7 국제단위계의 기본량과 단위</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="si-svg" viewBox="0 0 360 360" aria-label="국제단위계 기본량 바퀴"></svg></div>
       <div class="panel">
@@ -194,6 +202,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>단위가 달라서 생긴 사고 — 화성 기후 궤도선</div>
     <div class="card-hint">1998년 미국항공우주국(NASA)이 쏘아 올린 화성 기후 궤도선은 화성 궤도에 진입하다 실종되었어요. 한 팀은 추진력을 <b>파운드힘·초(lbf·s)</b>로, 다른 팀은 <b>뉴턴·초(N·s)</b>로 계산했거든요(1 lbf ≈ 4.45 N). 단위를 통일하거나 섞어서 궤도를 계산해 보세요.</div>
+    <figure class="fig mid"><img src="img/gibonryang-danwi-p22-mars.jpg" alt="그림 Ⅰ-6 측정 단위가 달라 생긴 문제 — 화성 기후 궤도선" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 22쪽</span>그림 Ⅰ-6 측정 단위가 달라 생긴 문제 — 화성 기후 궤도선</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="mars-svg" viewBox="0 0 440 280" aria-label="화성 궤도 진입 경로"></svg></div>
       <div class="panel">

@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .wx{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; margin:8px 0; }
   .wx div{ border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; background:#FBFDFD; font-size:12.5px; color:var(--ink-soft); }
   .wx div b{ display:block; font-size:20px; color:var(--ink); margin:2px 0; }
@@ -39,6 +45,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동</span>기상 리포터 되어 보기</div>
     <div class="card-hint">다음은 기상 관측 자료로 만든 프놈펜의 내일 날씨 정보예요. 기상 리포터가 되어 시청자에게 도움이 되는 생활 정보를 골라 전달해 보세요.</div>
+    <figure class="fig mid"><img src="img/jayeon-byeonhwa-p30-reporter.jpg" alt="기상 리포터 되어 보기 — 우리나라 곳곳의 계절 사진과 지도" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 30쪽</span>기상 리포터 되어 보기 — 우리나라 곳곳의 계절 사진과 지도</figcaption></figure>
     <div class="wx">
       <div>🌡️ 최고 기온<b>35 °C</b>체감 온도 38 °C</div>
       <div>💧 습도<b>75 %</b></div>
@@ -63,6 +70,7 @@
   <!-- 2. 개념 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>신호와 정보, 센서와 디지털 정보</div>
+    <figure class="fig"><img src="img/jayeon-byeonhwa-p32-air.jpg" alt="그림 Ⅰ-11 대기 환경 정보가 제공되는 과정 — 측정 및 분석, 수집 및 관리, 실시간 정보 공개" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 32쪽</span>그림 Ⅰ-11 대기 환경 정보가 제공되는 과정 — 측정 및 분석, 수집 및 관리, 실시간 정보 공개</figcaption></figure>
     <p class="read-text">시계를 보고 점심시간인지 알고, 오늘의 날씨로 내일 날씨를 예측하듯이 자연의 변화는 <b>신호</b>로 전달되고, 이를 측정·분석하면 <b>정보</b>를 산출할 수 있어요.</p>
     <div class="box">
       <table class="t">
@@ -147,6 +155,7 @@
   <!-- 5. 디지털 기술과 현대 문명 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>디지털 기술과 현대 문명</div>
+    <figure class="fig"><img src="img/jayeon-byeonhwa-p33-digital.jpg" alt="그림 Ⅰ-12 디지털 기술이 활용되는 분야 — 생활, 교통, 의료, 에너지 산업 등" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 33쪽</span>그림 Ⅰ-12 디지털 기술이 활용되는 분야 — 생활, 교통, 의료, 에너지 산업 등</figcaption></figure>
     <p class="read-text">전국의 대기 환경 정보 측정망에서 측정·분석한 정보는 국가 관리 시스템으로 디지털 정보로 수집·관리되고, 에어코리아 누리집 등에서 실시간으로 제공돼요. 공공 기관은 정보 통신을 활용해 기상 재해, 감염병, 대형 화재 등의 정보를 <b>재난 문자</b>로 알려 줘요.</p>
     <div class="sms">📩 [환경부] 오늘 15시 서울 지역 <b>초미세 먼지 주의보</b> 발령. 어린이·노약자는 실외 활동을 자제하고 외출 시 보건용 마스크를 착용하세요.</div>
     <div class="q" data-why="측정망에서 측정(나) → 국가 관리 시스템으로 수집·관리(라) → 정보 통신으로 실시간 제공(다) → 사람들이 외출 전 확인(가)의 순서예요.">

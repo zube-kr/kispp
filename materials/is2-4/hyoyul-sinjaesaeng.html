@@ -8,6 +8,14 @@
 <title>통합과학2 Ⅱ-2-3 — 에너지 효율과 신재생 에너지</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>여러 가지 에너지 전환</div>
     <div class="card-hint">우리가 사용하는 에너지에는 운동, 위치, 열, 전기, 화학, 빛, 소리 에너지 등이 있어요. 각 상황에서 일어나는 주된 에너지 전환을 고르세요.</div>
+    <figure class="fig mid"><img src="img/hyoyul-sinjaesaeng-p97-conv.jpg" alt="그림 Ⅱ-25 여러 가지 에너지 전환의 예" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 97쪽</span>그림 Ⅱ-25 여러 가지 에너지 전환의 예</figcaption></figure>
     <div class="q" data-why="전기난로는 전기 → 열, 스피커는 전기 → 소리, 광합성은 빛 → 화학, 폭포는 위치 → 운동, 발전기는 운동 → 전기, 건전지는 화학 → 전기 에너지로 전환해요.">
       <table class="t" id="cv-table"></table>
       <span class="fb"></span>
@@ -33,6 +42,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>에너지 보존과 에너지 효율 — 에너지는 어디로 갈까?</div>
     <div class="card-hint">기기를 고르면 공급된 에너지 100 J이 어떤 에너지로 전환되는지 막대로 보여 줘요. <b style="color:#2E9E5B">초록</b>은 우리가 원래 쓰려던 유용한 에너지, <b style="color:#D8493B">빨강</b>은 대부분 버려지는 열에너지예요. (값은 이해를 돕기 위한 예시예요.)</div>
+    <div class="fig-row"><figure class="fig small"><img src="img/hyoyul-sinjaesaeng-p97-phone.jpg" alt="그림 Ⅱ-26 스마트 기기에서의 에너지 보존" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 97쪽</span>그림 Ⅱ-26 스마트 기기에서의 에너지 보존</figcaption></figure><figure class="fig mid"><img src="img/hyoyul-sinjaesaeng-p99-car.jpg" alt="그림 Ⅱ-27 화석 연료를 사용하는 자동차와 전기 자동차의 에너지 효율" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 99쪽</span>그림 Ⅱ-27 화석 연료를 사용하는 자동차와 전기 자동차의 에너지 효율</figcaption></figure></div>
     <div class="seg" id="ef-pick" style="margin-bottom:8px"></div>
     <div class="stage"><svg id="ef-svg" viewBox="0 0 400 150" aria-label="에너지 흐름 막대"></svg></div>
     <div class="readout" id="ef-read" style="margin-top:8px"></div>
@@ -80,6 +90,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>신재생 에너지의 종류</div>
     <div class="card-hint">신재생 에너지는 기존의 화석 연료를 변환하여 이용하거나(<b>신에너지</b>), 햇빛·바다·바람 등의 재생 가능한 에너지를 변환하여 이용하는(<b>재생 에너지</b>) 에너지예요. 자원이 고갈될 염려가 적고 지구 환경 문제 해결에 기여할 수 있어요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/hyoyul-sinjaesaeng-p100-re1.jpg" alt="지속가능한 발전을 위한 신재생 에너지의 활용 (1)" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 100쪽</span>지속가능한 발전을 위한 신재생 에너지의 활용 (1)</figcaption></figure><figure class="fig"><img src="img/hyoyul-sinjaesaeng-p101-re2.jpg" alt="지속가능한 발전을 위한 신재생 에너지의 활용 (2)" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 101쪽</span>지속가능한 발전을 위한 신재생 에너지의 활용 (2)</figcaption></figure></div>
     <div class="q" data-why="신에너지에는 수소, 연료 전지, 석탄의 액화·가스화가 있고, 재생 에너지에는 태양광, 태양열, 풍력, 수력, 해양(조력·파력), 지열, 바이오, 폐기물 에너지가 있어요.">
       <div class="q-text"><span class="q-num">1</span>신에너지와 재생 에너지로 분류하시오.</div>
       <table class="t" id="re-table" style="margin-top:6px"></table>
@@ -114,6 +125,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>신재생 에너지 기술을 활용하는 방안 탐색 — 에너지 자립 주택 설계</div>
     <div class="card-hint">문제 인식: 지속가능한 발전과 지구 환경 문제 해결을 위해 신재생 에너지 기술을 어떻게 활용할 수 있을까?<br>삼척시 무지개 마을은 각 가정의 지붕에 태양광 패널을 설치해 에너지를 직접 생산하는 '에너지 자립 마을'이에요. 하루에 30 kWh를 쓰는 우리 집을 설계해 <b>에너지 자립률 100 % 이상</b>을 만들어 보세요. 에너지를 아끼는 방법도 함께 쓰면 비용을 줄일 수 있어요. (값은 예시예요.)</div>
+    <figure class="fig mid"><img src="img/hyoyul-sinjaesaeng-p103-village.jpg" alt="그림 Ⅱ-29 삼척시 도계읍 무지개 마을" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 103쪽</span>그림 Ⅱ-29 삼척시 도계읍 무지개 마을</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="hs-svg" viewBox="0 0 400 240" aria-label="에너지 자립 주택"></svg></div>
       <div class="panel">

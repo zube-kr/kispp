@@ -8,6 +8,14 @@
 <title>통합과학2 Ⅰ-2-1 — 산화와 환원</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -22,6 +30,7 @@
   <!-- 1. 역사 속 화학 반응 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>자연과 인류의 역사에 변화를 가져온 화학 반응</div>
+    <div class="fig-row"><figure class="fig"><img src="img/sanhwa-hwanwon-p33-cyano.jpg" alt="그림 Ⅰ-9 남세균의 퇴적물(스트로마톨라이트)" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 33쪽</span>그림 Ⅰ-9 남세균의 퇴적물(스트로마톨라이트)</figcaption></figure><figure class="fig"><img src="img/sanhwa-hwanwon-p33-dagger.jpg" alt="그림 Ⅰ-10 철기 시대의 단검" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 33쪽</span>그림 Ⅰ-10 철기 시대의 단검</figcaption></figure><figure class="fig"><img src="img/sanhwa-hwanwon-p33-train.jpg" alt="그림 Ⅰ-11 증기 기관차" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 33쪽</span>그림 Ⅰ-11 증기 기관차</figcaption></figure></div>
     <div class="q" data-why="원시 바다의 남세균이 광합성을 하자 대기 중 산소가 늘어 산소 호흡 생물이 출현했어요. 산화 철에서 산소를 떼어 내는 철의 제련으로 철기 시대가 열렸고, 화석 연료가 산소와 결합하는 연소로 증기 기관과 산업 혁명이 가능해졌어요. 세 반응 모두 산소가 이동하는 산화·환원 반응이에요.">
       <table class="t" id="hi-table"></table>
       <div class="q-text" style="margin-top:6px">세 반응의 공통점은 <input class="blank w-s" data-key="hi_o" data-label="이동하는 것" data-answer="산소"> 가 이동하는 <input class="blank w-l" data-key="hi_rx" data-label="반응" data-answer="산화환원반응|산화·환원반응|산화환원"> 이라는 점이다.</div>
@@ -33,6 +42,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">해 보기</span>산화 구리(Ⅱ)와 탄소의 반응 알아보기</div>
     <div class="card-hint">검은색 산화 구리(Ⅱ)와 탄소 가루를 섞어 시험관에 넣고, 고무관을 석회수가 든 비커에 연결했어요. [가열하기]를 눌러 변화를 관찰하세요.</div>
+    <figure class="fig mid"><img src="img/sanhwa-hwanwon-p34-cuo.jpg" alt="산화 구리(Ⅱ)와 탄소의 혼합물을 가열하는 장치" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 34쪽</span>산화 구리(Ⅱ)와 탄소의 혼합물을 가열하는 장치</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="cu-svg" viewBox="0 0 420 230" aria-label="산화 구리와 탄소의 반응"></svg></div>
       <div class="panel"><div style="display:flex;gap:8px"><button type="button" class="btn main small" id="cu-heat">🔥 가열하기</button><button type="button" class="btn ghost small" id="cu-reset">처음으로</button></div><div class="readout" id="cu-read">가열하기 전: 검은색 가루, 맑은 석회수</div></div>
@@ -47,6 +57,7 @@
   <!-- 3. 개념: 정의 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>산소의 이동과 전자의 이동으로 본 산화·환원</div>
+    <div class="fig-row"><figure class="fig small"><img src="img/sanhwa-hwanwon-p35-mg.jpg" alt="그림 Ⅰ-12 마그네슘의 연소" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 35쪽</span>그림 Ⅰ-12 마그네슘의 연소</figcaption></figure><figure class="fig small"><img src="img/sanhwa-hwanwon-p37-methane.jpg" alt="그림 Ⅰ-14 메테인의 연소" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 37쪽</span>그림 Ⅰ-14 메테인의 연소</figcaption></figure><figure class="fig small"><img src="img/sanhwa-hwanwon-p37-photo.jpg" alt="그림 Ⅰ-15 식물의 광합성" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 37쪽</span>그림 Ⅰ-15 식물의 광합성</figcaption></figure></div>
     <div class="q" data-why="산화는 산소를 얻거나 전자를 잃는 반응, 환원은 산소를 잃거나 전자를 얻는 반응이에요. 한 물질이 산화되면 다른 물질은 환원되므로 산화와 환원은 항상 동시에 일어나요.">
       <table class="t">
         <tr><th></th><th>산소의 이동</th><th>전자의 이동</th></tr>
@@ -61,6 +72,7 @@
   <!-- 4. 전자 이동 시뮬레이션 -->
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>전자의 이동 관찰하기</div>
+    <figure class="fig mid"><img src="img/sanhwa-hwanwon-p35-cuag.jpg" alt="그림 Ⅰ-13 구리와 질산 은 수용액의 반응과 반응 모형" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 35쪽</span>그림 Ⅰ-13 구리와 질산 은 수용액의 반응과 반응 모형</figcaption></figure>
     <div class="seg" id="ex-pick" style="margin-bottom:8px"><button type="button" class="on" data-x="mg">🔥 마그네슘의 연소</button><button type="button" data-x="ag">🧪 구리선 + 질산 은 수용액</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="ex-svg" viewBox="0 0 420 250" aria-label="전자의 이동"></svg></div>
@@ -81,6 +93,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">해 보기</span>생활 주변의 반응을 특징과 규칙성에 따라 분석하기</div>
     <div class="card-hint">각 반응에서 산화되는 물질과 환원되는 물질을 고르세요.</div>
+    <figure class="fig mid"><img src="img/sanhwa-hwanwon-p36-life.jpg" alt="생활 주변에서 일어나는 반응 — 제철소의 용광로, 수소 연료 전지 자동차" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 36쪽</span>생활 주변에서 일어나는 반응 — 제철소의 용광로, 수소 연료 전지 자동차</figcaption></figure>
     <div class="q" data-why="철의 제련: 일산화 탄소가 산소를 얻어 이산화 탄소로 산화, 산화 철은 산소를 잃어 철로 환원. 수소 연료 전지: 수소가 산화, 산소가 환원되어 물 생성. 메테인 연소: 메테인이 산화, 산소가 환원. 광합성: 물이 산화되어 산소가 생기고 이산화 탄소가 환원되어 포도당이 생겨요.">
       <table class="t" id="lf-table"></table>
       <span class="fb"></span>

@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#em-log td,#em-log th{font-size:12px;padding:4px 6px}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>자석과 코일을 이용하여 유도되는 전류 관찰</div>
     <div class="card-hint">문제 인식: 코일 속에서 자석이 움직일 때 전류가 만들어지는 원리는 무엇일까?<br>① 막대자석을 코일에 <b>가까이</b> 할 때, <b>멀리</b> 할 때, 코일 속에서 <b>정지</b>해 있을 때 검류계 바늘을 관찰하고, ② 자석 2개를 겹치거나 ③ 빠르기를 바꾸어 반복해 보세요. 실험할 때마다 아래 기록표에 결과가 쌓여요.</div>
+    <div class="fig-row"><figure class="fig small"><img src="img/baljeon-eneojiwon-p89-coil.jpg" alt="자석과 코일, 검류계를 이용한 유도 전류 관찰" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 89쪽</span>자석과 코일, 검류계를 이용한 유도 전류 관찰</figcaption></figure><figure class="fig mid"><img src="img/baljeon-eneojiwon-p90-dir.jpg" alt="그림 Ⅱ-20 유도 전류의 방향" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 90쪽</span>그림 Ⅱ-20 유도 전류의 방향</figcaption></figure></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="em-svg" viewBox="0 0 400 260" aria-label="자석과 코일, 검류계"></svg></div>
       <div class="panel">
@@ -58,6 +67,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>발전기에서 운동 에너지가 전기 에너지로 전환되는 과정</div>
     <div class="card-hint">문제 인식: 간이 발전기에서 전기 에너지가 생성되는 원리는 무엇일까?<br>하드보드지 틀에 에나멜선을 300회 이상 감아 코일을 만들고, 틀 안의 ㄱ자 막대에 네오디뮴 자석을 붙여요. 에나멜선 양 끝을 발광 다이오드(LED)에 연결하고 막대를 돌려 보세요.</div>
+    <figure class="fig mid"><img src="img/baljeon-eneojiwon-p92-gen.jpg" alt="간이 발전기 만들기" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 92쪽</span>간이 발전기 만들기</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="gn-svg" viewBox="0 0 400 220" aria-label="간이 발전기"></svg></div>
       <div class="panel">
@@ -85,6 +95,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>발전소에서 전기 에너지가 만들어지는 과정</div>
     <div class="card-hint">발전소마다 터빈을 돌리는 에너지원이 달라요. 발전소를 골라 에너지가 전환되는 과정을 확인하세요. 어떤 발전소든 <b>터빈</b>이 돌면 터빈에 연결된 <b>발전기</b>의 자석이 회전하며 전자기 유도로 전기를 만들어요.</div>
+    <figure class="fig mid"><img src="img/baljeon-eneojiwon-p93-plant.jpg" alt="그림 Ⅱ-22 화력 발전소와 핵발전소의 발전 원리" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 93쪽</span>그림 Ⅱ-22 화력 발전소와 핵발전소의 발전 원리</figcaption></figure>
     <div class="seg" id="pw-pick" style="margin-bottom:8px"><button type="button" data-k="fire" class="on">🏭 화력 발전</button><button type="button" data-k="nuc">⚛️ 핵발전</button><button type="button" data-k="hydro">💧 수력 발전</button></div>
     <div class="stage"><svg id="pw-svg" viewBox="0 0 400 170" aria-label="발전소 에너지 전환"></svg></div>
     <div class="readout" id="pw-read" style="margin-top:8px"></div>
@@ -99,6 +110,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>발전소가 인간 생활에 미치는 영향 탐구</div>
     <div class="card-hint">문제 인식: 화력 발전소와 핵발전소는 인간 생활에 어떤 영향을 미칠까? 모둠별로 조사한 특징을 화력 발전소와 핵발전소로 나누어 보세요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/baljeon-eneojiwon-p95-seoul.jpg" alt="그림 Ⅱ-23 서울 화력 발전소의 과거 모습" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 95쪽</span>그림 Ⅱ-23 서울 화력 발전소의 과거 모습</figcaption></figure><figure class="fig"><img src="img/baljeon-eneojiwon-p95-kori.jpg" alt="그림 Ⅱ-24 고리 원자력 발전소" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 95쪽</span>그림 Ⅱ-24 고리 원자력 발전소</figcaption></figure></div>
     <div class="q" data-why="화력 발전소는 건설 비용이 적고 기간이 짧으며 석탄·석유·천연가스 등 다양한 연료를 쓸 수 있지만, 이산화 탄소와 대기 오염 물질을 많이 배출해요. 핵발전소는 적은 연료로 많은 전기를 얻고 이산화 탄소를 거의 배출하지 않지만, 방사성 폐기물 처리가 어렵고 사고가 나면 방사능 누출 위험이 있어요.">
       <div class="q-text"><span class="q-num">1</span>조사한 특징을 화력 발전소와 핵발전소로 분류하시오.</div>
       <table class="t" id="pc-table" style="margin-top:6px"></table>

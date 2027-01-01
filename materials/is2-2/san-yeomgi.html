@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .plate{ display:grid; grid-template-columns:110px repeat(6,minmax(0,1fr)); gap:4px; min-width:520px; max-width:640px; }
   .plate .h{ font-size:11.5px; font-weight:800; text-align:center; align-self:end; padding-bottom:2px; }
   .plate .rl{ font-size:12px; font-weight:800; display:flex; align-items:center; }
@@ -34,6 +40,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>산과 염기의 성질 관찰 — 24 홈판</div>
     <div class="card-hint">문제 인식: 산과 염기는 각각 어떤 성질이 있을까?<br>홈을 하나씩 눌러 결과를 확인하세요. (수용액을 바꿀 때마다 전기 전도성 측정기의 전극을 증류수로 씻는다고 생각해요.)</div>
+    <figure class="fig small"><img src="img/san-yeomgi-p39-well.jpg" alt="24 홈판을 이용한 산과 염기의 성질 관찰" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 39쪽</span>24 홈판을 이용한 산과 염기의 성질 관찰</figcaption></figure>
     <div style="overflow-x:auto"><div class="plate" id="plate"></div></div>
     <div class="readout" id="pl-read" style="margin-top:8px">홈을 눌러 보세요. (확인한 홈 0 / 30)</div>
     <div class="q" data-why="묽은 염산, 레몬즙, 식초는 푸른색 리트머스를 붉게 하고, BTB를 노란색으로 바꾸며, 마그네슘과 반응해 수소 기체를 내는 산이에요. 수산화 나트륨 수용액, 제빵 소다 수용액, 하수구 세정제는 붉은색 리트머스를 푸르게 하고 BTB를 파란색으로 바꾸며 금속과 반응하지 않는 염기예요. 산과 염기 수용액 모두 전류가 흘러요.">
@@ -51,6 +58,7 @@
   <!-- 2. 개념: 이온 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>산성과 염기성이 나타나는 까닭</div>
+    <div class="fig-row"><figure class="fig small"><img src="img/san-yeomgi-p41-acid.jpg" alt="그림 Ⅰ-17 산성을 나타내는 이온 확인" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 41쪽</span>그림 Ⅰ-17 산성을 나타내는 이온 확인</figcaption></figure><figure class="fig small"><img src="img/san-yeomgi-p41-base.jpg" alt="그림 Ⅰ-18 염기성을 나타내는 이온 확인" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 41쪽</span>그림 Ⅰ-18 염기성을 나타내는 이온 확인</figcaption></figure></div>
     <p class="read-text"><b>산</b>은 물에 녹아 수소 이온(H⁺)을 내놓고, <b>염기</b>는 물에 녹아 수산화 이온(OH⁻)을 내놓아요. 산 수용액이 공통적으로 나타내는 성질을 <b>산성</b>, 염기 수용액이 공통적으로 나타내는 성질을 <b>염기성</b>이라고 하며, 용액의 액성에 따라 색이 변하는 물질을 <b>지시약</b>이라고 해요.</p>
     <div class="q" data-why="HCl → H⁺ + Cl⁻, NaOH → Na⁺ + OH⁻. 산성은 H⁺ 때문에, 염기성은 OH⁻ 때문에 나타나요. 수용액에 이온이 있어 전류가 흘러요.">
       <div class="q-text"><span class="q-num">1</span>산성은 산이 물에 녹아 내놓는 <span class="choice-group" data-key="io_h" data-answer="H+"><button type="button" class="choice-btn" data-value="H+">수소 이온(H⁺)</button><button type="button" class="choice-btn" data-value="OH-">수산화 이온(OH⁻)</button></span> 때문에, 염기성은 <span class="choice-group" data-key="io_oh" data-answer="OH-"><button type="button" class="choice-btn" data-value="H+">수소 이온(H⁺)</button><button type="button" class="choice-btn" data-value="OH-">수산화 이온(OH⁻)</button></span> 때문에 나타난다.</div>
@@ -63,6 +71,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>산과 염기를 혼합할 때 나타나는 온도와 액성 변화 관찰</div>
     <div class="card-hint">문제 인식: 산과 염기를 혼합하면 어떤 변화가 나타날까?<br>처음 온도 24.0 °C인 묽은 염산과 수산화 나트륨 수용액(같은 농도)을 홈 A~E에 다른 비율로 섞었어요. 홈을 눌러 최고 온도를 측정하고 BTB 색과 이온 모형을 확인하세요.</div>
+    <figure class="fig mid"><img src="img/san-yeomgi-p43-model.jpg" alt="그림 Ⅰ-19 묽은 염산과 수산화 나트륨 수용액의 반응 모형" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 43쪽</span>그림 Ⅰ-19 묽은 염산과 수산화 나트륨 수용액의 반응 모형</figcaption></figure>
     <div class="mix" id="mix"></div>
     <div class="sim-wrap" style="margin-top:10px">
       <div class="stage"><svg id="mx-svg" viewBox="0 0 400 200" aria-label="혼합 용액의 이온 모형"></svg></div>
@@ -96,6 +105,7 @@
   <!-- 5. 생활 속 중화 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>중화 반응의 이용</div>
+    <figure class="fig mid"><img src="img/san-yeomgi-p45-uses.jpg" alt="그림 Ⅰ-22 여러 가지 중화 반응의 이용" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 45쪽</span>그림 Ⅰ-22 여러 가지 중화 반응의 이용</figcaption></figure>
     <div class="q" data-why="속이 쓰릴 때 먹는 제산제는 염기성, 생선 비린내(염기성 물질)를 없애는 레몬즙은 산성, 산성화된 토양·호수에 뿌리는 석회 가루와 공장의 산성 기체를 처리하는 석회석은 염기성이에요. 산성인 펄프는 염기로 중화해 오래 보존되는 중성지를 만들어요.">
       <table class="t" id="use-table"></table>
       <span class="fb"></span>

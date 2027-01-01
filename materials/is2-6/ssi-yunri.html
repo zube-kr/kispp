@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
 .rs-list{display:flex;flex-direction:column;gap:6px;margin:6px 0}
 .rs-list button{text-align:left;font-family:inherit;font-size:13px;line-height:1.5;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer}
 .rs-list button.on{border-color:var(--main);background:var(--main-soft);font-weight:700}
@@ -30,6 +36,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동</span>팜유 사용에 대한 짧은 글 쓰기</div>
     <div class="card-hint">팜유는 기름야자 열매에서 짜낸 기름으로 바이오 연료, 생활용품, 과자 등을 만들 때 쓰여요. 기름야자를 심기 위해 열대 우림을 개간하기도 해요. 🌴 열대 우림 개간 → 🛢️ 팜유 생산 → 🍪🧴 다양한 제품</div>
+    <figure class="fig mid"><img src="img/ssi-yunri-p132-palm.jpg" alt="팜유와 관련된 그림 — 떠오르는 단어 3개를 적어 보자." loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 132쪽</span>팜유와 관련된 그림 — 떠오르는 단어 3개를 적어 보자.</figcaption></figure>
     <div class="q">
       <div class="q-text"><span class="q-num">1</span>연상되는 단어 3개를 적고, 그 단어를 이용해 팜유 사용에 대한 자신의 의견을 써 보자.</div>
       <textarea class="free" data-key="palm" data-keywords="열대 우림/숲,생물/오랑우탄/서식지,제품/연료/경제" data-model="연상 단어: 열대 우림, 오랑우탄, 과자. 팜유는 값이 싸서 과자와 세제 등 많은 제품에 쓰이지만, 기름야자 농장을 만들기 위해 열대 우림이 사라지면 오랑우탄 같은 생물의 서식지가 파괴된다. 따라서 인증받은 지속가능한 팜유를 사용하고 소비를 줄여야 한다고 생각한다." placeholder="단어 3개 / 나의 의견"></textarea>
@@ -41,6 +48,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>과학 관련 사회적 쟁점(SSI)</div>
     <div class="card-hint">과학 기술이 발달하면서 예상하지 못한 문제가 나타나기도 하고, 과학·기술·사회가 상호작용 하면서 사회 구성원마다 입장이 다른 <b>과학 관련 사회적 쟁점(Socio-Scientific Issues)</b>이 생겨요.</div>
+    <figure class="fig mid"><img src="img/ssi-yunri-p133-ssi.jpg" alt="그림 Ⅲ-8 과학 관련 사회적 쟁점 사례" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 133쪽</span>그림 Ⅲ-8 과학 관련 사회적 쟁점 사례</figcaption></figure>
     <div class="q" data-why="유전자변형 농산물, 우주 개발, 신재생 에너지 확대, 유전체 분석 기술 이용은 과학 기술과 관련되어 있고 사람마다 입장이 다른 사회적 쟁점이에요. '물은 1기압에서 100 °C에서 끓는다'는 실험으로 확인할 수 있는 과학적 사실이라 쟁점이 아니에요.">
       <div class="q-text"><span class="q-num">1</span>과학 관련 사회적 쟁점의 사례를 있는 대로 고르시오.</div>
       <span class="multi-group" data-key="ssi_list" data-answer="gmo,space,re,gene"><button type="button" class="multi-btn" data-value="gmo">유전자변형 농산물 사용</button> <button type="button" class="multi-btn" data-value="boil">물은 1기압에서 100 °C에서 끓는다</button> <button type="button" class="multi-btn" data-value="space">우주 개발</button> <button type="button" class="multi-btn" data-value="re">신재생 에너지를 주력 에너지원으로 확대</button> <button type="button" class="multi-btn" data-value="gene">유전체 분석 기술 이용</button></span>

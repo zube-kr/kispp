@@ -8,6 +8,14 @@
 <title>통합과학2 Ⅱ-1-1 — 생물과 환경</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>생태계의 구성 단계</div>
     <div class="card-hint">한 생물 하나에서 시작해 점점 범위를 넓혀 가 보세요. <b>개체</b>는 생물 한 마리(한 그루), <b>개체군</b>은 같은 종의 무리, <b>군집</b>은 여러 개체군의 모임, <b>생태계</b>는 군집과 그 주변의 비생물 환경을 모두 합한 것이에요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/saengmul-hwangyeong-p63-levels.jpg" alt="그림 Ⅱ-1 개체, 개체군, 군집, 생태계의 관계" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 63쪽</span>그림 Ⅱ-1 개체, 개체군, 군집, 생태계의 관계</figcaption></figure><figure class="fig small"><img src="img/saengmul-hwangyeong-p63-factors.jpg" alt="그림 Ⅱ-2 생물요소와 비생물요소" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 63쪽</span>그림 Ⅱ-2 생물요소와 비생물요소</figcaption></figure></div>
     <div class="q" data-why="개체(소나무 한 그루) → 개체군(숲의 소나무 전체) → 군집(소나무, 참새, 버섯 등 숲의 모든 생물) → 생태계(군집 + 빛, 온도, 물, 토양, 공기)의 순서로 범위가 넓어져요.">
       <div class="q-text"><span class="q-num">1</span>범위가 좁은 것부터 넓은 것 순서로 배열하시오. (▲▼ 또는 끌어서 옮기기)</div>
       <ol class="order-list" data-key="lv_order" data-answer="ind,pop,com,eco">
@@ -39,6 +48,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>인간 생활과 생태계 — 학교 숲 생태계 구성 요소 찾기</div>
     <div class="card-hint">문제 인식: 생태계보전과 인간의 생활은 어떤 관계일까?<br>학교 숲을 둘러보며 찾은 것들이에요. 그림에서 하나를 누르면 설명이 나와요. 생물요소는 <b style="color:#2E9E5B">생산자</b>·<b style="color:#D8493B">소비자</b>·<b style="color:#2F6FED">분해자</b>로, 나머지는 <b>비생물요소</b>로 나누어 보세요.</div>
+    <figure class="fig mid"><img src="img/saengmul-hwangyeong-p62-park.jpg" alt="공원 생태계의 모습 — 생산자·소비자·분해자와 비생물요소를 찾아보자." loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 62쪽</span>공원 생태계의 모습 — 생산자·소비자·분해자와 비생물요소를 찾아보자.</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="fo-svg" viewBox="0 0 400 260" aria-label="학교 숲 생태계"></svg></div>
       <div class="panel"><div class="readout" id="fo-read">그림 속 대상을 눌러 살펴보세요.</div></div>
@@ -64,6 +74,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>빛과 생물 — 잎의 두께와 번식 시기</div>
     <div class="card-hint">왼쪽: 잎이 받는 빛의 세기를 바꾸며 잎 단면을 관찰해 보세요. 오른쪽: 달을 바꾸며 낮의 길이(일조 시간)와 번식하는 동물을 확인해 보세요.</div>
+    <figure class="fig mid"><img src="img/saengmul-hwangyeong-p64-leaf.jpg" alt="그림 Ⅱ-3 잎의 단면 구조 — 강한 빛을 받는 잎과 약한 빛을 받는 잎" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 64쪽</span>그림 Ⅱ-3 잎의 단면 구조 — 강한 빛을 받는 잎과 약한 빛을 받는 잎</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="lf-svg" viewBox="0 0 400 220" aria-label="잎 단면"></svg></div>
       <div class="panel">
@@ -92,6 +103,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>온도와 생물 — 사는 곳에 따른 여우의 생김새</div>
     <div class="card-hint">서식지의 연평균 기온을 바꿔 보세요. 사막여우, 온대여우, 북극여우의 몸집과 귀(몸의 말단부) 크기를 비교하고, 몸집에 따라 몸에서 열이 빠져나가는 정도를 계산해 봐요.</div>
+    <figure class="fig mid"><img src="img/saengmul-hwangyeong-p64-fox.jpg" alt="그림 Ⅱ-4 온도에 따른 여우의 적응 — 북극여우, 붉은여우, 사막여우" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 64쪽</span>그림 Ⅱ-4 온도에 따른 여우의 적응 — 북극여우, 붉은여우, 사막여우</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="fx-svg" viewBox="0 0 400 230" aria-label="여우의 적응"></svg></div>
       <div class="panel">
@@ -113,6 +125,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>여러 환경요인에 대한 생물의 적응</div>
     <div class="card-hint">생물은 빛, 온도, 물, 토양, 공기 등 여러 환경요인에 적응하며 살아가요. 각 사례와 가장 관련이 깊은 환경요인을 고르세요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/saengmul-hwangyeong-p65-dry.jpg" alt="그림 Ⅱ-5 건조한 환경에 적응한 생물" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 65쪽</span>그림 Ⅱ-5 건조한 환경에 적응한 생물</figcaption></figure><figure class="fig"><img src="img/saengmul-hwangyeong-p65-soil.jpg" alt="그림 Ⅱ-6 토양에 사는 생물" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 65쪽</span>그림 Ⅱ-6 토양에 사는 생물</figcaption></figure><figure class="fig"><img src="img/saengmul-hwangyeong-p65-high.jpg" alt="그림 Ⅱ-7 고산지대에 사는 사람" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 65쪽</span>그림 Ⅱ-7 고산지대에 사는 사람</figcaption></figure></div>
     <div class="q" data-why="선인장 가시·도마뱀 비늘·곤충의 키틴질·새알 껍질은 물(수분 손실 방지), 연꽃의 통기조직은 물(물속 환경), 털송이풀의 털은 온도, 고산지대 사람의 적혈구는 공기(산소), 지렁이와 두더지는 토양, 그늘의 얇고 넓은 잎과 꾀꼬리의 번식은 빛과 관련이 깊어요.">
       <table class="t" id="ad-table"></table>
       <span class="fb"></span>

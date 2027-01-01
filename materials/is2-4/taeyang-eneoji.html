@@ -8,6 +8,14 @@
 <title>통합과학2 Ⅱ-2-1 — 태양 에너지의 생성과 전환</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>태양 중심부의 수소 핵융합 반응</div>
     <div class="card-hint">태양 중심부는 약 1500만 K의 초고온 상태예요. [충돌 ▶]을 눌러 수소 원자핵(양성자)이 단계별로 충돌해 헬륨 원자핵이 만들어지는 과정을 관찰하고, 반응 전후의 질량을 비교하세요.</div>
+    <figure class="fig"><img src="img/taeyang-eneoji-p85-fusion.jpg" alt="그림 Ⅱ-18 수소 핵융합 반응이 일어나는 과정" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 85쪽</span>그림 Ⅱ-18 수소 핵융합 반응이 일어나는 과정</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="fu-svg" viewBox="0 0 400 220" aria-label="수소 핵융합"></svg></div>
       <div class="panel"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost small" id="fu-reset">↺ 처음</button><button type="button" class="btn main small" id="fu-next">충돌 ▶</button></div><div class="readout" id="fu-read"></div></div>
@@ -59,6 +68,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>태양 에너지의 전환 추론하기 — 에너지의 여행</div>
     <div class="card-hint">지구에 도달한 태양 에너지가 어떤 길로 흐르는지 하나를 골라 [여행 시작]을 눌러 보세요. 각 단계에서 에너지가 어떤 형태로 바뀌는지 확인할 수 있어요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/taeyang-eneoji-p86-travel.jpg" alt="태양 에너지의 전환 — (가)~(마)에 알맞은 에너지를 써 보자." loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 86쪽</span>태양 에너지의 전환 — (가)~(마)에 알맞은 에너지를 써 보자.</figcaption></figure><figure class="fig"><img src="img/taeyang-eneoji-p87-flow.jpg" alt="그림 Ⅱ-19 태양 에너지의 흐름" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 87쪽</span>그림 Ⅱ-19 태양 에너지의 흐름</figcaption></figure></div>
     <div class="seg" id="tr-pick" style="margin-bottom:8px"></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="tr-svg" viewBox="0 0 400 200" aria-label="태양 에너지의 흐름"></svg></div>
@@ -95,6 +105,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">해 보기</span>자가 발전형 손전등 빛의 밝기 측정하기</div>
     <div class="card-hint">자가 발전형 손전등은 전지 없이 손잡이를 돌리면 빛이 나요. 손잡이를 10초 동안 돌리는 빠르기를 바꾸며 빛의 밝기(조도)를 측정해 보세요.</div>
+    <figure class="fig mid"><img src="img/taeyang-eneoji-p88-torch.jpg" alt="자가 발전형 손전등의 손잡이를 돌리며 빛의 밝기 측정하기" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 88쪽</span>자가 발전형 손전등의 손잡이를 돌리며 빛의 밝기 측정하기</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="fl-svg" viewBox="0 0 400 170" aria-label="자가 발전형 손전등"></svg></div>
       <div class="panel">

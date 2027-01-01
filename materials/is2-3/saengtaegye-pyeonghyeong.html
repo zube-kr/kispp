@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#tl-table td.l{white-space:nowrap}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>먹이사슬과 먹이그물 — 한 생물이 사라지면?</div>
     <div class="card-hint">화살표는 <b>먹히는 생물 → 먹는 생물</b> 방향(에너지가 이동하는 방향)이에요. 생물을 누르면 그 생물이 사라졌을 때 먹이를 모두 잃는 생물이 빨갛게 표시돼요. 단순한 먹이사슬 (가)와 복잡한 먹이그물 (나)를 비교해 보세요.</div>
+    <figure class="fig small"><img src="img/saengtaegye-pyeonghyeong-p67-web.jpg" alt="그림 Ⅱ-8 먹이그물" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 67쪽</span>그림 Ⅱ-8 먹이그물</figcaption></figure>
     <div class="seg" id="fw-pick" style="margin-bottom:8px"><button type="button" data-w="a">(가) 먹이사슬</button><button type="button" data-w="b" class="on">(나) 먹이그물</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="fw-svg" viewBox="0 0 400 270" aria-label="먹이그물"></svg></div>
@@ -44,6 +53,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>에너지 흐름과 생태 피라미드</div>
     <div class="card-hint">생산자가 광합성으로 저장한 에너지 중 일부만 다음 영양 단계로 전달되고, 나머지는 호흡으로 열에너지가 되어 빠져나가거나 사체·배설물로 분해자에게 가요. 전달 비율을 바꾸며 각 단계의 에너지양을 확인해 보세요.</div>
+    <figure class="fig"><img src="img/saengtaegye-pyeonghyeong-p67-pyramid.jpg" alt="그림 Ⅱ-9 생태피라미드" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 67쪽</span>그림 Ⅱ-9 생태피라미드</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="py-svg" viewBox="0 0 400 230" aria-label="생태 피라미드"></svg></div>
       <div class="panel">
@@ -66,6 +76,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>개체군 변동 모의실험 — 포식자와 피식자</div>
     <div class="card-hint">문제 인식: 두 생물종 사이의 먹이 관계는 두 개체군의 개체수에 어떤 영향을 미칠까?<br>① 초기 조건 그대로 [실행]을 눌러 관찰하고, ② 초기 개체수·출생률·사망률을 바꾸어 다시 실행해 보세요. <span style="color:#2E9E5B">초록 = 피식자(토끼)</span>, <span style="color:#D8493B">빨강 = 포식자(스라소니)</span></div>
+    <figure class="fig mid"><img src="img/saengtaegye-pyeonghyeong-p69-lynx.jpg" alt="스라소니와 눈신토끼의 개체 수 변동" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 69쪽</span>스라소니와 눈신토끼의 개체 수 변동</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="pp-svg" viewBox="0 0 400 230" aria-label="포식자-피식자 그래프"></svg></div>
       <div class="panel">
@@ -97,6 +108,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>생태계평형이 회복되는 과정</div>
     <div class="card-hint">안정된 생태계에서 1차 소비자가 일시적으로 늘어났어요. [다음 ▶]를 눌러 각 영양 단계의 개체수가 어떻게 변하는지 단계별로 관찰하세요.</div>
+    <figure class="fig mid"><img src="img/saengtaegye-pyeonghyeong-p69-recover.jpg" alt="그림 Ⅱ-10 안정된 생태계에서 생태계평형이 회복되는 과정" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 69쪽</span>그림 Ⅱ-10 안정된 생태계에서 생태계평형이 회복되는 과정</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="eq-svg" viewBox="0 0 400 220" aria-label="생태계평형 회복"></svg></div>
       <div class="panel"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn ghost small" id="eq-prev">◀ 이전</button><button type="button" class="btn main small" id="eq-next">다음 ▶</button></div><div class="readout" id="eq-read"></div></div>
@@ -117,6 +129,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>환경 변화가 생태계에 미치는 영향 탐구</div>
     <div class="card-hint">문제 인식: 환경 변화는 생태계에 어떤 영향을 미치며, 생태계보전을 위해 우리가 실천할 수 있는 방안은 무엇일까?<br>하와이 킬라우에아 화산이 분출하자 용암이 숲과 마을을 덮었고, 해양 쓰레기는 바다거북·바닷새가 먹이로 착각해 삼키거나 몸에 감겨 목숨을 잃게 해요.</div>
+    <div class="fig-row"><figure class="fig mid"><img src="img/saengtaegye-pyeonghyeong-p70-change.jpg" alt="(가) 화산 활동, (나) 환경 오염 — 환경 변화가 생태계에 미치는 영향" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 70쪽</span>(가) 화산 활동, (나) 환경 오염 — 환경 변화가 생태계에 미치는 영향</figcaption></figure><figure class="fig mid"><img src="img/saengtaegye-pyeonghyeong-p71-factors.jpg" alt="그림 Ⅱ-11 생태계에 영향을 미치는 환경 변화" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 71쪽</span>그림 Ⅱ-11 생태계에 영향을 미치는 환경 변화</figcaption></figure></div>
     <div class="q" data-why="화산 분출, 지진, 홍수, 낙뢰로 인한 산불은 자연적인 환경 변화이고, 해양 쓰레기, 도시화로 인한 서식지 파괴, 무분별한 벌목, 외래종 유입은 인간의 활동에 의한 환경 변화예요.">
       <div class="q-text"><span class="q-num">1</span>환경 변화의 원인을 분류하시오.</div>
       <table class="t" id="ev-table" style="margin-top:6px"></table>

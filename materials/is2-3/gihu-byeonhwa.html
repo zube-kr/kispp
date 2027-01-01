@@ -8,6 +8,14 @@
 <title>통합과학2 Ⅱ-1-3 — 지구 환경 변화와 인간 생활</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>지구의 복사 평형과 열수지</div>
     <div class="card-hint">지구에 들어오는 태양 복사 에너지를 100이라고 할 때, 일부는 구름·대기·지표에서 반사되고 나머지는 흡수돼요. 지구는 흡수한 만큼 지구 복사 에너지(적외선)를 우주로 내보내 평균 기온을 일정하게 유지해요. 이것을 <b>복사 평형</b>이라고 해요.</div>
+    <figure class="fig mid"><img src="img/gihu-byeonhwa-p73-budget.jpg" alt="그림 Ⅱ-13 지구 열수지" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 73쪽</span>그림 Ⅱ-13 지구 열수지</figcaption></figure>
     <div class="stage" style="max-width:560px"><svg id="hb-svg" viewBox="0 0 400 210" aria-label="지구 열수지"></svg></div>
     <div class="q" data-why="태양 복사 에너지 100 중 30은 반사되고 70이 지구(대기와 지표)에 흡수돼요. 복사 평형 상태에서는 흡수한 70만큼 지구 복사 에너지 70을 우주로 방출해요.">
       <div class="q-text"><span class="q-num">1</span>태양 복사 에너지 100 중 30이 반사되면 지구가 흡수하는 양은 <input class="blank w-s" data-key="hb_abs" data-num="70" data-abs="0.01"> 이고, 복사 평형 상태에서 지구가 우주로 방출하는 지구 복사 에너지는 <input class="blank w-s" data-key="hb_out" data-num="70" data-abs="0.01"> 이다.</div>
@@ -34,6 +43,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>지구 온난화에 따른 지구 열수지 변동 — 페트병 모의실험</div>
     <div class="card-hint">문제 인식: 지구 온난화에 따라 지구 열수지는 어떻게 달라질까?<br>페트병 A와 B에 물을 절반 정도 채우고, <b>B에만 발포 비타민 2알</b>을 넣어 이산화 탄소가 생기게 한 뒤 온도계를 끼운 마개로 막아요. 20 cm 떨어진 전등을 켜고 1분 간격으로 10분 동안 온도를 측정해요.</div>
+    <figure class="fig mid"><img src="img/gihu-byeonhwa-p74-setup.jpg" alt="페트병과 전등을 이용한 지구 열수지 변동 실험" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 74쪽</span>페트병과 전등을 이용한 지구 열수지 변동 실험</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="pb-svg" viewBox="0 0 400 220" aria-label="페트병 실험"></svg></div>
       <div class="panel"><button type="button" class="btn main small" id="pb-go">💡 전등 켜고 측정 시작</button><div class="readout" id="pb-read">[측정 시작]을 누르면 1분마다 온도가 기록돼요(빠르게 재생).</div></div>
@@ -84,6 +94,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>엘니뇨 — 평상시와 무엇이 다를까?</div>
     <div class="card-hint">적도 부근 태평양의 단면이에요. 왼쪽이 서태평양(인도네시아·오스트레일리아), 오른쪽이 동태평양(페루)이에요. 두 상태를 바꿔 가며 무역풍, 따뜻한 해수, 용승, 구름의 위치를 비교하세요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/gihu-byeonhwa-p76-elnino.jpg" alt="그림 Ⅱ-15 평상시와 엘니뇨가 발생한 시기의 대기와 해양 변화" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 76쪽</span>그림 Ⅱ-15 평상시와 엘니뇨가 발생한 시기의 대기와 해양 변화</figcaption></figure><figure class="fig"><img src="img/gihu-byeonhwa-p77-effect.jpg" alt="그림 Ⅱ-16 엘니뇨의 영향" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 77쪽</span>그림 Ⅱ-16 엘니뇨의 영향</figcaption></figure></div>
     <div class="seg" id="en-pick" style="margin-bottom:8px"><button type="button" data-m="0" class="on">평상시</button><button type="button" data-m="1">엘니뇨 시기</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="en-svg" viewBox="0 0 400 230" aria-label="엘니뇨 단면"></svg></div>
@@ -105,6 +116,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>사막화</div>
     <div class="card-hint">사막화는 숲이나 초원이 점점 사막처럼 변하는 현상이에요. 대기 대순환에서 공기가 내려오는 곳은 구름이 잘 생기지 않아 건조하고, 여기에 사람의 활동이 더해지면 사막화가 빨라져요.</div>
+    <figure class="fig mid"><img src="img/gihu-byeonhwa-p77-desert.jpg" alt="그림 Ⅱ-17 사막화 지역의 위치" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 77쪽</span>그림 Ⅱ-17 사막화 지역의 위치</figcaption></figure>
     <div class="q" data-why="위도 30° 부근은 대기 대순환에 의해 하강 기류가 나타나 강수량이 적고 사막이 많아요. 사막화가 진행되는 지역은 주로 사막 주변이에요.">
       <div class="q-text"><span class="q-num">1</span>사막은 주로 하강 기류가 나타나는 위도 <span class="choice-group" data-key="ds_lat" data-answer="30"><button type="button" class="choice-btn" data-value="0">0°</button><button type="button" class="choice-btn" data-value="30">30°</button><button type="button" class="choice-btn" data-value="60">60°</button></span> 부근에 분포한다.</div>
       <span class="fb"></span>
@@ -124,6 +136,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>기후 변화로 나타나는 생태계와 지구계의 미래 시나리오</div>
     <div class="card-hint">문제 인식: 기후 변화로 생태계와 지구 환경은 어떻게 변화할까?<br>(가) 정부간 기후 변화 협의체(IPCC)는 화석 연료 사용과 무분별한 개발이 계속되면 지구 평균 지표 기온이 2100년까지 계속 오른다고 예측했어요. (나) 지구 평균 기온이 지금보다 3 °C 오르면 아마존 숲이 파괴되고 북극해의 얼음이 사라지며, 영구 동토층이 녹고 질병이 늘어날 수 있어요.</div>
+    <figure class="fig mid"><img src="img/gihu-byeonhwa-p78-scenario.jpg" alt="(가) 지구 평균 기온 변화 전망, (나) 지구의 기온이 3 ℃ 오르면?" loading="lazy"><figcaption><span class="tb">비상교육 통합과학2 교과서 78쪽</span>(가) 지구 평균 기온 변화 전망, (나) 지구의 기온이 3 ℃ 오르면?</figcaption></figure>
     <div class="stage" style="max-width:560px"><svg id="sc-svg" viewBox="0 0 400 190" aria-label="기온 변화 예측"></svg></div>
     <div class="q" data-why="그래프에서 지구 평균 지표 기온 변화는 2000년 이후 계속 증가하는 경향을 보여요. 기온이 오르면 열대 우림 파괴, 영구 동토층 해빙, 해수면 상승, 생물 서식지 이동과 멸종, 질병 증가 등이 나타나요.">
       <div class="q-text"><span class="q-num">1</span>(가)에서 2050년의 지구 평균 지표 기온은 2000년보다 <span class="choice-group" data-key="sc_up" data-answer="높다"><button type="button" class="choice-btn" data-value="높다">높다</button><button type="button" class="choice-btn" data-value="낮다">낮다</button></span>.</div>

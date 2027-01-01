@@ -49,6 +49,12 @@
   .grade > button { text-align: left; }
   .grade li a { display: flex; gap: 6px; padding: 8px 12px; border-radius: 8px; font-size: 14.5px; color: #3b4455; }
   .grade li a:hover { background: #eef1f6; }
+  .grade li.mine a { font-weight: 800; color: #0e6569; background: #e4f4f2; margin-bottom: 4px; }
+  .growth { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 14px 18px; border-radius: 16px; background: #e4f4f2; border: 1px solid #b5dcd8; color: #0e4f53; }
+  .growth:hover { border-color: #0e7c80; }
+  .growth span { font-size: 24px; } .growth div { flex: 1; min-width: 0; }
+  .growth b { display: block; font-size: 17px; } .growth small { display: block; font-size: 13.5px; line-height: 1.5; color: #3d6063; margin-top: 2px; }
+  .growth em { font-style: normal; font-weight: 800; font-size: 14px; white-space: nowrap; }
 
   .extras { margin-top: 12px; display: grid; gap: 6px; }
   .extras a { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 14.5px; }
@@ -74,6 +80,7 @@
   .quick small { width: 100%; font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: .5px; }
   .quick button { font-weight: 700; font-size: 14.5px; padding: 10px 16px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
   .quick button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .quick a.mine { font-weight: 800; font-size: 14.5px; padding: 10px 16px; border-radius: 12px; background: #0e7c80; color: #fff; }
   .hero-art { width: 100%; max-width: 560px; justify-self: end; display: block; margin: -6px 0 -8px; }
 
   .sec-head { display: flex; align-items: end; justify-content: space-between; margin: 40px 0 18px; gap: 12px; flex-wrap: wrap; }
@@ -195,7 +202,7 @@
     .corner { display: none; }
     .page.is-home { padding-bottom: 50px; }
     .hero h1 { font-size: 30px; }
-    .boards { grid-template-columns: 1fr; }
+    .boards { grid-template-columns: minmax(0, 1fr); }
     .top { flex-direction: column; }
     .cover { width: 100%; min-height: 100px; }
     .actions { grid-template-columns: repeat(2, 1fr); }
@@ -314,12 +321,16 @@
       ${GRADES.map((g, gi) => g.level !== lv ? '' : `
       <div class="grade ${gi === state.g && state.open !== false ? 'open' : ''}" style="--gc:${g.color}">
         <button onclick="toggleGrade(${gi})"><span class="dot" style="background:${g.color}">${g.badge}</span>${g.title}<span class="arr">⌄</span></button>
-        <ul>${g.units.map((u, ui) => `
+        <ul>${g.growth ? `<li class="mine"><a href="${g.growth}">📈 내 배움 기록</a></li>` : ''}${g.units.map((u, ui) => `
           ${u.group && u.group !== (g.units[ui - 1] || {}).group ? `<li class="grp">${u.group}</li>` : ''}
           <li><button class="${state.view === 'unit' && gi === state.g && ui === state.u ? 'on' : ''}" onclick="openUnit(${gi},${ui})"><b>${navNo(g, ui)}</b>${u.title}</button></li>`).join('')}
         </ul>
       </div>`).join('')}`).join('');
   }
+
+  // 학생이 자기 단계와 선생님 피드백을 보는 화면으로 가는 띠 (준비된 학년에만 나옴)
+  const growthLink = g => !g.growth ? '' :
+    `<a class="growth" href="${g.growth}"><span>📈</span><div><b>${g.label} 내 배움 기록</b><small>내 단계와 선생님 피드백을 보고 다시 답해요. 번호와 확인번호가 필요해요.</small></div><em>들어가기 →</em></a>`;
 
   function homeView() {
     const g = GRADES[state.g];
@@ -331,6 +342,7 @@
           <p>프놈펜한국국제학교 중·고등학생을 위한 과학 수업 공간입니다.<br>학년이나 과목을 고르고 이번 시간에 배울 단원으로 들어가 보세요.</p>
           ${levels().map(lv => `<div class="quick"><small>${lv}</small>${GRADES.map((x, i) => x.level !== lv ? '' :
             `<button class="${i === state.g ? 'on' : ''}" onclick="goHome(${i})">${x.label}</button>`).join('')}</div>`).join('')}
+          <div class="quick"><small>내 배움 기록</small>${GRADES.filter(x => x.growth).map(x => `<a class="mine" href="${x.growth}">📈 ${x.label} 내 배움 기록</a>`).join('')}</div>
         </div>
         <img class="hero-art" src="assets/hero-science.svg" alt="현미경과 시험관, 플라스크, DNA 그림">
       </section>
@@ -339,6 +351,7 @@
         <h2><span style="color:${g.color}">${g.title}</span> 단원</h2>
         <div class="legend">${[...new Set(g.units.map(u => u.domain))].map(k => DOMAINS[k]).map(d => `<span><i style="background:${d.color}"></i>${d.name}</span>`).join('')}</div>
       </div>
+      ${growthLink(g)}
       <div class="cards">${g.units.map((u, k) => `
         ${u.group && u.group !== (g.units[k - 1] || {}).group ? `<div class="card-grp">${u.group}</div>` : ''}
         <button class="card" onclick="openUnit(${state.g},${k})">
@@ -492,6 +505,7 @@
           <div class="actions" id="actions">${actionsView(u)}</div>
         </div>
       </div>
+      ${growthLink(g)}
       <div id="materials">${materialsView(u)}</div>
       <div class="pager">
         <button ${prev ? '' : 'disabled'} onclick="openUnit(${state.g},${state.u - 1})"><small>← 이전 단원</small>${prev ? prev.title : ''}</button>

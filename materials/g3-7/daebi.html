@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="../../js/config.js"></script>
+<script src="../../js/part-view.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중3 Ⅶ-03 재해·재난에 대한 대비 및 대처 방안</title>
+<link rel="stylesheet" href="../../js/ws-kit.css">
+<link rel="stylesheet" href="../g1-3/livebook.css">
+<link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+.sim-cv{display:block;width:100%;border-radius:14px;background:#0f1b24;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:13.5px}
+.sim-ctl input[type=range]{flex:1;min-width:160px}
+.sim-note{font-size:12.5px;color:#5e7375;margin:4px 0 0}
+.mini-t td,.mini-t th{font-size:13.5px}
+.card-out{margin-top:10px;border:2px dashed #0e7c80;border-radius:14px;padding:12px 14px;background:#f4fbfb;font-size:14px;line-height:1.8}
+.sc-box{background:#0f1b24;color:#e8f1f5;border-radius:14px;padding:14px;margin:8px 0}.sc-box .sc-t{font-weight:800;color:#ffd23f;margin-bottom:6px}.sc-box button{margin:4px 6px 0 0}.sc-fb{margin-top:8px;font-size:13.5px;line-height:1.7}
+</style>
+</head>
+<body data-submit="full">
+<div class="wrap">
+  <a class="kispp-back" href="../../index.html#/g3/7">← KISPP 과학실 · 중학교 3학년 Ⅶ. 재해·재난과 안전</a>
+
+  <div class="lb-hero">
+    <img class="bg" src="img/p259-quake.jpg" alt="">
+    <img class="lb-qmark" src="img/p256-cartoon.jpg" alt="감염성 질병이 확산되고 있을 때에는 어떻게 해야 할까?">
+    <div class="in">
+      <span class="chip">살아있는 교과서 · Ⅶ. 재해·재난과 안전 · 03 <span class="pg" style="margin:0">256~259쪽</span></span>
+      <h1>재해·재난에 대한<br><span>대비 및 대처 방안</span></h1>
+      <p>감염성 질병이 확산되고 있을 때에는 어떻게 해야 할까? 재해·재난마다 과학적 원리를 이용한 대비 및 대처 방안을 조사하고, 상황 카드 시뮬레이터로 올바른 행동을 골라 보자.</p>
+      <div class="goal">🎯 이 단원을 배우면 — 과학적 원리를 이용하여 재해·재난에 대한 대비 및 대처 방안을 세울 수 있다.</div>
+    </div>
+  </div>
+
+  <section class="card" data-part="lab">
+    <div class="card-title"><span class="badge lab">탐구 · 과학적 증거에 기반하여 주장하기</span>재해·재난 대비 및 대처 방안 세우기 <span class="pg">256~257쪽</span></div>
+<figure class="fig" style="max-width:340px"><img src="img/p256-cartoon.jpg" alt="감염성 질병이 확산되고 있을 때에는 어떻게 해야 할까?"><figcaption><span class="tb">비상교육 교과서 256쪽</span>감염성 질병이 확산되고 있을 때에는 어떻게 해야 할까?</figcaption></figure>
+    <div class="book"><p>재해·재난의 발생 원인을 이해하고 과학적 원리를 이용하면 재해·재난이 발생할 가능성을 예측하여 <span class="key">대비</span>(일어날지도 모르는 어떠한 일에 대응하기 위해 미리 준비하는 것)할 수 있고, 재해·재난이 발생했을 때 잘 <span class="key">대처</span>(어떤 사건에 대해 알맞은 조치를 취하는 것)하여 피해를 줄일 수 있다.</p></div>
+    <div class="steps-box"><ol><li>모둠별로 재해·재난 중 한 가지를 선택한다.</li><li>선택한 재해·재난에 대한 대비 및 대처 방안을 모둠별로 조사하고(검색어: 재해·재난 대비 방법, 재난 유형별 대처 방법), 각 방안에서 과학적 원리를 어떻게 이용했는지 이야기한다.</li><li>과학적 원리를 이용하여 재해·재난의 피해를 줄이기 위한 대비 및 대처 방안을 토의하여 정리한다.</li><li>모둠에서 정리한 대비 및 대처 방안을 발표한다.</li></ol></div>
+<figure class="fig"><img src="img/p257-discuss.jpg" alt="예시 — 기상 재해로 인한 대형 산불: 대비 방안(열화상 카메라로 실시간 산불 감시), 대처 방안(드론으로 확산 경로 파악, 진화선 구축)"><figcaption><span class="tb">비상교육 교과서 257쪽</span>예시 — 기상 재해로 인한 대형 산불: 대비 방안(열화상 카메라로 실시간 산불 감시), 대처 방안(드론으로 확산 경로 파악, 진화선 구축)</figcaption></figure>
+    <div class="q">
+      <div class="q-text"><span class="q-num">1</span>우리 모둠이 선택한 재해·재난 <span class="choice-group" id="pick"><button type="button" class="choice-btn" data-value="감염성 질병 확산">감염성 질병 확산</button><button type="button" class="choice-btn" data-value="화학 물질 유출">화학 물질 유출</button><button type="button" class="choice-btn" data-value="운송 수단 사고">운송 수단 사고</button><button type="button" class="choice-btn" data-value="지진">지진</button><button type="button" class="choice-btn" data-value="화산">화산</button><button type="button" class="choice-btn" data-value="기상 재해">기상 재해</button></span></div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">2</span>우리 모둠의 대비 및 대처 방안</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><td style="text-align:left">재해·재난 사례</td><td style="text-align:left"><textarea class="free" data-key="p_case" rows="1" placeholder="예) 여름철 집중 호우로 인한 하천 범람"></textarea></td></tr><tr><td style="text-align:left">대비 방안 (미리 준비)</td><td style="text-align:left"><textarea class="free" data-key="p_prep" rows="2" data-keywords="미리/설치/준비" placeholder="예) ~을 설치해 ~을 미리 감지한다."></textarea></td></tr><tr><td style="text-align:left">대처 방안 (발생했을 때)</td><td style="text-align:left"><textarea class="free" data-key="p_act" rows="2" placeholder="예) 발생하면 ~로 이동하고 ~"></textarea></td></tr><tr><td style="text-align:left">이용한 과학적 원리</td><td style="text-align:left"><textarea class="free" data-key="p_sci" rows="2" data-keywords="원리/때문/므로" placeholder="예) 물은 높은 곳에서 낮은 곳으로 흐르므로 ~"></textarea></td></tr></table>
+    </div>
+    <table class="data-t" style="margin-top:10px"><tr><th style="text-align:left">나의 활동 확인하기</th><th>스스로 평가</th></tr><tr><td style="text-align:left"><b>과정·기능</b> 과학적 원리를 이용하여 재해·재난에 대한 대비 및 대처 방안을 세웠는가?</td><td><span class="choice-group" id="self1"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr><tr><td style="text-align:left"><b>가치·태도</b> 과학이 안전한 사회에 어떻게 기여하는지 관심이 생겼는가?</td><td><span class="choice-group" id="self2"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr></table>
+  </section>
+
+  <section class="card" data-part="concept">
+    <div class="card-title"><span class="badge concept">개념</span>재해·재난별 대비 및 대처 방안 <span class="pg">258~259쪽</span></div>
+    <div class="book"><p>재해·재난에 효과적으로 대응하기 위해서는 각 재해·재난의 특성에 맞는 과학적 대비 및 대처 방안을 마련해야 한다.</p></div>
+<figure class="fig"><img src="img/p258-infect.jpg" alt="감염성 질병 확산 — 비누로 30초 이상 꼼꼼하게 손 씻기, 역학 조사, 의심 증상이 나타나면 병원에 가기"><figcaption><span class="tb">비상교육 교과서 258쪽</span>감염성 질병 확산 — 비누로 30초 이상 꼼꼼하게 손 씻기, 역학 조사, 의심 증상이 나타나면 병원에 가기</figcaption></figure>
+<figure class="fig"><img src="img/p258-chem.jpg" alt="화학 물질 유출 — 물질의 특성을 고려한 대응 절차 알기, 유출된 장소에서 멀리 벗어나기"><figcaption><span class="tb">비상교육 교과서 258쪽</span>화학 물질 유출 — 물질의 특성을 고려한 대응 절차 알기, 유출된 장소에서 멀리 벗어나기</figcaption></figure>
+<figure class="fig"><img src="img/p258-traffic.jpg" alt="운송 수단 사고 — 여러 가지 자동차 안전 시스템, 사고 즉시 위험 지역에서 벗어나기"><figcaption><span class="tb">비상교육 교과서 258쪽</span>운송 수단 사고 — 여러 가지 자동차 안전 시스템, 사고 즉시 위험 지역에서 벗어나기</figcaption></figure>
+<figure class="fig"><img src="img/p259-quake.jpg" alt="지진 — 안전한 장소로 대피하기, 내진 보강한 학교 외벽"><figcaption><span class="tb">비상교육 교과서 259쪽</span>지진 — 안전한 장소로 대피하기, 내진 보강한 학교 외벽</figcaption></figure>
+<figure class="fig"><img src="img/p259-volcano.jpg" alt="화산 — 화산 경보 시스템 운영, 코와 입을 가리고 화산재가 적은 방향으로 이동하기"><figcaption><span class="tb">비상교육 교과서 259쪽</span>화산 — 화산 경보 시스템 운영, 코와 입을 가리고 화산재가 적은 방향으로 이동하기</figcaption></figure>
+<figure class="fig"><img src="img/p259-weather.jpg" alt="기상 재해 — 기상 예보 확인하기, 안전한 장소로 대피하기"><figcaption><span class="tb">비상교육 교과서 259쪽</span>기상 재해 — 기상 예보 확인하기, 안전한 장소로 대피하기</figcaption></figure>
+    <div class="q" data-why="대비는 일어나기 전에 미리 준비하는 것, 대처는 일어났을 때 알맞은 조치를 취하는 것이에요. 역학 조사와 대피·몸 보호는 발생한 뒤의 대처예요.">
+      <div class="q-text"><span class="q-num">3</span>다음 행동은 대비일까, 대처일까?</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><td style="text-align:left">비누로 30초 이상 꼼꼼하게 손을 씻고 예방 접종을 받는다.</td><td><span class="choice-group" data-key="pa1" data-answer="대비"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">역학 조사로 병원체의 전파 경로를 파악한다.</td><td><span class="choice-group" data-key="pa2" data-answer="대처"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">위험 물질의 특성과 대응 절차를 미리 알아 둔다.</td><td><span class="choice-group" data-key="pa3" data-answer="대비"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">바람 방향과 지형을 고려해 유출 장소에서 최대한 멀리 벗어난다.</td><td><span class="choice-group" data-key="pa4" data-answer="대처"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">건물의 내진 설비를 점검하고 보강 공사를 한다.</td><td><span class="choice-group" data-key="pa5" data-answer="대비"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">흔들릴 때 책상 아래에 몸을 숨기고 머리를 보호한다.</td><td><span class="choice-group" data-key="pa6" data-answer="대처"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">이산화 탄소 농도 센서로 화산 가스를 감지해 미리 경고한다.</td><td><span class="choice-group" data-key="pa7" data-answer="대비"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr><tr><td style="text-align:left">기상 예보를 확인하고 비상 물품을 준비한다.</td><td><span class="choice-group" data-key="pa8" data-answer="대비"><button type="button" class="choice-btn" data-value="대비">대비</button><button type="button" class="choice-btn" data-value="대처">대처</button></span></td></tr></table>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">4</span>대비 및 대처 방안과 그 속의 과학적 원리를 짝지어 보자.</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><td style="text-align:left">비누로 손 씻기</td><td><select class="blank" data-key="pr1" data-answer="b" data-show="손에 묻은 병원체를 씻어 내 감염 경로를 끊는다" style="max-width:100%"><option value="">— 과학적 원리 고르기 —</option><option value="a">건물이 지진에 무너지는 것을 막는다</option><option value="b">손에 묻은 병원체를 씻어 내 감염 경로를 끊는다</option><option value="c">수학적 모델을 컴퓨터로 계산해 현상을 가상으로 재현한다</option><option value="d">유독 가스 농도가 높아지기 전에 대피 경고를 할 수 있다</option></select></td></tr><tr><td style="text-align:left">건물의 내진 설비</td><td><select class="blank" data-key="pr2" data-answer="a" data-show="건물이 지진에 무너지는 것을 막는다" style="max-width:100%"><option value="">— 과학적 원리 고르기 —</option><option value="a">건물이 지진에 무너지는 것을 막는다</option><option value="b">손에 묻은 병원체를 씻어 내 감염 경로를 끊는다</option><option value="c">수학적 모델을 컴퓨터로 계산해 현상을 가상으로 재현한다</option><option value="d">유독 가스 농도가 높아지기 전에 대피 경고를 할 수 있다</option></select></td></tr><tr><td style="text-align:left">화산의 이산화 탄소 센서</td><td><select class="blank" data-key="pr3" data-answer="d" data-show="유독 가스 농도가 높아지기 전에 대피 경고를 할 수 있다" style="max-width:100%"><option value="">— 과학적 원리 고르기 —</option><option value="a">건물이 지진에 무너지는 것을 막는다</option><option value="b">손에 묻은 병원체를 씻어 내 감염 경로를 끊는다</option><option value="c">수학적 모델을 컴퓨터로 계산해 현상을 가상으로 재현한다</option><option value="d">유독 가스 농도가 높아지기 전에 대피 경고를 할 수 있다</option></select></td></tr><tr><td style="text-align:left">수치 모의실험으로 기상 예측</td><td><select class="blank" data-key="pr4" data-answer="c" data-show="수학적 모델을 컴퓨터로 계산해 현상을 가상으로 재현한다" style="max-width:100%"><option value="">— 과학적 원리 고르기 —</option><option value="a">건물이 지진에 무너지는 것을 막는다</option><option value="b">손에 묻은 병원체를 씻어 내 감염 경로를 끊는다</option><option value="c">수학적 모델을 컴퓨터로 계산해 현상을 가상으로 재현한다</option><option value="d">유독 가스 농도가 높아지기 전에 대피 경고를 할 수 있다</option></select></td></tr></table>
+    </div>
+  </section>
+
+  <section class="card" data-part="sim">
+    <div class="card-title"><span class="badge sim">시뮬레이터</span>상황 카드 · 이럴 땐 어떻게?</div>
+    <div class="card-hint">상황 카드가 나오면 가장 알맞은 행동을 골라 보자. 6장의 카드를 모두 풀면 점수가 기록돼요.</div>
+    <div class="sc-box" id="sc"></div>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">스스로 확인하기</span>재해·재난에 대한 대비 및 대처 방안 <span class="pg">259쪽</span></div>
+    <div class="q" data-why="대비와 대처로 피해를 줄여요.">
+      <div class="q-text"><span class="q-num">✔</span><b>개념 확인</b> 과학적 원리를 이용해 재해·재난 대비 및 대처 방안을 마련하면 재해·재난이 발생했을 때 ( <input class="blank w-s" data-key="k1" data-answer="피해" style="width:90px"> )을/를 줄일 수 있다.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">💭</span><b>사고력</b> 건물이 정전되어도 비상구 표시등의 불은 꺼지지 않도록 한 까닭은 무엇인지 설명해 보자.</div><textarea class="free" data-key="think" rows="2" data-keywords="정전,대피/비상구,어둡/보이" data-model="화재나 지진 같은 재해·재난이 일어나면 정전되는 경우가 많다. 주변이 어두워져도 비상구 위치가 보여야 사람들이 빠르고 안전하게 대피할 수 있으므로, 비상 전원으로 표시등이 계속 켜지게 한다." placeholder="화재나 지진으로 정전되면 ~"></textarea>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">🙋</span>재해·재난에 대한 대비 및 대처 방안 중 우리가 할 수 있는 일에는 어떤 것이 있을지 한 가지 적어 보자.</div><textarea class="free" data-key="mine" rows="2" placeholder="예) 우리 학교 지진 옥외 대피 장소를 확인해 둔다."></textarea>
+    </div>
+  </section>
+
+  <section class="card" data-part="submit">
+    <div class="card-title"><span class="badge">제출</span>학생 정보 · 제출하기</div>
+    <div class="card-hint">모든 활동을 마친 뒤 제출하면 전체가 한 번에 채점되고 피드백이 나타나요. 답안은 선생님 스프레드시트(중3 탭)에 기록돼요.</div>
+    <div class="ws-student">
+      <input id="ws-grade" placeholder="학년" inputmode="numeric" value="3">
+      <input id="ws-class" placeholder="반" inputmode="numeric">
+      <input id="ws-number" placeholder="번호" inputmode="numeric">
+      <input class="name" id="ws-name" placeholder="이름">
+    </div>
+    <div class="check-row" style="border-top:none;padding-top:0;margin-top:0">
+      <button class="btn primary" id="ws-submit">제출하고 채점받기</button>
+      <button class="btn ghost" id="ws-reset">처음부터 다시 풀기</button>
+      <span class="score" id="ws-result"></span>
+    </div>
+    <div class="ws-status" id="ws-status"></div>
+    <div class="summary" id="ws-summary"></div>
+  </section>
+
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 중학교 과학 3 Ⅶ. 재해·재난과 안전 · 03 재해·재난에 대한 대비 및 대처 방안 [9과22-02] · 비상교육 중학 과학 교과서(256~259쪽) 바탕, 교과서 그림 수록(출처 표시) · 상황 카드는 교과서의 대비 및 대처 방안으로 만든 교육용 예시</footer>
+</div>
+
+<script src="../g1-3/livebook.js"></script>
+<script src="../../js/ws-kit.js"></script>
+<script src="../../data/inquiry-g3.js"></script>
+<script src="../../js/inquiry-kit.js"></script>
+<script>
+WS.worksheet = "중3 Ⅶ-03 재해·재난에 대한 대비 및 대처 방안";
+const $ = id => document.getElementById(id);
+const picked = id => () => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pk = id => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pks = id => [...$(id).querySelectorAll(".picked")].map(b => b.dataset.value);
+const clean = s => String(s || "").replace(/[<>&]/g, "");
+document.querySelectorAll(".choice-group[id^=self]").forEach(g => WS.custom(g.id, { el: g, value: picked(g.id) }));
+
+const SC = [
+ ["🦠 감염성 질병이 유행하는 중, 기침이 나고 열이 난다.", ["참고 학교에 가서 친구들과 지낸다", "마스크를 쓰고 병원에 가서 진료를 받는다", "손만 씻으면 괜찮다"], 1, "의심 증상이 나타나면 병원에 가요. 마스크는 기침할 때 튀어나오는 비말이 퍼지는 것을 줄여요."],
+ ["🧪 근처 공장에서 유독 가스가 새어 나와 바람이 우리 쪽으로 불고 있다.", ["바람이 불어 가는 쪽으로 달린다", "코와 입을 막고 바람 방향을 고려해 유출 장소에서 최대한 멀리 벗어난다", "현장을 가까이 가서 확인한다"], 1, "유출된 물질은 공기 중에 확산되어 바람을 타고 이동해요. 바람 방향과 지형을 고려해 멀리 벗어나야 해요."],
+ ["🌏 교실에서 수업 중 건물이 크게 흔들린다.", ["곧바로 계단으로 뛰어나간다", "책상 아래에 몸을 숨기고 머리를 보호한 뒤, 흔들림이 멈추면 대피한다", "창가에 서서 밖을 본다"], 1, "흔들릴 때 움직이면 떨어지는 물체에 다치기 쉬워요. 흔들림이 멈춘 뒤 안전한 대피 장소로 이동해요."],
+ ["🌋 화산재가 날리기 시작했다. 나는 밖에 있다.", ["코와 입을 가리고 실내로 이동한다", "창문을 열어 환기한다", "화산재를 손으로 털며 계속 걷는다"], 0, "화산재는 호흡기에 영향을 줘요. 실내로 들어가 창문과 환기구를 막아요."],
+ ["🌧️ 집중 호우 특보가 내려졌고 지하 주차장에 차가 있다.", ["차를 옮기러 지하 주차장으로 내려간다", "지하 공간에 들어가지 않고 높은 곳의 안전한 장소에 머문다", "하천 구경을 간다"], 1, "물은 높은 곳에서 낮은 곳으로 모이므로 지하 공간은 빠르게 물에 잠길 수 있어요."],
+ ["🚆 지하철이 멈추고 안내 방송이 나온다.", ["문을 억지로 열고 선로로 내려간다", "안내 방송에 귀 기울이며 지시에 따라 침착하게 대피한다", "아무것도 하지 않는다"], 1, "운송 수단 사고에서는 안내 방송의 지시에 따라 빠르고 정확하게 대피해요."]
+];
+let I = 0, SCORE = 0; const ANS = [];
+function show() {
+  if (I >= SC.length) { $("sc").innerHTML = '<div class="sc-t">🎉 완료! ' + SCORE + ' / ' + SC.length + '</div><div class="sc-fb">틀린 카드의 까닭을 다시 읽어 보자.</div><button type="button" class="btn small" id="sc-re">다시 하기</button>'; $("sc-re").onclick = () => { I = 0; SCORE = 0; ANS.length = 0; show(); }; return; }
+  const s = SC[I];
+  $("sc").innerHTML = '<div class="sc-t">상황 카드 ' + (I + 1) + ' / ' + SC.length + '</div><div>' + s[0] + '</div>' + s[1].map((t, k) => '<button type="button" class="btn small ghost" data-k="' + k + '">' + t + '</button>').join("") + '<div class="sc-fb" id="sc-fb"></div>';
+  $("sc").querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, ok = k === s[2]; if (ok) SCORE++; ANS.push(ok ? "O" : "X");
+    $("sc").querySelectorAll("[data-k]").forEach(x => x.disabled = true);
+    $("sc-fb").innerHTML = (ok ? "✅ 맞아요. " : "❌ 다시 생각해 봐요. ") + s[3] + '<br><button type="button" class="btn small" id="sc-n">다음 카드 ▶</button>';
+    $("sc-n").onclick = () => { I++; show(); };
+  });
+}
+show();
+WS.custom("scenario", { el: $("sc"), value: () => SCORE + "/" + SC.length + " " + ANS.join("") });
+WS.custom("pick", { el: $("pick"), value: () => pk("pick") });
+
+</script>
+</body>
+</html>

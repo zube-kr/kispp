@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="../../js/config.js"></script>
+<script src="../../js/part-view.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중3 Ⅱ 대기 대순환 — 위도별 바람과 대기 대순환의 역할</title>
+<link rel="stylesheet" href="../../js/ws-kit.css">
+<link rel="stylesheet" href="../g1-3/livebook.css">
+<link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+.sim-cv{display:block;width:100%;border-radius:14px;background:#0f1b24;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:13.5px}
+.sim-ctl input[type=range]{flex:1;min-width:160px}
+.sim-note{font-size:12.5px;color:#5e7375;margin:4px 0 0}
+.mini-t td,.mini-t th{font-size:13.5px}
+.card-out{margin-top:10px;border:2px dashed #0e7c80;border-radius:14px;padding:12px 14px;background:#f4fbfb;font-size:14px;line-height:1.8}
+
+</style>
+</head>
+<body data-submit="full">
+<div class="wrap">
+  <a class="kispp-back" href="../../index.html#/g3/2">← KISPP 과학실 · 중학교 3학년 Ⅱ. 기권과 날씨</a>
+
+  <div class="lb-hero" style="background:linear-gradient(135deg,#0d3b66,#1b7f8c)">
+    <div class="in">
+      <span class="chip">Ⅱ. 기권과 날씨 · [9과17-02] · 모형 탐구</span>
+      <h1>대기 대순환과<br><span>위도별 바람</span></h1>
+      <p>적도 지방은 계속 뜨거워지고 극지방은 계속 차가워지지 않는 까닭은 무엇일까? 위도별 에너지 그래프와 대기 대순환 모형을 조작해 위도마다 부는 지상 바람을 찾고, 대기 대순환이 하는 일을 설명해 보자.</p>
+      <div class="goal">🎯 대기 대순환에서 위도별 바람의 특성을 파악하고, 대기 대순환의 역할을 설명할 수 있다.</div>
+    </div>
+  </div>
+
+  <section class="card" data-part="concept sim">
+    <div class="card-title"><span class="badge concept">생각 열기</span>위도별로 남고 부족한 에너지</div>
+    <div class="book"><p>지구는 둥글기 때문에 저위도는 태양 빛을 거의 수직으로 받고, 고위도는 비스듬히 받는다. 그래서 같은 넓이의 땅이 받는 태양 복사 에너지는 저위도가 고위도보다 많다. 지구 전체로는 흡수하는 에너지와 방출하는 에너지가 같은 <span class="key">복사 평형</span> 상태이지만, 위도별로 보면 저위도는 흡수량이 방출량보다 많아 에너지가 남고, 고위도는 방출량이 흡수량보다 많아 에너지가 부족하다.</p></div>
+    <div class="sim-ctl"><b>위도</b><input type="range" id="elat" min="0" max="90" value="10"><span id="elat-o"></span></div>
+    <canvas class="sim-cv" id="ecv"></canvas><p class="sim-note">※ 위도별 흡수·방출 에너지의 경향을 보여 주는 모식 그래프예요(값은 실제 관측값이 아님).</p>
+    <div class="q" data-why="그래프에서 흡수 곡선이 방출 곡선보다 위에 있으면 에너지가 남아요. 위도 약 38° 부근을 경계로 저위도는 남고 고위도는 부족해요.">
+      <div class="q-text"><span class="q-num">1</span>저위도에서는 흡수하는 에너지가 방출하는 에너지보다 <span class="choice-group" data-key="e1" data-answer="많아"><button type="button" class="choice-btn" data-value="많아">많아</button><button type="button" class="choice-btn" data-value="적어">적어</button></span> 에너지가 <span class="choice-group" data-key="e2" data-answer="남고"><button type="button" class="choice-btn" data-value="남고">남고</button><button type="button" class="choice-btn" data-value="부족하고">부족하고</button></span>, 고위도에서는 에너지가 <span class="choice-group" data-key="e3" data-answer="부족하다"><button type="button" class="choice-btn" data-value="남는다">남는다</button><button type="button" class="choice-btn" data-value="부족하다">부족하다</button></span>.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">2</span>그런데도 적도 지방이 해마다 점점 더 뜨거워지지 않고, 극지방이 점점 더 차가워지지 않는 까닭을 예상해 보자.</div><textarea class="free" data-key="e4" rows="2" data-keywords="이동/옮겨/운반,저위도,고위도" placeholder="남는 에너지가 ~로 옮겨지기 때문에 ~"></textarea>
+    </div>
+  </section>
+
+  <section class="card" data-part="lab sim">
+    <div class="card-title"><span class="badge sim">모형 탐구</span>대기 대순환 모형 조작하기</div>
+    <div class="book"><p>적도 부근에서 가열된 공기는 상승하고, 위도 30° 부근에서 하강한다. 위도 60° 부근에서는 공기가 다시 상승하고, 극지방에서는 차가운 공기가 하강한다. 이렇게 지구 전체 규모로 일어나는 대기의 순환을 <span class="key">대기 대순환</span>이라고 한다. 북반구의 대기 대순환은 위도에 따라 세 개의 순환으로 이루어지며, 지표 부근에서는 위도마다 일정한 방향의 바람이 분다.</p></div>
+    <div class="card-hint">위도 막대를 움직이거나 그림을 눌러 보자. 위는 옆에서 본 대기의 순환(화살표를 따라 공기 알갱이가 움직여요), 아래 나침반은 고른 위도에서 위에서 본 지상 바람이에요. 북반구 기준이에요.</div>
+    <div class="sim-ctl"><b>위도</b><input type="range" id="lat" min="0" max="90" value="15"><span id="lat-o"></span></div>
+    <canvas class="sim-cv" id="cv"></canvas>
+    <div class="card-out" id="info"></div>
+    <div class="q" data-why="0°~30° 무역풍(북동쪽에서 부는 바람), 30°~60° 편서풍(서쪽에서 부는 바람), 60°~90° 극동풍(동쪽에서 부는 바람)">
+      <div class="q-text"><span class="q-num">3</span>모형을 관찰하여 북반구 위도별 지상 바람을 정리해 보자.</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><th>위도</th><th>지상 바람</th><th>바람이 불어오는 쪽</th></tr><tr><td>위도 0°~30°</td><td><span class="choice-group" data-key="w1" data-answer="무역풍"><button type="button" class="choice-btn" data-value="무역풍">무역풍</button><button type="button" class="choice-btn" data-value="편서풍">편서풍</button><button type="button" class="choice-btn" data-value="극동풍">극동풍</button></span></td><td><span class="choice-group" data-key="d1" data-answer="동쪽 계열"><button type="button" class="choice-btn" data-value="동쪽 계열">동쪽 계열</button><button type="button" class="choice-btn" data-value="서쪽 계열">서쪽 계열</button></span></td></tr><tr><td>위도 30°~60°</td><td><span class="choice-group" data-key="w2" data-answer="편서풍"><button type="button" class="choice-btn" data-value="무역풍">무역풍</button><button type="button" class="choice-btn" data-value="편서풍">편서풍</button><button type="button" class="choice-btn" data-value="극동풍">극동풍</button></span></td><td><span class="choice-group" data-key="d2" data-answer="서쪽 계열"><button type="button" class="choice-btn" data-value="동쪽 계열">동쪽 계열</button><button type="button" class="choice-btn" data-value="서쪽 계열">서쪽 계열</button></span></td></tr><tr><td>위도 60°~90°</td><td><span class="choice-group" data-key="w3" data-answer="극동풍"><button type="button" class="choice-btn" data-value="무역풍">무역풍</button><button type="button" class="choice-btn" data-value="편서풍">편서풍</button><button type="button" class="choice-btn" data-value="극동풍">극동풍</button></span></td><td><span class="choice-group" data-key="d3" data-answer="동쪽 계열"><button type="button" class="choice-btn" data-value="동쪽 계열">동쪽 계열</button><button type="button" class="choice-btn" data-value="서쪽 계열">서쪽 계열</button></span></td></tr></table>
+    </div>
+    <div class="q" data-why="가열된 공기는 가벼워져 상승하고 지상에 저기압이 생겨요. 공기가 내려오는 30° 부근은 고기압이에요. 적도 부근은 비가 많고 30° 부근에는 사막이 많은 까닭과도 관련이 있어요.">
+      <div class="q-text"><span class="q-num">4</span>적도 부근의 공기는 <span class="choice-group" data-key="v1" data-answer="상승"><button type="button" class="choice-btn" data-value="상승">상승</button><button type="button" class="choice-btn" data-value="하강">하강</button></span>하고, 위도 30° 부근의 공기는 <span class="choice-group" data-key="v2" data-answer="하강"><button type="button" class="choice-btn" data-value="상승">상승</button><button type="button" class="choice-btn" data-value="하강">하강</button></span>한다. 공기가 상승하는 곳은 지상 기압이 <span class="choice-group" data-key="v3" data-answer="낮다"><button type="button" class="choice-btn" data-value="높다">높다</button><button type="button" class="choice-btn" data-value="낮다">낮다</button></span>.</div>
+    </div>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">설명하기 · 적용</span>대기 대순환의 역할</div>
+    <div class="book"><p>대기 대순환은 에너지가 남는 저위도의 열을 에너지가 부족한 고위도로 운반하여 위도별 에너지 불균형을 줄인다. 또 위도마다 일정하게 부는 지상 바람은 바닷물을 움직여 해류(해양 표층 순환)를 만들고, 날씨가 변하는 방향에도 영향을 준다.</p></div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">5</span>대기 대순환의 역할을 '저위도', '고위도', '에너지'를 넣어 설명해 보자.</div><textarea class="free" data-key="role" rows="3" data-keywords="저위도,고위도,에너지,운반/이동/옮" data-model="대기 대순환은 에너지가 남는 저위도의 열에너지를 에너지가 부족한 고위도로 운반하여, 위도에 따른 에너지 불균형과 온도 차이를 줄인다." placeholder="대기 대순환은 ~"></textarea>
+    </div>
+    <div class="q" data-why="우리나라 상공에는 편서풍이 불어 황사나 구름이 대체로 서쪽에서 동쪽으로 이동해요. 그래서 날씨도 서쪽부터 바뀌는 경우가 많아요.">
+      <div class="q-text"><span class="q-num">6</span>우리나라(북위 약 33°~38°)는 <span class="choice-group" data-key="k1" data-answer="편서풍"><button type="button" class="choice-btn" data-value="무역풍">무역풍</button><button type="button" class="choice-btn" data-value="편서풍">편서풍</button><button type="button" class="choice-btn" data-value="극동풍">극동풍</button></span>대에 있다. 그래서 봄철 중국 내륙에서 발생한 황사는 대체로 <span class="choice-group" data-key="k2" data-answer="서쪽에서 동쪽으로"><button type="button" class="choice-btn" data-value="동쪽에서 서쪽으로">동쪽에서 서쪽으로</button><button type="button" class="choice-btn" data-value="서쪽에서 동쪽으로">서쪽에서 동쪽으로</button></span> 이동하여 우리나라에 온다.</div>
+    </div>
+    <div class="q" data-why="0°~30°는 무역풍대예요. 다만 캄보디아는 대륙과 바다의 가열 차이로 생기는 계절풍의 영향을 크게 받아요.">
+      <div class="q-text"><span class="q-num">7</span>캄보디아 프놈펜(북위 약 11.5°)은 위도로 보면 <span class="choice-group" data-key="k3" data-answer="무역풍"><button type="button" class="choice-btn" data-value="무역풍">무역풍</button><button type="button" class="choice-btn" data-value="편서풍">편서풍</button><button type="button" class="choice-btn" data-value="극동풍">극동풍</button></span>대에 속한다. 실제 날씨에는 계절풍(Ⅱ단원 기압과 바람)의 영향도 크다.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">💭</span><b>적용</b> 옛날 범선들이 대서양을 건널 때 유럽에서 아메리카로 갈 때는 낮은 위도로 내려가서 가고, 돌아올 때는 높은 위도로 올라와서 왔다. 그 까닭을 위도별 바람으로 설명해 보자.</div><textarea class="free" data-key="ship" rows="2" data-keywords="무역풍,편서풍" data-model="유럽에서 아메리카로 갈 때는 동쪽에서 서쪽으로 부는 무역풍을 타기 위해 저위도로 내려갔고, 돌아올 때는 서쪽에서 동쪽으로 부는 편서풍을 타기 위해 중위도로 올라왔다." placeholder="갈 때는 ~ 바람을 타고, 돌아올 때는 ~ 바람을 탔기 때문이다."></textarea>
+    </div>
+    <table class="data-t" style="margin-top:10px"><tr><th style="text-align:left">나의 활동 확인하기</th><th>스스로 평가</th></tr><tr><td style="text-align:left"><b>과정·기능</b> 대기 대순환 모형을 조작하여 위도별 지상 바람의 특성을 찾았는가?</td><td><span class="choice-group" id="self1"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr><tr><td style="text-align:left"><b>가치·태도</b> 대기 대순환이 지구 환경과 우리 생활에 미치는 영향에 관심을 가졌는가?</td><td><span class="choice-group" id="self2"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr></table>
+  </section>
+
+  <section class="card" data-part="submit">
+    <div class="card-title"><span class="badge">제출</span>학생 정보 · 제출하기</div>
+    <div class="card-hint">모든 활동을 마친 뒤 제출하면 전체가 한 번에 채점되고 피드백이 나타나요. 답안은 선생님 스프레드시트(중3 탭)에 기록돼요.</div>
+    <div class="ws-student">
+      <input id="ws-grade" placeholder="학년" inputmode="numeric" value="3">
+      <input id="ws-class" placeholder="반" inputmode="numeric">
+      <input id="ws-number" placeholder="번호" inputmode="numeric">
+      <input class="name" id="ws-name" placeholder="이름">
+    </div>
+    <div class="check-row" style="border-top:none;padding-top:0;margin-top:0">
+      <button class="btn primary" id="ws-submit">제출하고 채점받기</button>
+      <button class="btn ghost" id="ws-reset">처음부터 다시 풀기</button>
+      <span class="score" id="ws-result"></span>
+    </div>
+    <div class="ws-status" id="ws-status"></div>
+    <div class="summary" id="ws-summary"></div>
+  </section>
+
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 중학교 과학 3 Ⅱ. 기권과 날씨 · 대기 대순환 [9과17-02](2022 개정 교육과정) · 해설에 따라 북반구 기준으로 다루고 전향력과 지구가 자전하지 않을 경우는 다루지 않음 · 그래프와 모형은 교육용 모식 · 교과서 그림 없이 만든 워크시트</footer>
+</div>
+
+<script src="../g1-3/livebook.js"></script>
+<script src="../../js/ws-kit.js"></script>
+<script src="../../data/inquiry-g3.js"></script>
+<script src="../../js/inquiry-kit.js"></script>
+<script>
+WS.worksheet = "중3 Ⅱ 대기 대순환 위도별 바람과 역할";
+const $ = id => document.getElementById(id);
+const picked = id => () => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pk = id => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pks = id => [...$(id).querySelectorAll(".picked")].map(b => b.dataset.value);
+const clean = s => String(s || "").replace(/[<>&]/g, "");
+document.querySelectorAll(".choice-group[id^=self]").forEach(g => WS.custom(g.id, { el: g, value: picked(g.id) }));
+
+// 위도별 흡수·방출 에너지 (모식)
+const A = p => 320 * Math.cos(p * Math.PI / 180), E = p => 160 + 116.7 * Math.cos(p * Math.PI / 180);
+function drawE() {
+  const H = 230, g = LB.fit($("ecv"), H), c = g.c, W = g.w, L = 46, R = 16, T = 22, B = 32, pw = W - L - R, ph = H - T - B, la = +$("elat").value;
+  c.fillStyle = "#0f1b24"; c.fillRect(0, 0, W, H);
+  const X = p => L + p / 90 * pw, Y = v => T + ph - v / 340 * ph;
+  c.fillStyle = "rgba(255,120,80,.18)"; c.beginPath(); c.moveTo(X(0), Y(A(0))); for (let p = 0; p <= 38; p++) c.lineTo(X(p), Y(A(p))); for (let p = 38; p >= 0; p--) c.lineTo(X(p), Y(E(p))); c.fill();
+  c.fillStyle = "rgba(90,170,255,.18)"; c.beginPath(); c.moveTo(X(38), Y(A(38))); for (let p = 38; p <= 90; p++) c.lineTo(X(p), Y(A(p))); for (let p = 90; p >= 38; p--) c.lineTo(X(p), Y(E(p))); c.fill();
+  [[A, "#ff9f43", "흡수"], [E, "#6ec1ff", "방출"]].forEach(([f, col, nm]) => { c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); for (let p = 0; p <= 90; p++) { const x = X(p), y = Y(f(p)); p ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.fillStyle = col; c.font = "bold 12px Pretendard, sans-serif"; c.fillText(nm, X(nm === "흡수" ? 70 : 78), Y(f(nm === "흡수" ? 70 : 78)) - 6); });
+  c.lineWidth = 1; c.strokeStyle = "#50646f"; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + ph); c.lineTo(L + pw, T + ph); c.stroke();
+  c.fillStyle = "#cfe0e6"; c.font = "11px Pretendard, sans-serif"; for (let p = 0; p <= 90; p += 30) { c.textAlign = "center"; c.fillText(p + "°", X(p), T + ph + 16); } c.textAlign = "left";
+  c.fillText("에너지", 6, 14); c.fillText("위도 →", L + pw - 40, T + ph + 28);
+  c.fillStyle = "#ffd6c4"; c.fillText("에너지 남음", X(8), Y(300)); c.fillStyle = "#cfe8ff"; c.fillText("에너지 부족", X(60), Y(120));
+  c.strokeStyle = "#ffd23f"; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(la), T); c.lineTo(X(la), T + ph); c.stroke(); c.setLineDash([]);
+  const d = A(la) - E(la); $("elat-o").textContent = la + "° · 흡수 − 방출 = " + (d >= 0 ? "+" : "") + d.toFixed(0) + (d >= 0 ? " (남음)" : " (부족)");
+}
+$("elat").addEventListener("input", drawE);
+// 대기 대순환 모형
+const CELLS = [{ a: 0, b: 30, dir: 1, nm: "해들리 순환" }, { a: 30, b: 60, dir: -1, nm: "페렐 순환" }, { a: 60, b: 90, dir: 1, nm: "극순환" }];
+const WIND = la => la < 30 ? ["무역풍", "북동쪽에서 적도 쪽으로 부는 바람 (동쪽 계열)", -1] : la < 60 ? ["편서풍", "서쪽에서 동쪽으로 부는 바람 (서쪽 계열)", 1] : ["극동풍", "동쪽에서 서쪽으로 부는 바람 (동쪽 계열)", -1];
+const BELT = la => la < 8 ? "적도 부근: 가열된 공기 상승 → 지상 저기압, 구름과 비가 많음" : (la > 22 && la < 38) ? "위도 30° 부근: 공기 하강 → 지상 고기압, 맑고 건조(사막이 많음)" : (la > 52 && la < 68) ? "위도 60° 부근: 공기 상승 → 지상 저기압" : la > 82 ? "극지방: 차가운 공기 하강 → 지상 고기압" : "";
+let t = 0; const VISIT = new Set();
+function drawC() {
+  const H = 370, g = LB.fit($("cv"), H), c = g.c, W = g.w, L = 30, R = 20, pw = W - L - R, la = +$("lat").value;
+  c.fillStyle = "#0f1b24"; c.fillRect(0, 0, W, H);
+  const X = p => L + p / 90 * pw, top = 30, bot = 190;
+  c.fillStyle = "#1d3a2a"; c.fillRect(L, bot, pw, 8);
+  c.fillStyle = "#cfe0e6"; c.font = "11px Pretendard, sans-serif"; c.textAlign = "center";
+  [0, 30, 60, 90].forEach(p => c.fillText(p === 0 ? "적도 0°" : p === 90 ? "극 90°N" : p + "°N", X(p), bot + 22));
+  c.fillText("옆에서 본 대기 (높이는 과장됨)", L + pw / 2, 16); c.textAlign = "left";
+  CELLS.forEach(cl => { const cx = (X(cl.a) + X(cl.b)) / 2, rx = (X(cl.b) - X(cl.a)) / 2 - 8, ry = (bot - top) / 2 - 10, cy = (top + bot) / 2;
+    const on = la >= cl.a && la < cl.b || (cl.b === 90 && la === 90);
+    c.strokeStyle = on ? "#ffd23f" : "#4f7f96"; c.lineWidth = on ? 2.5 : 1.5; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.stroke(); c.lineWidth = 1;
+    // 화살촉 4개
+    for (let k = 0; k < 4; k++) { const th = k * Math.PI / 2 + Math.PI / 4, s = cl.dir; const x = cx + rx * Math.cos(th), y = cy + ry * Math.sin(th), tx = -rx * Math.sin(th) * s, ty = ry * Math.cos(th) * s, m = Math.hypot(tx, ty);
+      c.fillStyle = on ? "#ffd23f" : "#4f7f96"; c.beginPath(); c.moveTo(x + tx / m * 8, y + ty / m * 8); c.lineTo(x - ty / m * 5, y + tx / m * 5); c.lineTo(x + ty / m * 5, y - tx / m * 5); c.fill(); }
+    // 공기 알갱이
+    for (let k = 0; k < 6; k++) { const th = cl.dir * (t * 0.02) + k * Math.PI / 3; c.fillStyle = "#e8f1f5"; c.beginPath(); c.arc(cx + rx * Math.cos(th), cy + ry * Math.sin(th), 2.6, 0, 7); c.fill(); }
+    c.fillStyle = on ? "#ffd23f" : "#8fb3c4"; c.font = "12px Pretendard, sans-serif"; c.textAlign = "center"; c.fillText(cl.nm, cx, cy + 4); c.textAlign = "left"; });
+  // 위에서 본 지상 바람 (나침반, 북쪽이 위)
+  const cx = W / 2, cy = 300, rr = 46, w = WIND(la), V = la < 30 ? [-0.7, 0.7] : la < 60 ? [0.95, -0.3] : [-0.95, 0.3];
+  c.strokeStyle = "#4f7f96"; c.beginPath(); c.arc(cx, cy, rr, 0, 7); c.stroke();
+  c.fillStyle = "#cfe0e6"; c.font = "bold 11px Pretendard, sans-serif"; c.textAlign = "center";
+  c.fillText("북", cx, cy - rr - 4); c.fillText("남", cx, cy + rr + 13); c.fillText("동", cx + rr + 10, cy + 4); c.fillText("서", cx - rr - 10, cy + 4);
+  c.font = "11px Pretendard, sans-serif"; c.fillText("위에서 본 북위 " + la + "°의 지상 바람 (북쪽이 위)", cx, 228); c.textAlign = "left";
+  const k = ((t * 0.8) % 30) / 30, col = la < 30 ? "#ff9f43" : la < 60 ? "#7bd88f" : "#6ec1ff";
+  for (const o of [-14, 0, 14]) { const px = -V[1] * o, py = V[0] * o; const x0 = cx + px - V[0] * rr * 0.75, y0 = cy + py - V[1] * rr * 0.75, x1 = cx + px + V[0] * rr * 0.75, y1 = cy + py + V[1] * rr * 0.75;
+    c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.lineWidth = 1;
+    c.fillStyle = col; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - V[0] * 8 - V[1] * 5, y1 - V[1] * 8 + V[0] * 5); c.lineTo(x1 - V[0] * 8 + V[1] * 5, y1 - V[1] * 8 - V[0] * 5); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, 2.4, 0, 7); c.fill(); }
+  c.fillStyle = col; c.font = "bold 13px Pretendard, sans-serif"; c.fillText(w[0], cx + rr + 26, cy + 4);
+  c.strokeStyle = "#ffd23f"; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(X(la), top - 6); c.lineTo(X(la), bot + 8); c.stroke(); c.setLineDash([]);
+  [[11.5, "프놈펜"], [36, "한국"]].forEach(([p, n]) => { c.fillStyle = "#fff"; c.beginPath(); c.arc(X(p), bot + 4, 3.5, 0, 7); c.fill(); c.font = "10px Pretendard, sans-serif"; c.fillText(n, X(p) - 12, bot - 4); });
+}
+function info() { const la = +$("lat").value, w = WIND(la); VISIT.add(w[0]); $("lat-o").textContent = la + "°N";
+  $("info").innerHTML = "📍 <b>북위 " + la + "°</b> · 지상 바람: <b>" + w[0] + "</b> — " + w[1] + (BELT(la) ? "<br>☁️ " + BELT(la) : ""); }
+$("lat").addEventListener("input", info);
+$("cv").addEventListener("click", e => { const r = $("cv").getBoundingClientRect(), p = Math.round(((e.clientX - r.left) - 30) / (r.width - 50) * 90); if (p >= 0 && p <= 90) { $("lat").value = p; info(); } });
+function loop() { t++; drawC(); requestAnimationFrame(loop); }
+window.addEventListener("resize", drawE); drawE(); info(); loop();
+WS.custom("sim_seen", { el: $("cv"), value: () => [...VISIT].join(",") });
+
+</script>
+</body>
+</html>

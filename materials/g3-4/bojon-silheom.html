@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="../../js/config.js"></script>
+<script src="../../js/part-view.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중3 Ⅳ 탐구 — 자유 낙하하는 물체의 역학적 에너지 보존 실험</title>
+<link rel="stylesheet" href="../../js/ws-kit.css">
+<link rel="stylesheet" href="../g1-3/livebook.css">
+<link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+.sim-cv{display:block;width:100%;border-radius:14px;background:#0f1b24;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:13.5px}
+.sim-ctl input[type=range]{flex:1;min-width:160px}
+.sim-note{font-size:12.5px;color:#5e7375;margin:4px 0 0}
+.mini-t td,.mini-t th{font-size:13.5px}
+.card-out{margin-top:10px;border:2px dashed #0e7c80;border-radius:14px;padding:12px 14px;background:#f4fbfb;font-size:14px;line-height:1.8}
+
+</style>
+</head>
+<body data-submit="full">
+<div class="wrap">
+  <a class="kispp-back" href="../../index.html#/g3/4">← KISPP 과학실 · 중학교 3학년 Ⅳ. 운동과 에너지</a>
+
+  <div class="lb-hero" style="background:linear-gradient(135deg,#3a1c71,#d76d77)">
+    <div class="in">
+      <span class="chip">Ⅳ. 운동과 에너지 · [9과19-04] · 탐구 활동</span>
+      <h1>자유 낙하하는 물체의<br><span>역학적 에너지 보존 실험</span></h1>
+      <p>떨어지는 공은 높이가 줄어드는 만큼 빨라진다. 그렇다면 위치 에너지가 줄어든 만큼 운동 에너지가 늘어날까? 낙하 영상을 분석한 자료로 두 에너지의 합을 계산해 확인해 보자.</p>
+      <div class="goal">🎯 자유 낙하하는 물체의 위치 에너지와 운동 에너지를 측정 자료로 계산하여, 역학적 에너지가 보존됨을 확인하고 이를 이용해 운동을 예측할 수 있다.</div>
+    </div>
+  </div>
+
+  <section class="card" data-part="concept">
+    <div class="card-title"><span class="badge concept">가설 세우기</span>떨어지는 공의 역학적 에너지는 일정할까?</div>
+    <div class="book"><p>높은 곳에서 공을 가만히 놓으면 공은 중력을 받아 자유 낙하한다. 떨어지는 동안 높이가 줄어 위치 에너지(= 9.8 × 질량 × 높이)는 줄고, 속력이 빨라져 운동 에너지(= ½ × 질량 × 속력²)는 늘어난다. 위치 에너지와 운동 에너지의 합을 <span class="key">역학적 에너지</span>라고 한다.</p></div>
+    <div class="q" data-why="앞 차시에서 중력이 한 일만큼 위치 에너지가 줄고 운동 에너지가 늘어남을 배웠어요. 이 가설을 측정 자료로 확인해 보자.">
+      <div class="q-text"><span class="q-num">1</span><b>가설</b> 공기 저항을 무시할 수 있을 때, 떨어지는 공의 역학적 에너지는 <span class="choice-group" data-key="hyp" data-answer="일정하다"><button type="button" class="choice-btn" data-value="점점 커진다">점점 커진다</button><button type="button" class="choice-btn" data-value="일정하다">일정하다</button><button type="button" class="choice-btn" data-value="점점 작아진다">점점 작아진다</button></span></div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">2</span>이 실험에서 공기 저항을 줄이려면 어떤 공을 쓰는 것이 좋을까? 까닭도 써 보자.</div><textarea class="free" data-key="ball" rows="2" data-keywords="쇠구슬/무거운/단단한,공기 저항" placeholder="~ 공이 좋다. 왜냐하면 ~"></textarea>
+    </div>
+  </section>
+
+  <section class="card" data-part="lab sim">
+    <div class="card-title"><span class="badge sim">가상 실험 · 동영상 분석</span>2.0 m에서 떨어지는 공의 연속 사진 분석</div>
+    <div class="card-hint">고려 사항대로 공기 저항을 무시할 수 있는 물체의 낙하를 동영상으로 기록해 분석해 보자. [낙하 시작]을 누르면 2.0 m 높이에서 놓은 공을 0.1초 간격으로 찍은 영상 분석 결과가 나와요. 표의 높이는 바닥을 기준면으로 잰 값, 속력은 영상 분석 프로그램이 계산한 값이에요.</div>
+    <div class="sim-ctl"><b>공의 질량</b><span class="choice-group" id="mass"><button type="button" class="choice-btn" data-value="1">1 kg 쇠구슬</button><button type="button" class="choice-btn" data-value="2">2 kg 쇠구슬</button></span><b>공기 저항</b><span class="choice-group" id="drag"><button type="button" class="choice-btn" data-value="0">무시할 수 있음</button><button type="button" class="choice-btn" data-value="1">큼 (가벼운 공)</button></span></div>
+    <div class="sim-ctl"><button type="button" class="btn small primary" id="go">▶ 낙하 시작</button><button type="button" class="btn small ghost" id="rs">처음으로</button><span class="sim-note" id="st"></span></div>
+    <canvas class="sim-cv" id="cv"></canvas>
+    <div id="tb" class="scroll-x"></div>
+    <p class="sim-note">※ 교육용 가상 실험이에요. 공기 저항이 ‘큼’일 때는 질량을 1 kg으로 두고 종단 속력이 약 8 m/s인 물체처럼 계산했어요.</p>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">결과 정리</span>위치 에너지 + 운동 에너지를 계산하기</div>
+    <div class="card-hint">공의 질량 1 kg, 공기 저항을 무시할 수 있음 조건의 자료로 계산해 보자. (g = 9.8 m/s², 소수 둘째 자리까지)</div>
+    <div class="q" data-why="위치 에너지 = 9.8 × 1 × 높이, 운동 에너지 = ½ × 1 × 속력². 0.3 s: 15.28 J + 4.32 J = 19.60 J, 0.6 s: 2.31 J + 17.29 J ≈ 19.60 J">
+      <div class="q-text"><span class="q-num">3</span>결과를 정리하여 표를 완성해 보자.</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><th>시간</th><th>높이 (m)</th><th>속력 (m/s)</th><th>위치 에너지 (J)</th><th>운동 에너지 (J)</th><th>역학적 에너지 (J)</th></tr><tr><td>0 s</td><td>2.000</td><td>0</td><td><input class="blank w-s" data-key="ep0" data-num="19.6" data-tol="0.02" style="width:70px"></td><td><input class="blank w-s" data-key="ek0" data-num="0" data-abs="0.01" style="width:70px"></td><td><input class="blank w-s" data-key="e0" data-num="19.6" data-tol="0.02" style="width:70px"></td></tr><tr><td>0.3 s</td><td>1.559</td><td>2.94</td><td><input class="blank w-s" data-key="ep3" data-num="15.28" data-tol="0.02" style="width:70px"></td><td><input class="blank w-s" data-key="ek3" data-num="4.32" data-tol="0.03" style="width:70px"></td><td><input class="blank w-s" data-key="e3" data-num="19.6" data-tol="0.02" style="width:70px"></td></tr><tr><td>0.6 s</td><td>0.236</td><td>5.88</td><td><input class="blank w-s" data-key="ep6" data-num="2.31" data-tol="0.04" style="width:70px"></td><td><input class="blank w-s" data-key="ek6" data-num="17.29" data-tol="0.02" style="width:70px"></td><td><input class="blank w-s" data-key="e6" data-num="19.6" data-tol="0.02" style="width:70px"></td></tr></table>
+    </div>
+    <div class="q" data-why="줄어든 위치 에너지가 모두 운동 에너지로 전환되어 합이 19.6 J로 일정해요.">
+      <div class="q-text"><span class="q-num">4</span>표에서 위치 에너지가 줄어든 양과 운동 에너지가 늘어난 양은 <span class="choice-group" data-key="c1" data-answer="같다"><button type="button" class="choice-btn" data-value="같다">같다</button><button type="button" class="choice-btn" data-value="다르다">다르다</button></span>. 따라서 공기 저항을 무시할 때 역학적 에너지는 <span class="choice-group" data-key="c2" data-answer="보존된다"><button type="button" class="choice-btn" data-value="보존된다">보존된다</button><button type="button" class="choice-btn" data-value="줄어든다">줄어든다</button><button type="button" class="choice-btn" data-value="늘어난다">늘어난다</button></span>.</div>
+    </div>
+    <div class="q" data-why="두 에너지 모두 질량에 비례하므로 합도 2배(39.2 J)가 되지만 여전히 일정해요. 자유 낙하 속력은 질량과 상관없어요.">
+      <div class="q-text"><span class="q-num">5</span>공의 질량을 2 kg으로 바꾸어 실험하면 역학적 에너지는 <span class="choice-group" data-key="c3" data-answer="2배가 되지만 일정하게 유지된다"><button type="button" class="choice-btn" data-value="그대로 19.6 J이다">그대로 19.6 J이다</button><button type="button" class="choice-btn" data-value="2배가 되지만 일정하게 유지된다">2배가 되지만 일정하게 유지된다</button><button type="button" class="choice-btn" data-value="점점 줄어든다">점점 줄어든다</button></span>. 같은 시각의 속력은 <span class="choice-group" data-key="c4" data-answer="같다"><button type="button" class="choice-btn" data-value="같다">같다</button><button type="button" class="choice-btn" data-value="2배이다">2배이다</button></span>.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">6</span>공기 저항이 ‘큼’일 때 역학적 에너지는 어떻게 되었는지 쓰고, 그 까닭을 설명해 보자.</div><textarea class="free" data-key="drag_r" rows="2" data-keywords="줄/감소,공기 저항,열/소리/다른 에너지" data-model="역학적 에너지가 점점 줄어든다. 공기 저항이 운동을 방해하는 일을 하여 역학적 에너지의 일부가 열에너지나 소리 에너지 같은 다른 에너지로 전환되기 때문이다." placeholder="역학적 에너지가 점점 ~. 왜냐하면 ~"></textarea>
+    </div>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">예측하기 · 적용</span>역학적 에너지 보존으로 운동 예측하기</div>
+    <div class="q" data-why="높이 0에서 위치 에너지는 0이므로 운동 에너지 = 19.6 J. ½ × 1 × v² = 19.6 → v² = 39.2 → v ≈ 6.26 m/s">
+      <div class="q-text"><span class="q-num">7</span><b>예측</b> 역학적 에너지 보존을 이용하면 공이 바닥에 닿기 직전(높이 0 m)의 운동 에너지는 <input class="blank w-s" data-key="p1" data-num="19.6" data-tol="0.02" style="width:70px"> J이고, 속력은 약 <input class="blank w-s" data-key="p2" data-num="6.26" data-tol="0.03" style="width:70px"> m/s이다. (1 kg, 공기 저항 무시)</div>
+    </div>
+    <div class="q" data-why="위치 에너지 = 9.8 × 1 × 1.0 = 9.8 J, 운동 에너지 = 19.6 − 9.8 = 9.8 J">
+      <div class="q-text"><span class="q-num">8</span><b>예측</b> 같은 공이 높이 1.0 m를 지날 때 위치 에너지와 운동 에너지는 각각 <input class="blank w-s" data-key="p3" data-num="9.8" data-tol="0.02" style="width:70px"> J, <input class="blank w-s" data-key="p4" data-num="9.8" data-tol="0.02" style="width:70px"> J이다.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">💬</span><b>적용</b> 같은 높이에서 떨어지는 물체라도 높이가 2배가 되면 바닥에 닿기 직전의 운동 에너지는 몇 배가 될까? 이 결과를 이용해, 높은 곳에서 물건이 떨어지지 않도록 조심해야 하는 까닭을 설명해 보자.</div><textarea class="free" data-key="apply" rows="3" data-keywords="2배,위치 에너지,운동 에너지,위험/피해" placeholder="높이가 2배이면 위치 에너지가 ~배이므로 ~"></textarea>
+    </div>
+    <table class="data-t" style="margin-top:10px"><tr><th style="text-align:left">나의 활동 확인하기</th><th>스스로 평가</th></tr><tr><td style="text-align:left"><b>과정·기능</b> 측정 자료로 두 에너지를 계산하고 합이 일정한지 분석했는가?</td><td><span class="choice-group" id="self1"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr><tr><td style="text-align:left"><b>가치·태도</b> 오차가 생긴 까닭(공기 저항 등)을 정직하게 따져 보았는가?</td><td><span class="choice-group" id="self2"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr></table>
+  </section>
+
+  <section class="card" data-part="submit">
+    <div class="card-title"><span class="badge">제출</span>학생 정보 · 제출하기</div>
+    <div class="card-hint">모든 활동을 마친 뒤 제출하면 전체가 한 번에 채점되고 피드백이 나타나요. 답안은 선생님 스프레드시트(중3 탭)에 기록돼요.</div>
+    <div class="ws-student">
+      <input id="ws-grade" placeholder="학년" inputmode="numeric" value="3">
+      <input id="ws-class" placeholder="반" inputmode="numeric">
+      <input id="ws-number" placeholder="번호" inputmode="numeric">
+      <input class="name" id="ws-name" placeholder="이름">
+    </div>
+    <div class="check-row" style="border-top:none;padding-top:0;margin-top:0">
+      <button class="btn primary" id="ws-submit">제출하고 채점받기</button>
+      <button class="btn ghost" id="ws-reset">처음부터 다시 풀기</button>
+      <span class="score" id="ws-result"></span>
+    </div>
+    <div class="ws-status" id="ws-status"></div>
+    <div class="summary" id="ws-summary"></div>
+  </section>
+
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 중학교 과학 3 Ⅳ. 운동과 에너지 · 역학적 에너지 보존 [9과19-04] · 탐구 활동 '자유 낙하하는 물체의 역학적 에너지 보존 실험하기'(2022 개정 교육과정) · 가상 연속 사진 자료는 교육용 계산값 · 교과서 그림 없이 만든 워크시트</footer>
+</div>
+
+<script src="../g1-3/livebook.js"></script>
+<script src="../../js/ws-kit.js"></script>
+<script src="../../data/inquiry-g3.js"></script>
+<script src="../../js/inquiry-kit.js"></script>
+<script>
+WS.worksheet = "중3 Ⅳ 탐구 자유 낙하 역학적 에너지 보존 실험";
+const $ = id => document.getElementById(id);
+const picked = id => () => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pk = id => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pks = id => [...$(id).querySelectorAll(".picked")].map(b => b.dataset.value);
+const clean = s => String(s || "").replace(/[<>&]/g, "");
+document.querySelectorAll(".choice-group[id^=self]").forEach(g => WS.custom(g.id, { el: g, value: picked(g.id) }));
+
+const H0 = 2.0, G = 9.8, DT = 0.1;
+function series(drag) { const out = []; if (!drag) { for (let k = 0; k <= 8; k++) { const t = k * DT, h = H0 - 0.5 * G * t * t; if (h <= 0) break; out.push({ t, h, v: G * t }); } return out; } let h = H0, v = 0, t = 0; const vt = 8, st = 0.0005;
+  for (let k = 0; k <= 8; k++) { out.push({ t: +(k * DT).toFixed(1), h: Math.max(h, 0), v }); for (let s = 0; s < DT / st; s++) { if (h <= 0) break; const a = drag ? G * (1 - v * v / (vt * vt)) : G; v += a * st; h -= v * st; } if (h <= 0 && out[out.length - 1].h <= 0) break; }
+  return out.filter(p => p.h > 0 || p.t === 0); }
+let S = [], shown = 0, timer = null; const SEEN = new Set();
+function cond() { return { m: +(pk("mass") || 1), d: pk("drag") === "1" }; }
+function tableHTML() { const { m, d } = cond(), mm = d ? 1 : m;
+  return '<table class="data-t mini-t"><tr><th>시간 (s)</th><th>높이 (m)</th><th>속력 (m/s)</th><th>위치 에너지 (J)</th><th>운동 에너지 (J)</th><th>합 (J)</th></tr>' +
+    S.slice(0, shown).map(p => { const ep = G * mm * p.h, ek = 0.5 * mm * p.v * p.v; return "<tr><td>" + p.t.toFixed(1) + "</td><td>" + p.h.toFixed(3) + "</td><td>" + p.v.toFixed(2) + "</td><td>" + (SEEN.has("calc") ? ep.toFixed(2) : "?") + "</td><td>" + (SEEN.has("calc") ? ek.toFixed(2) : "?") + "</td><td>" + (SEEN.has("calc") ? (ep + ek).toFixed(2) : "?") + "</td></tr>"; }).join("") + "</table>" +
+    (shown >= S.length ? '<button type="button" class="btn small" id="calc">에너지 막대로 확인하기 (표를 직접 계산한 뒤 눌러요)</button>' : ""); }
+function draw() { const Hh = 300, g = LB.fit($("cv"), Hh), c = g.c, W = g.w, { m, d } = cond(), mm = d ? 1 : m;
+  c.fillStyle = "#0f1b24"; c.fillRect(0, 0, W, Hh);
+  const top = 24, bot = 270, Y = h => bot - h / H0 * (bot - top), bx = 70;
+  c.strokeStyle = "#50646f"; c.beginPath(); c.moveTo(bx - 30, bot); c.lineTo(bx + 30, bot); c.stroke();
+  c.fillStyle = "#cfe0e6"; c.font = "11px Pretendard, sans-serif"; for (let h = 0; h <= 2; h += 0.5) { c.fillText(h.toFixed(1) + " m", 4, Y(h) + 4); c.strokeStyle = "rgba(255,255,255,.08)"; c.beginPath(); c.moveTo(40, Y(h)); c.lineTo(bx + 30, Y(h)); c.stroke(); }
+  S.slice(0, shown).forEach((p, i) => { c.fillStyle = i === shown - 1 ? "#ffd23f" : "rgba(220,230,240," + (0.35 + 0.5 * i / S.length) + ")"; c.beginPath(); c.arc(bx, Y(p.h), 7, 0, 7); c.fill(); });
+  c.fillStyle = "#cfe0e6"; c.fillText("0.1초 간격 연속 사진", 28, 14);
+  if (SEEN.has("calc")) { const x0 = 150, bw = Math.min(46, (W - x0 - 20) / Math.max(S.length, 1) - 6), Emax = G * mm * H0 * 1.05, Yb = e => bot - e / Emax * (bot - top);
+    S.forEach((p, i) => { const ep = G * mm * p.h, ek = 0.5 * mm * p.v * p.v, x = x0 + i * (bw + 6);
+      c.fillStyle = "#6ec1ff"; c.fillRect(x, Yb(ep), bw, bot - Yb(ep)); c.fillStyle = "#ff9f43"; c.fillRect(x, Yb(ep + ek), bw, Yb(ep) - Yb(ep + ek));
+      c.fillStyle = "#cfe0e6"; c.textAlign = "center"; c.fillText(p.t.toFixed(1) + "s", x + bw / 2, bot + 14); c.textAlign = "left"; });
+    c.strokeStyle = "#ffd23f"; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(x0 - 4, Yb(G * mm * H0)); c.lineTo(W - 10, Yb(G * mm * H0)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "#6ec1ff"; c.fillText("■ 위치 에너지", x0, 14); c.fillStyle = "#ff9f43"; c.fillText("■ 운동 에너지", x0 + 90, 14); c.fillStyle = "#ffd23f"; c.fillText("--- 처음 역학적 에너지 " + (G * mm * H0).toFixed(1) + " J", x0 + 180, 14); }
+}
+function render() { $("tb").innerHTML = tableHTML(); const b = $("calc"); if (b) b.onclick = () => { SEEN.add("calc"); render(); }; draw(); }
+function reset() { clearInterval(timer); S = series(cond().d); shown = 0; $("st").textContent = ""; render(); }
+$("go").addEventListener("click", () => { reset(); const c = cond(); SEEN.add((c.d ? "drag" : "nodrag") + "-" + (c.d ? 1 : c.m)); timer = setInterval(() => { shown++; render(); if (shown >= S.length) { clearInterval(timer); $("st").textContent = "낙하 끝! 표를 보고 에너지를 계산해 보자."; } }, 350); });
+$("rs").addEventListener("click", reset);
+document.addEventListener("click", e => { if (e.target.closest("#mass,#drag")) setTimeout(reset, 0); });
+window.addEventListener("resize", draw); reset();
+WS.custom("sim_seen", { el: $("cv"), value: () => [...SEEN].join(",") });
+
+</script>
+</body>
+</html>

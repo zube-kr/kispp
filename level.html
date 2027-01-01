@@ -52,14 +52,16 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
 <header><div class="in">
   <a href="./">← KISPP 과학실</a>
   <h1>학습 레벨과 피드백</h1>
-  <div class="bar"><span>중2</span><select class="s" id="unit" aria-label="단원"></select><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
+  <div class="bar"><select class="s" id="grade" aria-label="학년"><option>중1</option><option selected>중2</option></select><select class="s" id="unit" aria-label="단원"></select><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
 </div></header>
 <main class="in" id="main"></main>
 <div id="sheet"></div>
 <script>
 (function () {
   var A = window.KISPP_ASSESS, K = window.KISPP_ASSESS_KEY, L = window.KISPP_LEVEL, esc = L.esc, NAMES = L.NAMES;
-  var UNITS = window.KISPP_ASSESS_UNITS, UNIT = "g2-7", ALL = Object.keys(A), SL = [], URL_ = ((window.KISPP_CONFIG || {}).SUBMIT_URLS || {})["중2"] || "";
+  var UNITS = window.KISPP_ASSESS_UNITS, UNIT = "g2-7", ALL = Object.keys(A), SL = [], URLS = (window.KISPP_CONFIG || {}).SUBMIT_URLS || {}, GR = "중2", URL_ = URLS[GR] || "";
+  // 판정할 문항이 있는 학년은 중2뿐. 중1은 명단과 확인번호만 준비함
+  var FILES = { "중1": "code-g1.gs", "중2": "code-g2.gs" }, hasItems = function () { return GR === "중2"; };
   var $ = function (id) { return document.getElementById(id); };
   var D = null, KEY = "", DEMO = false, VIEW = "map", CUR = "", STU = "", draft = {};
   try { $("key").value = sessionStorage.getItem("kispp-tkey") || ""; } catch (e) {}
@@ -74,23 +76,38 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
   var sum = function (sid, slug) { return L.summary(mine(sid), slug); };
 
   function intro(err) {
-    $("main").innerHTML = (err ? '<div class="pan bad"><b>' + esc(err) + '</b></div>' : "") + '<div class="pan"><h2>처음 한 번만 준비해요</h2><ol style="margin:6px 0;padding-inline-start:1.3em">' +
-      '<li>중2 시트의 Apps Script에 <b>apps-script/code-g2.gs</b>의 새 코드를 붙여넣고, 배포 관리에서 <b>새 버전</b>으로 올려요.</li>' +
-      '<li>여기서 교사 키로 [불러오기]를 누르면 시트에 <b>명단</b> 탭이 생겨요.</li>' +
+    $("main").innerHTML = (err ? '<div class="pan bad"><b>' + esc(err) + '</b></div>' : "") + '<div class="pan"><h2>' + GR + ' 교사 키를 넣고 [불러오기]를 눌러요</h2><p class="note">처음 쓰는 학년이면 아래 순서로 준비해요.</p><ol style="margin:6px 0;padding-inline-start:1.3em">' +
+      '<li>' + GR + ' 시트의 Apps Script에 <b>apps-script/' + FILES[GR] + '</b>의 코드를 붙여넣고 배포해요.</li>' +
+      '<li>여기서 [불러오기]를 누르면 시트에 <b>명단</b> 탭이 생겨요.</li>' +
       '<li>명단 탭에 학생 이름을 적고 다시 [불러오기]를 누르면 확인번호가 채워져요. 학생마다 자기 번호만 알려 줘요.</li></ol>' +
-      '<p class="note">준비하기 전에는 [예시 데이터로 보기]로 화면을 미리 볼 수 있어요.</p></div>';
+      (hasItems() ? '<p class="note">준비하기 전에는 [예시 데이터로 보기]로 화면을 미리 볼 수 있어요.</p>' : "") + '</div>';
   }
-  intro();
+  // 아직 문항이 없는 학년: 명단이 준비되었는지만 보여 줌
+  function rosterView() {
+    $("main").innerHTML = '<div class="pan"><h2>' + GR + ' 명단이 준비됐어요 (' + D.roster.length + '명)</h2><p class="note">아래 학생은 번호와 확인번호로 워크시트에 연결할 수 있어요. 확인번호는 시트의 명단 탭에 있어요.</p><ul style="margin:8px 0;padding-inline-start:1.3em">' +
+      D.roster.map(function (p) { return '<li>' + esc(p.num) + "번 " + esc(p.name) + '</li>'; }).join("") + '</ul><p class="note">' + GR + '은 개인 확인 문항이 아직 없어서 레벨 판정은 할 수 없어요.</p></div>';
+  }
+  $("grade").onchange = function () {
+    GR = this.value; URL_ = URLS[GR] || ""; D = null; DEMO = false; draft = {};
+    $("unit").hidden = $("demo").hidden = !hasItems(); intro();
+  };
+  $("grade").value = GR; intro();
   function use(j) { D = { roster: j.roster || [], rows: j.rows || [] }; if (!D.roster.some(function (s) { return s.sid === STU; })) STU = (D.roster[0] || {}).sid || ""; }
   $("go").onclick = function () {
     KEY = $("key").value.trim(); if (!KEY) { $("key").focus(); return; }
     try { sessionStorage.setItem("kispp-tkey", KEY); } catch (e) {}
     DEMO = false; draft = {}; $("main").innerHTML = '<div class="pan">불러오는 중…</div>';
+    var g = GR, same = function () { return g === GR && !DEMO; }; // 불러오는 사이 학년을 바꾸면 앞의 결과는 버림
     L.ready(URL_).then(function (ok) {
-      if (!ok) throw new Error("중2 시트의 Apps Script가 아직 새 버전이 아니거나 연결되지 않았어요.");
+      if (!ok) throw new Error(g + " 시트의 Apps Script가 아직 새 버전이 아니거나 연결되지 않았어요.");
       return L.post(URL_, { action: "lvDash", key: KEY });
-    }).then(function (j) { if (!j.ok) throw new Error(j.message || "불러오지 못했어요."); use(j); if (!D.roster.length) return intro("명단 탭에 학생 이름을 적은 뒤 다시 불러와 주세요."); draw(); })
-      .catch(function (e) { intro(e.message === "Failed to fetch" ? "연결이 되지 않았어요. 잠시 뒤 다시 눌러 주세요." : e.message); });
+    }).then(function (j) {
+      if (!same()) return;
+      if (!j.ok) throw new Error(j.message || "불러오지 못했어요.");
+      if (j.grade && j.grade !== g) throw new Error("연결된 시트가 " + g + "이 아니라 " + j.grade + " 시트예요.");
+      use(j); if (!D.roster.length) return intro("명단 탭에 학생 이름을 적은 뒤 다시 불러와 주세요.");
+      if (hasItems()) draw(); else rosterView();
+    }).catch(function (e) { if (same()) intro(e.message === "Failed to fetch" ? "연결이 되지 않았어요. 잠시 뒤 다시 눌러 주세요." : e.message); });
   };
   $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") $("go").click(); });
   $("demo").onclick = function () { DEMO = true; draft = {}; VIEW = "map"; setUnit("g2-7"); use(demoData()); draw(); };

@@ -8,6 +8,14 @@
 <title>과학탐구실험2 Ⅰ-2 — NFC 기술과 과학의 유용성</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">탐구 문제</span>스마트폰을 단말기에 가까이 가져가면?</div>
     <div class="card-hint"><b>NFC</b>(Near Field Communication) 기술은 약 10 cm 이내의 가까운 거리에서 무선으로 데이터를 주고받는 통신 기술이에요. 스마트폰 내부에는 코일 형태의 안테나가 있고, 결제 단말기에도 자석 역할을 하는 코일이 있어요. 스마트폰을 움직여 단말기에 가까이 가져가 보세요.</div>
+    <figure class="fig small"><img src="img/nfc-gisul-p22-reader.jpg" alt="스마트폰을 단말기에 가까이 가져가 결제하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 22쪽</span>스마트폰을 단말기에 가까이 가져가 결제하기</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="nf-svg" viewBox="0 0 400 200" aria-label="스마트폰과 결제 단말기"></svg></div>
       <div class="panel">
@@ -41,6 +50,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구 수행</span>NFC 태그에 정보 기록하고 공유하기</div>
     <div class="card-hint">① NFC 앱의 쓰기 메뉴에서 '기록 추가'를 고르고 ② 기록할 항목과 내용을 작성한 뒤 ③ '쓰기'를 누르고 스마트폰 뒷면에 태그를 대어 진동으로 인식을 확인하면 ④ '쓰기 완료'! (iOS 계열은 읽기만 가능해 안드로이드 계열로 쓰기를 해요.)</div>
+    <figure class="fig mid"><img src="img/nfc-gisul-p23-app.jpg" alt="NFC 앱으로 태그에 정보 기록하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 23쪽</span>NFC 앱으로 태그에 정보 기록하기</figcaption></figure>
     <div class="sim-wrap">
       <div class="panel">
         <div class="ctrl"><label>기록 항목</label><div class="seg" id="tg-type"><button type="button" data-v="text" class="on">📝 텍스트</button><button type="button" data-v="contact">👤 연락처</button><button type="button" data-v="mail">✉️ 메일</button><button type="button" data-v="url">🔗 URL</button></div></div>

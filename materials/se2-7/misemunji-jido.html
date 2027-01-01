@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#gr-std th,#gr-std td{font-size:12px;padding:4px 5px}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">탐구 문제</span>미세 먼지란?</div>
     <div class="card-hint">18세기 후반 산업 혁명 이후 화석 연료 사용량이 늘면서 온실 기체와 대기 오염 물질이 많이 발생했어요. 미세 먼지는 입자의 크기에 따라 <b>PM10</b>(지름 10 μm 이하의 미세 먼지)과 <b>PM2.5</b>(지름 2.5 μm 이하의 초미세 먼지)로 구분해요. 머리카락 단면의 지름(약 50~70 μm)과 비교하면 매우 작아요. PM은 공기 중의 미립자 물질(Particulate Matter)로 고체 입자나 액체 방울을 포함해요.</div>
+    <figure class="fig small"><img src="img/misemunji-jido-p36-smog.jpg" alt="미세 먼지가 많은 날" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 36쪽</span>미세 먼지가 많은 날</figcaption></figure>
     <div class="q" data-why="PM10은 지름 10 μm 이하, PM2.5는 지름 2.5 μm 이하의 먼지예요. 초미세 먼지는 더 작아 호흡기 깊숙이 들어갈 수 있어요. 미세 먼지는 눈·코에 이물감을 주고 심하면 호흡기 질환을 일으켜요.">
       <div class="q-text"><span class="q-num">1</span>초미세 먼지(PM2.5)는 지름이 <input class="blank w-s" data-key="pm25" data-num="2.5" data-abs="0.01"> μm 이하인 먼지이다. 미세 먼지 농도의 단위는 <span class="choice-group" data-key="unit" data-answer="ugm3"><button type="button" class="choice-btn" data-value="ugm3">μg/m³</button><button type="button" class="choice-btn" data-value="um">μm</button></span>이다.</div>
       <span class="fb"></span>
@@ -34,6 +43,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1</span>학교 주변의 미세 먼지 농도 측정하기</div>
     <div class="card-hint">모둠별로 장소를 다르게 정해 같은 시간에 측정해요. 지도의 장소를 누르면 측정 장치가 PM10과 PM2.5를 측정해요. 측정한 장소는 예보 등급 색으로 표시돼요. (교수 학습 설계안 예시값)</div>
+    <figure class="fig mid"><img src="img/misemunji-jido-p37-map.jpg" alt="학교 주변 미세 먼지 지도 예시" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 37쪽</span>학교 주변 미세 먼지 지도 예시</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="mm-svg" viewBox="0 0 400 240" aria-label="학교 주변 미세 먼지 지도"></svg></div>
       <div class="panel"><div class="readout" id="mm-read">장소를 눌러 측정하세요.</div>

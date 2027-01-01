@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>.case{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:13px;line-height:1.75;margin:6px 0}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -43,6 +51,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">활동 2</span>우주 자원 탐사와 우주 정주 공간</div>
     <div class="card-hint">예시 조사 — <b>일메나이트 광물</b>: 달에는 일반 헬륨보다 중성자가 1개 더 적은 '헬륨-3'을 포함한 광물이 있어요. 헬륨-3은 태양의 대기에 존재하는데, 달 표면에는 태양풍이 직접 불어 헬륨-3이 풍부해요. 헬륨-3은 핵융합 에너지원으로 쓰일 수 있어요. 한편 '화성 얼음집'처럼 우주에 오래 머물 수 있는 정주 공간도 연구되고 있어요.</div>
+    <div class="fig-row"><figure class="fig small"><img src="img/uju-gaebal-p60-p60a.jpg" alt="달에서 자원을 탐사하는 모습(상상도)" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 60쪽</span>달에서 자원을 탐사하는 모습(상상도)</figcaption></figure><figure class="fig small"><img src="img/uju-gaebal-p60-p60b.jpg" alt="달에 세운 우주 정주 공간(상상도)" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 60쪽</span>달에 세운 우주 정주 공간(상상도)</figcaption></figure></div>
     <div class="q" data-why="헬륨-3은 일반 헬륨(헬륨-4: 양성자 2, 중성자 2)보다 중성자가 1개 적어요. 달에는 대기와 자기장이 거의 없어 태양풍이 표면에 직접 닿으므로 헬륨-3이 쌓여 있어요. 헬륨-3은 핵융합 발전의 연료 후보예요. 희토류는 자동차, 항공기, 정보 기술 산업 등 첨단 기술에 쓰이는 자원이에요.">
       <div class="q-text"><span class="q-num">1</span>헬륨-3은 일반 헬륨보다 <span class="choice-group" data-key="he_n" data-answer="중성자"><button type="button" class="choice-btn" data-value="중성자">중성자가 1개 적다</button><button type="button" class="choice-btn" data-value="양성자">양성자가 1개 많다</button></span>. 달 표면에 헬륨-3이 풍부한 까닭은 <span class="choice-group" data-key="he_why" data-answer="태양풍"><button type="button" class="choice-btn" data-value="태양풍">태양풍이 표면에 직접 불기</button><button type="button" class="choice-btn" data-value="바다">달에 바다가 있기</button></span> 때문이며, 헬륨-3은 <span class="choice-group" data-key="he_use" data-answer="핵융합"><button type="button" class="choice-btn" data-value="핵융합">핵융합 에너지원</button><button type="button" class="choice-btn" data-value="석유">석유의 원료</button></span>으로 활용될 수 있다.</div>
       <span class="fb"></span>

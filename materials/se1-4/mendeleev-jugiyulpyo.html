@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
 .pt{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:3px;font-size:11px}
 .pt .hd{font-weight:800;text-align:center;color:var(--ink-soft);font-size:10px;padding:2px 0}
 .pt .cell{min-height:46px;border:1.5px dashed #B7C6C8;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#fff;line-height:1.2}
@@ -36,6 +42,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">탐구 문제</span>아리스토텔레스의 4원소에서 라부아지에의 원소 분류까지</div>
     <div class="card-hint">'근대 화학의 아버지' 라부아지에는 "물질은 물, 불, 공기, 흙의 네 가지 원소로 이루어진다"는 아리스토텔레스의 주장을 부정하고 물이 화합물임을 밝혔어요. 그리고 실험을 바탕으로 원소를 네 종류(자연에 존재하는 원소, 산화하여 산이 되는 비금속, 산화하여 염기가 되는 금속, 염을 만드는 원소)로 분류했어요.</div>
+    <figure class="fig mid"><img src="img/mendeleev-jugiyulpyo-p32-elements.jpg" alt="아리스토텔레스의 4원소와 라부아지에의 원소 분류" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 32쪽</span>아리스토텔레스의 4원소와 라부아지에의 원소 분류</figcaption></figure>
     <div class="q" data-why="라부아지에가 분류한 원소 목록에는 빛과 열, 생석회(산화 칼슘), 산화 알루미늄 같은 화합물도 포함되어 있었어요. 과학자들은 이후 새로운 관찰과 증거로 이를 바로잡으며 원소의 규칙성을 찾아 나갔어요. 이는 과학 지식이 잠정적이며 새로운 증거로 수정될 수 있음을 보여 줘요.">
       <div class="q-text"><span class="q-num">1</span>라부아지에가 원소로 분류했지만 실제로는 원소가 아닌 것을 있는 대로 고르시오.</div>
       <span class="multi-group" data-key="lv_wrong" data-answer="light,lime,alumina"><button type="button" class="multi-btn" data-value="light">빛과 열</button> <button type="button" class="multi-btn" data-value="o">산소</button> <button type="button" class="multi-btn" data-value="lime">생석회</button> <button type="button" class="multi-btn" data-value="h">수소</button> <button type="button" class="multi-btn" data-value="alumina">산화 알루미늄</button></span>

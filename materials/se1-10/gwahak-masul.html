@@ -8,6 +8,14 @@
 <title>과학탐구실험1 Ⅱ-5 — 화학 반응 과학 마술</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1 · 실험 1</span>만능 지시약과 드라이아이스</div>
     <div class="card-hint">유리잔에 증류수 100 mL를 넣고 만능 지시약 3 mL → 5 % 수산화 나트륨 수용액 3 mL → 드라이아이스 → 5 % 묽은 염산 3 mL를 차례로 넣어요. 드라이아이스(고체 이산화 탄소)가 물에 녹으면 탄산이 되어 수용액이 산성을 띠어요. ⚠️ 드라이아이스는 반드시 면장갑을 끼고 다뤄요.</div>
+    <figure class="fig small"><img src="img/gwahak-masul-p64-dryice.jpg" alt="만능 지시약에 드라이아이스를 넣었을 때" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 64쪽</span>만능 지시약에 드라이아이스를 넣었을 때</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="e1-svg" viewBox="0 0 400 220" aria-label="유리잔"></svg></div>
       <div class="panel"><div id="e1-btns" style="display:flex;flex-direction:column;gap:6px"></div><button type="button" class="btn ghost small" id="e1-reset">↺ 처음부터</button><div class="readout" id="e1-read">증류수에 만능 지시약부터 넣어 보세요.</div></div>
@@ -38,6 +47,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1 · 실험 2</span>흔들면 색이 바뀌는 용액</div>
     <div class="card-hint">삼각 플라스크에 증류수 250 mL, 수산화 나트륨, 포도당을 녹인 뒤 지시약을 넣고 고무마개로 막아요. 가만히 두면 포도당이 지시약을 <b>환원</b>시키고, 흔들면 플라스크 속 공기의 산소가 녹아 들어가 지시약을 <b>산화</b>시켜요. ⚠️ 수산화 나트륨을 물에 녹일 때는 열이 나므로 주의해요.</div>
+    <figure class="fig small"><img src="img/gwahak-masul-p65-flask.jpg" alt="흔들면 색이 바뀌는 용액" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 65쪽</span>흔들면 색이 바뀌는 용액</figcaption></figure>
     <div class="seg" id="e2-ind" style="margin-bottom:8px"><button type="button" data-v="mb" class="on">메틸렌 블루</button><button type="button" data-v="ic">인디고 카민</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="e2-svg" viewBox="0 0 400 220" aria-label="삼각 플라스크"></svg></div>
@@ -60,6 +70,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동 2</span>과학 마술 시나리오 개발하기</div>
     <div class="card-hint">예시 공연 「신기한 과학 마술」(15분): ① 인사 → ② 과산화 수소수와 식용 색소에 아이오딘화 칼륨을 넣어 분홍색 거품 발생 → ③ 인디고 카민 신호등 용액(초록 → 노랑 → 빨강 → 초록) → ④ 원리 소개와 마무리 인사. 장면마다 간단한 그림, 대사, 행동, 예상 시간을 적어요.</div>
+    <figure class="fig mid"><img src="img/gwahak-masul-p66-scenario.jpg" alt="과학 마술 시나리오 작성 예시" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 66쪽</span>과학 마술 시나리오 작성 예시</figcaption></figure>
     <div class="q" data-why="과산화 수소가 아이오딘화 칼륨(촉매)에 의해 빠르게 분해되며 산소 기체가 발생해 많은 거품이 생겨요(코끼리 치약). 만능 지시약의 색 변화는 산·염기, 신호등 반응은 산화·환원, 드라이아이스 안개는 승화와 수증기의 응결을 이용해요.">
       <div class="q-text"><span class="q-num">1</span>마술 장면과 이용한 원리를 연결하시오.</div>
       <table class="t" id="mg-table" style="margin-top:6px"></table>

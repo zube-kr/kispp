@@ -8,6 +8,14 @@
 <title>과학탐구실험2 Ⅰ-3 — 놀이기구의 가속도</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">탐구 수행 2·3</span>가상 놀이기구 타고 가속도 측정하기</div>
     <div class="card-hint">중력 가속도까지 함께 측정하는 앱이라 가만히 서 있을 때 약 <b>9.8 m/s²</b>를 가리켜요. 이보다 작으면 몸이 가볍게(떠 있는 듯), 크면 무겁게 느껴져요. 놀이기구를 고르고 [탑승]을 누르세요. ⚠️ 실제로는 놀이기구에서 내린 뒤 측정값을 확인해요.</div>
+    <figure class="fig mid"><img src="img/nori-gasokdo-p24-ride.jpg" alt="놀이공원의 다양한 놀이기구" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 24쪽</span>놀이공원의 다양한 놀이기구</figcaption></figure>
     <div class="seg" id="rd-pick" style="margin-bottom:8px"><button type="button" data-v="drop" class="on">🗼 드롭타워</button><button type="button" data-v="viking">🚢 바이킹</button><button type="button" data-v="swing">🎠 회전 그네</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="rd-svg" viewBox="0 0 400 240" aria-label="놀이기구와 가속도 그래프"></svg></div>
@@ -45,6 +54,7 @@
   <!-- 2. 정리 -->
   <section class="card" data-part="quiz">
     <div class="card-title"><span class="badge quiz">탐구 마무리</span>가속도와 가속도 운동</div>
+    <figure class="fig mid"><img src="img/nori-gasokdo-p25-graph.jpg" alt="스마트 기기로 측정한 놀이기구의 가속도 그래프 예시" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 25쪽</span>스마트 기기로 측정한 놀이기구의 가속도 그래프 예시</figcaption></figure>
     <div class="q" data-why="(1) 놀이기구는 속력이나 운동 방향이 변하는 가속도 운동을 해요(○). (2) 놀이기구마다 가속도가 변하는 양상이 달라요(○). (3) 탑승자는 놀이기구의 속력이나 운동 방향이 급격히 변할수록 스릴을 크게 느껴요(×).">
       <div class="q-text"><span class="q-num">1</span>옳으면 ○, 옳지 않으면 ×를 고르시오.</div>
       <table class="t" id="ox-table" style="margin-top:6px"></table>

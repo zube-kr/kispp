@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#dk-table input.blank{width:56px}#dk-table th,#dk-table td{padding:4px 3px;font-size:12px}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동 1</span>항생 효과를 확인하기 위한 실험 설계하기</div>
     <div class="card-hint"><b>항생물질</b>은 미생물을 죽이거나 미생물의 성장을 억제하는 물질이에요. 모둠이 조사한 식물: <b>A 은행나무 잎</b>(일부 식중독균에 대한 항균 효과 연구), <b>B 소나무 잎</b>(일부 세균에 대한 항균 효과 연구), <b>C 편백나무 잎</b>(항염증·항알레르기 효과 연구). 식물을 말려 가루로 만든 뒤 에탄올에 넣어 추출액을 얻고, <b>디스크 확산법</b>으로 항생 효과를 확인해요. 보호해야 할 식물종은 고르지 않아요.</div>
+    <figure class="fig mid"><img src="img/cheonyeon-hangsaeng-p68-plants.jpg" alt="항생물질이 들어 있는 식물 — 쑥·마늘 등, 편백나무" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 68쪽</span>항생물질이 들어 있는 식물 — 쑥·마늘 등, 편백나무</figcaption></figure>
     <div class="q" data-why="디스크 확산법은 세균을 고르게 바른 고체 배지 위에 추출액을 묻힌 종이 디스크를 올리고, 일정 시간 뒤 디스크 주변에 세균이 자라지 못한 영역(성장 억제 영역)의 지름을 재어 항생 효과를 비교하는 방법이에요. 지름이 클수록 항생 효과가 커요.">
       <div class="q-text"><span class="q-num">1</span>디스크 확산법에서 항생 효과가 크면 종이 디스크 주변의 성장 억제 영역의 지름이 <span class="choice-group" data-key="ds_big" data-answer="크다"><button type="button" class="choice-btn" data-value="크다">크다</button><button type="button" class="choice-btn" data-value="작다">작다</button></span>.</div>
       <span class="fb"></span>
@@ -39,6 +48,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 2</span>디스크 확산법을 이용하여 항생 효과 확인하기</div>
     <div class="card-hint">비커 Ⅰ~Ⅳ에 A·B·C의 가루 10 g과 70 % 에탄올 100 mL(Ⅳ는 에탄올만)를 넣고 저어 냉장 보관한 뒤 상층액으로 추출액을 만들었어요. 단계 버튼을 차례로 눌러 실험을 진행하고, 배양이 끝나면 디스크를 눌러 <b>디지털 버니어 캘리퍼스</b>로 성장 억제 영역의 지름을 재어 표에 기록하세요. ⚠️ 대장균이 피부나 옷에 닿지 않게 하고, 사용한 배지는 멸균하여 폐기해요.</div>
+    <div class="fig-row"><figure class="fig mid"><img src="img/cheonyeon-hangsaeng-p70-proc.jpg" alt="식물 추출액 만들기 과정" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 70쪽</span>식물 추출액 만들기 과정</figcaption></figure><figure class="fig small"><img src="img/cheonyeon-hangsaeng-p71-disk.jpg" alt="종이 디스크를 올린 배지" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 71쪽</span>종이 디스크를 올린 배지</figcaption></figure></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="dk-svg" viewBox="0 0 400 260" aria-label="고체 배지"></svg></div>
       <div class="panel"><div id="dk-steps" style="display:flex;flex-direction:column;gap:6px"></div><button type="button" class="btn ghost small" id="dk-reset">↺ 새 배지</button><div class="readout" id="dk-read">① 멸균 면봉으로 대장균을 바르세요.</div></div>

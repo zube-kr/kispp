@@ -412,7 +412,7 @@
       '<div><span>지식·이해 · 내용 요소</span>' + esc(f.know || "") + '</div>' +
       '<div><span>과정·기능</span>' + esc(f.skill || "") + '</div>' +
       '<div><span>가치·태도</span>' + esc(f.value || "") + '</div></div>' +
-      '<small class="iq-note" style="margin:-4px 0 8px">세 칸은 2022 개정 과학과 교육과정 내용 체계(' + esc(DES.domain || "지구와 우주") + ')의 중학교 1~3학년 항목 원문이에요. 지식·이해에 맞는 내용 요소가 없는 차시는 그렇다고 적었어요.</small>' +
+      '<small class="iq-note" style="margin:-4px 0 8px">세 칸은 2022 개정 과학과 교육과정 내용 체계(' + esc(DES.domain || "지구와 우주") + ')의 ' + esc(DES.band || "중학교 1~3학년") + ' 항목 원문이에요. 지식·이해에 맞는 내용 요소가 없는 차시는 그렇다고 적었어요.</small>' +
       '<details class="iq-design"><summary>수업 설계 보기 · 차시 유형 ' + esc((DES.type || [])[0]) + ' ' + esc((DES.type || [])[1]) + ' · ' + esc(m.name || "") + '</summary>' +
       '<div class="iq-design-in"><div class="iq-tags"><span class="t1">차시 유형 ' + esc((DES.type || [])[0]) + ' · ' + esc((DES.type || [])[1]) + '</span>' +
       '<span class="t2">학습 모델 · ' + esc(m.name || "") + '</span>' + (m.sub ? '<span class="t3">보조 · ' + esc(m.sub) + '</span>' : '') + '</div>' +

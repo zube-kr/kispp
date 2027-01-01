@@ -10,7 +10,7 @@ window.KISPP_CONFIG = {
   SUBMIT_URLS: {
     "중1": "https://script.google.com/macros/s/AKfycbzxrt7QrXJUKkcsB-GKhwq5j26_cu_HuRJjnRiLgLiiBv1Tpr4VMOEwxo_rirzNxtyQdg/exec",
     "중2": "https://script.google.com/macros/s/AKfycbwvPkdQFU1qUQgxt5A9CfRiZDj57PKb2HO6q6Uo8H3bjGVnOye8T8BnjnN11Zrannva0g/exec",
-    "중3": "https://script.google.com/macros/s/AKfycbytWKer-u6zdAhkOtb8iiY6OyEmv0L5qxT_1zI0kjs7-J48wO4TBh_M3yHk394s5ZUR1A/exec",
+    "중3": "https://script.google.com/macros/s/AKfycbxyXS2C16xVKLsC5L6dpNpGqA2pNwOfIBx7vBa0CFQxGHmxFecwB2tJRHRzFX8k9cuX/exec",
     "고1": "https://script.google.com/macros/s/AKfycbzxO5sDWe-V4NWVgdAth1-rYes1XBUsUCgsn-PKXLjh5RkaCJgEHXz8KK44_woGb7JN/exec",
     // 중학교 정보 전용 스프레드시트('프놈펜_중_정보', apps-script/code-info.gs)의 웹 앱 주소.
     // 넣으면 정보 답안이 이 시트의 중1·중2·중3 탭으로 갑니다. 비어 있으면 학생 학년 시트의 '정보' 탭으로 갑니다.

@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .bars{ display:flex; flex-direction:column; gap:10px; }
   .bar-row{ display:grid; grid-template-columns:70px 1fr; gap:8px; align-items:center; font-size:13px; font-weight:800; }
   .bar{ display:flex; height:30px; border-radius:8px; overflow:hidden; border:1px solid var(--line); }
@@ -21,7 +27,7 @@
 <div class="wrap">
   <a class="kispp-back" href="../../index.html#/is1/3">← KISPP 과학실 · 통합과학1 Ⅱ. 물질과 규칙성 · 1. 자연의 구성 원소</a>
   <header>
-    <div class="eyebrow">Ⅱ. 물질과 규칙성 · 1. 자연의 구성 원소 · 02 지구와 생명체를 구성하는 원소의 생성 (교과서 48~57쪽)</div>
+    <div class="eyebrow">Ⅱ. 물질과 규칙성 · 1. 자연의 구성 원소 · 02 지구와 생명체를 구성하는 원소의 생성 (교과서 48~53쪽)</div>
     <h1>우리는 별의 부스러기 — <span>지구와 생명체를 구성하는 원소의 생성</span></h1>
     <p class="sub">우주·지구·사람을 구성하는 원소를 비교하고, 별의 중심부에서 핵융합으로 원소가 차례로 만들어지는 과정과 초신성 폭발을 시뮬레이션으로 관찰해 보세요. 마지막으로 우주의 역사 카드를 나열하며 지구와 생명체를 이루는 원소의 유래를 추론해요.</p>
     <div class="goals"><span>🎯 우주 초기의 원소로부터 태양계의 재료이면서 생명체를 구성하는 원소가 생성되는 과정을 설명할 수 있다.</span><span>🎯 지구와 생명의 역사가 우주 역사의 일부분임을 해석할 수 있다.</span></div>
@@ -31,6 +37,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">해 보기</span>생명체와 지구의 구성 원소 비교하기</div>
     <div class="card-hint">우주, 지구, 사람의 몸을 구성하는 원소의 질량비(%)예요. 막대에 마우스를 올리거나 눌러 값을 확인하세요.</div>
+    <figure class="fig"><img src="img/jigu-saengmyeong-wonso-p49-pie.jpg" alt="사람의 몸과 지구를 구성하는 원소의 질량비" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 49쪽</span>사람의 몸과 지구를 구성하는 원소의 질량비</figcaption></figure>
     <div class="bars" id="bars"></div>
     <div class="readout" id="bar-read" style="margin-top:10px">막대의 칸을 눌러 보세요.</div>
     <div class="q" data-why="사람의 몸은 산소(65 %)가, 지구는 철(35 %)이 가장 많아요. 우주는 수소와 헬륨이 약 98 %를 차지하지만, 지구와 생명체에는 수소와 헬륨이 매우 적어요.">
@@ -45,6 +52,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>별의 중심부에서 만들어지는 원소</div>
     <div class="card-hint">별의 질량을 고른 뒤 [다음 핵융합]을 눌러 보세요. 중심부에서 핵융합 반응이 차례로 일어나며 원소가 층을 이루어요. 마지막에는 별의 최후를 확인해요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/jigu-saengmyeong-wonso-p50-star.jpg" alt="그림 Ⅱ-7 별의 중심부에서 원소가 만들어지는 과정" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 50쪽</span>그림 Ⅱ-7 별의 중심부에서 원소가 만들어지는 과정</figcaption></figure><figure class="fig"><img src="img/jigu-saengmyeong-wonso-p51-heavy.jpg" alt="그림 Ⅱ-9 철보다 무거운 원소가 만들어지는 과정(초신성 폭발)" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 51쪽</span>그림 Ⅱ-9 철보다 무거운 원소가 만들어지는 과정(초신성 폭발)</figcaption></figure></div>
     <div class="seg" id="st-mass" style="margin-bottom:10px"><button type="button" class="on" data-m="sun">☀️ 태양 정도 질량</button><button type="button" data-m="big">🌟 태양 질량의 10배 이상</button></div>
     <div class="sim-wrap">
       <div class="stage star-stage"><svg id="st-svg" viewBox="0 0 360 300" aria-label="별의 중심부 핵융합 층"></svg></div>
@@ -74,6 +82,7 @@
   <!-- 3. 개념: 태양계와 지구 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>지구와 생명의 역사</div>
+    <div class="fig-row"><figure class="fig mid"><img src="img/jigu-saengmyeong-wonso-p52-solar.jpg" alt="그림 Ⅱ-11 태양계의 형성 과정" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 52쪽</span>그림 Ⅱ-11 태양계의 형성 과정</figcaption></figure><figure class="fig mid"><img src="img/jigu-saengmyeong-wonso-p52-earth.jpg" alt="그림 Ⅱ-12 지구와 생명체의 탄생 과정" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 52쪽</span>그림 Ⅱ-12 지구와 생명체의 탄생 과정</figcaption></figure></div>
     <p class="read-text">태양계는 약 46억 년 전 초신성 폭발로 만들어진 거대한 성운에서 탄생했어요. 성운이 수축하며 회전하여 원시 태양과 원시 원반이 생기고, 원시 원반의 성간 물질이 뭉친 <b>미행성체</b>가 충돌하며 원시 행성이 만들어졌어요. 지구는 태양으로부터 적당한 거리에 있어 <b>액체 상태의 물</b>이 존재할 수 있었고, 생명체가 탄생했어요.</p>
     <div class="q" data-why="미행성체 충돌 → (충돌열로) 마그마 바다 → 핵과 맨틀로 나뉨, 원시 지각 형성 → 원시 바다 형성과 생명체 탄생의 순서예요.">
       <div class="q-text"><span class="q-num">1</span>원시 지구가 현재의 지구가 되기까지의 과정을 순서대로 놓아 보자.</div>
@@ -179,7 +188,7 @@
     <div class="summary" id="ws-summary"></div>
   </section>
 
-  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 통합과학1 Ⅱ-1-2 지구와 생명체를 구성하는 원소의 생성 · 비상교육 통합과학1 교과서 48~57쪽 바탕</footer>
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 통합과학1 Ⅱ-1-2 지구와 생명체를 구성하는 원소의 생성 · 비상교육 통합과학1 교과서 48~53쪽 바탕</footer>
 </div>
 
 <script src="../../js/ws-kit.js"></script>

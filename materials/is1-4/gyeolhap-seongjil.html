@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .kit{ display:flex; flex-wrap:wrap; gap:8px; }
   .kit button{ font-family:inherit; font-size:13.5px; font-weight:700; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:8px 12px; cursor:pointer; }
   .kit button.on{ border-color:var(--main); background:var(--main-soft); color:#0b6f73; }
@@ -93,6 +99,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">탐구</span>이온 결합 물질과 공유 결합 물질의 성질 비교 — 전기 전도성 측정기</div>
     <div class="card-hint">문제 인식: 이온 결합 물질과 공유 결합 물질의 성질은 어떻게 다를까?<br>① 홈을 눌러 전기 전도성 측정기를 꽂아 보세요. ② [증류수 넣어 녹이기]를 누른 뒤 다시 측정해 보세요. ③ 홈을 누르면 오른쪽에 입자 모습도 보여요. (측정할 때마다 전극을 증류수로 씻는다고 생각해요.)</div>
+    <div class="fig-row"><figure class="fig mid"><img src="img/gyeolhap-seongjil-p71-nacl.jpg" alt="그림 Ⅱ-25 염화 나트륨 수용액의 전기 전도성" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 71쪽</span>그림 Ⅱ-25 염화 나트륨 수용액의 전기 전도성</figcaption></figure><figure class="fig mid"><img src="img/gyeolhap-seongjil-p71-sugar.jpg" alt="그림 Ⅱ-26 설탕 수용액의 전기 전도성" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 71쪽</span>그림 Ⅱ-26 설탕 수용액의 전기 전도성</figcaption></figure></div>
     <div class="sim-wrap">
       <div>
         <div class="wells" id="wells"></div>

@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .flames{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; }
   .flames button{ font-family:inherit; font-size:12.5px; font-weight:700; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:8px; cursor:pointer; text-align:center; line-height:1.5; }
   .flames button.on{ border-color:var(--main); background:var(--main-soft); }
@@ -43,6 +49,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동</span>불꽃놀이에 이용되는 화합물의 구성 원소 분류하기</div>
     <div class="card-hint">화합물을 누르면 불꽃 반응 색이 나타나요. 화합물을 이루는 원소를 확인하고, 원소를 금속과 비금속으로 분류해 보세요.</div>
+    <figure class="fig mid"><img src="img/jugiseong-gyeolhap-p58-fireworks.jpg" alt="불꽃놀이에서 다양한 불꽃 색을 나타내는 데 쓰이는 화합물" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 58쪽</span>불꽃놀이에서 다양한 불꽃 색을 나타내는 데 쓰이는 화합물</figcaption></figure>
     <div class="sim-wrap">
       <div class="flames" id="fl-btns"></div>
       <div class="stage" style="display:flex;justify-content:center;align-items:center;min-height:200px"><svg id="fl-svg" viewBox="0 0 200 220" width="200" aria-label="불꽃 반응"></svg></div>
@@ -115,6 +122,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>같은 족 원소들의 유사성을 탐구하는 실험 설계 — 알칼리 금속과 물</div>
     <div class="card-hint">비슷한 성질: 수소를 제외한 1족 원소(알칼리 금속)는 물과 반응하여 기체가 발생한다. 페놀프탈레인 용액을 넣은 물에 쌀알 크기의 금속을 넣어 보세요. ⚠️ 실제 실험에서는 보안경을 꼭 쓰고, 남은 금속은 선생님께 반납해요.</div>
+    <figure class="fig mid"><img src="img/jugiseong-gyeolhap-p63-alkali.jpg" alt="그림 Ⅱ-17 알칼리 금속의 성질 — 칼로 잘릴 만큼 무르고, 물과 반응하여 수소 기체가 발생한다." loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 63쪽</span>그림 Ⅱ-17 알칼리 금속의 성질 — 칼로 잘릴 만큼 무르고, 물과 반응하여 수소 기체가 발생한다.</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="am-svg" viewBox="0 0 320 240" aria-label="알칼리 금속과 물의 반응"></svg></div>
       <div class="panel">
@@ -147,6 +155,7 @@
   <section class="card" data-part="sim concept">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>18족 원소처럼 안정해지기 — 이온 결합과 공유 결합</div>
     <div class="card-hint">18족 원소(헬륨, 네온, 아르곤)는 가장 바깥 전자 껍질에 전자가 2개 또는 8개 채워진 안정한 전자 배치라 원자 상태로 존재해요. 다른 원소들은 화학 결합으로 18족 원소와 같은 전자 배치를 이뤄요. 결합을 골라 [결합하기]를 눌러 보세요.</div>
+    <div class="fig-row"><figure class="fig mid"><img src="img/jugiseong-gyeolhap-p66-noble.jpg" alt="그림 Ⅱ-20 18족 원소의 전자 배치와 이용" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 66쪽</span>그림 Ⅱ-20 18족 원소의 전자 배치와 이용</figcaption></figure><figure class="fig mid"><img src="img/jugiseong-gyeolhap-p67-ionic.jpg" alt="그림 Ⅱ-21 염화 나트륨의 이온 결합 모형" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 67쪽</span>그림 Ⅱ-21 염화 나트륨의 이온 결합 모형</figcaption></figure></div>
     <div class="seg" id="bd-pick" style="margin-bottom:8px"><button type="button" class="on" data-b="NaCl">나트륨 + 염소</button><button type="button" data-b="H2O">수소 + 산소 + 수소</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="bd-svg" viewBox="0 0 460 220" aria-label="화학 결합 모형"></svg></div>

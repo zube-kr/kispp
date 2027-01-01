@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
   .aa-pal{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
   .aa-pal button{ font-family:inherit; font-size:12px; font-weight:800; border:none; border-radius:999px; padding:6px 10px; cursor:pointer; color:#fff; }
   .dna-grid{ display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
@@ -31,6 +37,7 @@
   <!-- 1. 개념: 기본 단위체 -->
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">개념</span>지각과 생명체 구성 물질의 기본 단위체</div>
+    <figure class="fig"><img src="img/jigak-saengmyeong-gyuchik-p73-units.jpg" alt="그림 Ⅱ-27 지각과 생명체를 구성하는 물질의 기본 단위체" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 73쪽</span>그림 Ⅱ-27 지각과 생명체를 구성하는 물질의 기본 단위체</figcaption></figure>
     <p class="read-text">산에 오르면 볼 수 있는 암석과 다람쥐는 구성 원소의 종류와 비율이 다르지만, 모두 일정한 구조의 <b>기본 단위체</b>(크고 복잡한 물질을 만들 때 기본 단위가 되는 물질)가 결합해 만들어졌어요. 기본 단위체의 배열 방식에 따라 다양한 종류의 물질이 만들어져요.</p>
     <div class="q" data-why="규산염 광물의 기본 단위체는 규산염 사면체, 단백질은 아미노산, 핵산은 뉴클레오타이드예요.">
       <table class="t">
@@ -47,6 +54,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>규산염 사면체의 결합 구조</div>
     <div class="card-hint">규산염 사면체는 규소 1개를 중심으로 산소 4개가 공유 결합한 구조예요(위에서 본 모습: 삼각형의 세 꼭짓점과 가운데 위쪽에 산소). 이웃한 사면체와 <b>산소를 공유</b>하는 개수에 따라 결합 구조가 달라져요. 주황색 산소가 공유된 산소예요.</div>
+    <figure class="fig mid"><img src="img/jigak-saengmyeong-gyuchik-p75-silicate.jpg" alt="그림 Ⅱ-29 주요 규산염 광물의 결합 구조 — 독립형, 단사슬, 복사슬, 판상, 망상 구조" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 75쪽</span>그림 Ⅱ-29 주요 규산염 광물의 결합 구조 — 독립형, 단사슬, 복사슬, 판상, 망상 구조</figcaption></figure>
     <div class="seg" id="si-pick" style="margin-bottom:8px"></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="si-svg" viewBox="0 0 460 260" aria-label="규산염 사면체 결합 구조"></svg></div>
@@ -78,6 +86,7 @@
   <section class="card" data-part="sim">
     <div class="card-title"><span class="badge sim">시뮬레이션</span>아미노산을 이어 단백질 만들기</div>
     <div class="card-hint">아미노산을 눌러 사슬에 이어 붙이세요. 아미노산 2개가 결합할 때마다 <b>물 분자 1개</b>가 빠져나가며 <b>펩타이드 결합</b>이 생겨요. [접기]를 누르면 아미노산 서열에 따라 폴리펩타이드가 접혀 입체 구조가 돼요. 순서만 바꿔서 다시 접어 보세요!</div>
+    <figure class="fig mid"><img src="img/jigak-saengmyeong-gyuchik-p76-protein.jpg" alt="그림 Ⅱ-31 단백질의 형성 — 아미노산이 펩타이드결합으로 연결되어 폴리펩타이드가 되고, 고유의 입체 구조를 이룬다." loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 76쪽</span>그림 Ⅱ-31 단백질의 형성 — 아미노산이 펩타이드결합으로 연결되어 폴리펩타이드가 되고, 고유의 입체 구조를 이룬다.</figcaption></figure>
     <div class="aa-pal" id="aa-pal"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button type="button" class="btn main small" id="aa-fold">🧬 접기</button><button type="button" class="btn ghost small" id="aa-shuffle">🔀 순서 섞기</button><button type="button" class="btn ghost small" id="aa-clear">비우기</button></div>
     <div class="sim-wrap">
@@ -103,6 +112,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구</span>DNA의 구조적 특징과 규칙성 탐구 — DNA 모형 만들기</div>
     <div class="card-hint">문제 인식: 뉴클레오타이드가 연결되어 만들어진 DNA는 어떤 구조이며, 어떤 규칙성이 있을까?<br>위 가닥의 염기와 짝이 맞도록 아래 가닥의 칸을 눌러 염기를 바꾸세요(A→T→G→C 순으로 바뀌어요). 아데닌(A)은 타이민(T)과, 구아닌(G)은 사이토신(C)과 <b>상보적으로 결합</b>해요.</div>
+    <figure class="fig mid"><img src="img/jigak-saengmyeong-gyuchik-p77-dna.jpg" alt="그림 Ⅱ-32 DNA와 RNA의 구조" loading="lazy"><figcaption><span class="tb">비상교육 통합과학1 교과서 77쪽</span>그림 Ⅱ-32 DNA와 RNA의 구조</figcaption></figure>
     <div class="dna-grid" id="dna-top"></div>
     <div style="text-align:center;font-size:12px;color:var(--ink-soft);margin:4px 0">┃ 염기 사이의 결합 ┃</div>
     <div class="dna-grid" id="dna-bot"></div>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="../../js/config.js"></script>
+<script src="../../js/part-view.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중2 Ⅷ 우주탐사 — 우주탐사의 의의와 영향</title>
+<link rel="stylesheet" href="../../js/ws-kit.css">
+<link rel="stylesheet" href="../g1-3/livebook.css">
+<link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+.sim-cv{display:block;width:100%;border-radius:14px;background:#0f1b24;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:13.5px}
+.sim-ctl input[type=range]{flex:1;min-width:160px}
+.sim-note{font-size:12.5px;color:#5e7375;margin:4px 0 0}
+.mini-t td,.mini-t th{font-size:13.5px}
+</style>
+</head>
+<body data-submit="full">
+<div class="wrap">
+  <a class="kispp-back" href="../../index.html#/g2/8">← KISPP 과학실 · 중학교 2학년 Ⅷ. 별과 우주</a>
+
+  <div class="lb-hero" style="background:linear-gradient(135deg,#141a3a,#3a1f4f)">
+    <div class="in">
+      <span class="chip">Ⅷ. 별과 우주 · [9과15-04] · 탐구 활동</span>
+      <h1>우주탐사<br><span>계획 세우기</span></h1>
+      <p>오늘 아침 일기 예보와 내비게이션도 우주탐사 덕분이라면 믿을 수 있을까? 지금까지의 우주탐사 성과와 우리 생활에 미친 영향을 조사하고, 우리 모둠만의 우주탐사 계획을 세워 보자.</p>
+      <div class="goal">🎯 우주탐사의 의의와 인류에게 미치는 영향을 조사하여 과학의 유용성을 인식할 수 있다.</div>
+    </div>
+  </div>
+
+  <section class="card" data-part="concept">
+    <div class="card-title"><span class="badge concept">개념</span>우주탐사의 방법과 주요 성과</div>
+    <div class="book"><p>우주탐사는 우주 망원경, 인공위성, 탐사선, 유인 우주선 등을 이용해 지구 밖의 우주를 조사하는 활동이다. 1957년 최초의 인공위성 스푸트니크 1호가 발사된 뒤 우주탐사는 빠르게 발전하였다.</p></div>
+    <table class="data-t mini-t" style="margin-top:6px">
+      <tr><th>때</th><th style="text-align:left">탐사</th><th style="text-align:left">성과</th></tr>
+      <tr><td>1969</td><td style="text-align:left">아폴로 11호</td><td style="text-align:left">사람이 처음으로 달에 착륙해 암석 표본을 가져옴</td></tr>
+      <tr><td>1977</td><td style="text-align:left">보이저 1호·2호 발사</td><td style="text-align:left">목성·토성 등을 가까이 관측, 보이저 1호는 2012년 태양권을 벗어남</td></tr>
+      <tr><td>1990</td><td style="text-align:left">허블 우주 망원경</td><td style="text-align:left">대기의 방해 없이 먼 은하와 성운을 선명하게 관측</td></tr>
+      <tr><td>2021</td><td style="text-align:left">화성 탐사 로버 퍼서비어런스 착륙</td><td style="text-align:left">화성 암석 표본 수집, 과거 물의 흔적 조사</td></tr>
+      <tr><td>2021</td><td style="text-align:left">제임스 웹 우주 망원경 발사</td><td style="text-align:left">적외선으로 아주 먼 초기 은하 관측</td></tr>
+      <tr><td>2022</td><td style="text-align:left">우리나라 달 궤도선 다누리 발사</td><td style="text-align:left">달 궤도를 돌며 달 표면 촬영과 관측</td></tr>
+    </table>
+    <div class="q" data-why="아폴로 11호 — 유인 탐사, 허블 — 우주 망원경, 퍼서비어런스·다누리 — 탐사선, 기상·통신·위치 정보 — 인공위성">
+      <div class="q-text"><span class="q-num">1</span>각 탐사에 쓰인 방법을 골라 보자.</div>
+      <table class="data-t mini-t" style="margin-top:6px">
+      <tr><td style="text-align:left">아폴로 11호</td><td><span class="choice-group" data-key="m1" data-answer="유인 탐사"><button type="button" class="choice-btn" data-value="인공위성">인공위성</button><button type="button" class="choice-btn" data-value="우주 망원경">우주 망원경</button><button type="button" class="choice-btn" data-value="탐사선(궤도선·로버)">탐사선(궤도선·로버)</button><button type="button" class="choice-btn" data-value="유인 탐사">유인 탐사</button></span></td></tr>
+      <tr><td style="text-align:left">허블</td><td><span class="choice-group" data-key="m2" data-answer="우주 망원경"><button type="button" class="choice-btn" data-value="인공위성">인공위성</button><button type="button" class="choice-btn" data-value="우주 망원경">우주 망원경</button><button type="button" class="choice-btn" data-value="탐사선(궤도선·로버)">탐사선(궤도선·로버)</button><button type="button" class="choice-btn" data-value="유인 탐사">유인 탐사</button></span></td></tr>
+      <tr><td style="text-align:left">퍼서비어런스</td><td><span class="choice-group" data-key="m3" data-answer="탐사선(궤도선·로버)"><button type="button" class="choice-btn" data-value="인공위성">인공위성</button><button type="button" class="choice-btn" data-value="우주 망원경">우주 망원경</button><button type="button" class="choice-btn" data-value="탐사선(궤도선·로버)">탐사선(궤도선·로버)</button><button type="button" class="choice-btn" data-value="유인 탐사">유인 탐사</button></span></td></tr>
+      <tr><td style="text-align:left">일기 예보용 구름 사진</td><td><span class="choice-group" data-key="m4" data-answer="인공위성"><button type="button" class="choice-btn" data-value="인공위성">인공위성</button><button type="button" class="choice-btn" data-value="우주 망원경">우주 망원경</button><button type="button" class="choice-btn" data-value="탐사선(궤도선·로버)">탐사선(궤도선·로버)</button><button type="button" class="choice-btn" data-value="유인 탐사">유인 탐사</button></span></td></tr></table>
+    </div>
+    <div class="q" data-why="지구 대기는 빛을 흡수하거나 흔들어 관측을 방해해요. 우주 망원경은 대기 밖에 있어 더 선명하게 관측할 수 있어요.">
+      <div class="q-text"><span class="q-num">2</span>우주 망원경이 지상 망원경보다 선명하게 관측할 수 있는 까닭은 <span class="choice-group" data-key="m5" data-answer="대기의 방해가 없어서"><button type="button" class="choice-btn" data-value="천체와 가까워서">천체와 가까워서</button><button type="button" class="choice-btn" data-value="대기의 방해가 없어서">대기의 방해가 없어서</button><button type="button" class="choice-btn" data-value="렌즈가 더 커서">렌즈가 더 커서</button></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-part="concept">
+    <div class="card-title"><span class="badge concept">영향</span>우주탐사가 우리 생활에 미치는 영향</div>
+    <div class="book"><p>우주탐사는 우주와 지구를 더 깊이 이해하게 해 줄 뿐 아니라, 탐사를 위해 개발한 기술이 생활 곳곳에 쓰인다. 인공위성은 일기 예보, 위성 방송과 통신, 위치 정보(GPS) 서비스에 쓰이고, 우주선 좌석을 위해 연구된 메모리폼은 베개와 매트리스에 쓰인다. 한편 수명이 다한 인공위성과 로켓 조각 같은 <span class="key">우주 쓰레기</span>가 늘어나 다른 인공위성과 부딪칠 위험도 커지고 있다.</p></div>
+    <div class="q" data-why="일기 예보, 위치 정보, 위성 방송은 인공위성 덕분이에요. 우주 쓰레기는 우주탐사가 남긴 문제예요.">
+      <div class="q-text"><span class="q-num">3</span>우주탐사 기술이 생활에 쓰이는 예를 모두 고르면 <span class="multi-group" data-key="life" data-answer="a,b,c"><button type="button" class="multi-btn" data-value="a">일기 예보</button><button type="button" class="multi-btn" data-value="b">내비게이션의 위치 정보</button><button type="button" class="multi-btn" data-value="c">위성 방송</button><button type="button" class="multi-btn" data-value="d">수력 발전</button></span></div>
+      <div class="q-text" style="margin-top:6px">우주탐사가 늘어나며 생긴 문제로, 다른 인공위성과 부딪칠 위험을 키우는 것은 ( <input class="blank w-s" data-key="junk" data-answer="우주 쓰레기" style="width:90px"> )이다.</div>
+    </div>
+  </section>
+
+  <section class="card" data-part="lab">
+    <div class="card-title"><span class="badge lab">탐구 활동</span>우주탐사 계획 세우기</div>
+    <div class="card-hint">모둠이 탐사할 천체와 방법을 고르면 아래에 미션 카드가 만들어져요. 앞에서 배운 성과를 참고해 탐구 질문과 기대 효과를 채워 보자.</div>
+    <div class="q"><div class="q-text"><span class="q-num">①</span>탐사할 곳 <span class="choice-group" id="tg"><button type="button" class="choice-btn" data-value="달">달</button><button type="button" class="choice-btn" data-value="화성">화성</button><button type="button" class="choice-btn" data-value="소행성">소행성</button><button type="button" class="choice-btn" data-value="목성의 위성 유로파">목성의 위성 유로파</button><button type="button" class="choice-btn" data-value="먼 은하">먼 은하</button></span></div>
+      <div class="q-text" style="margin-top:6px"><span class="q-num">②</span>탐사 방법 <span class="choice-group" id="md"><button type="button" class="choice-btn" data-value="우주 망원경">우주 망원경</button><button type="button" class="choice-btn" data-value="궤도선">궤도선</button><button type="button" class="choice-btn" data-value="착륙선·로버">착륙선·로버</button><button type="button" class="choice-btn" data-value="유인 탐사">유인 탐사</button></span></div>
+      <div class="q-text" style="margin-top:6px"><span class="q-num">③</span>꼭 고려할 점(있는 대로) <span class="multi-group" id="cs"><button type="button" class="multi-btn" data-value="거리와 이동 시간">거리와 이동 시간</button><button type="button" class="multi-btn" data-value="통신 지연">통신 지연</button><button type="button" class="multi-btn" data-value="비용">비용</button><button type="button" class="multi-btn" data-value="우주인 안전">우주인 안전</button><button type="button" class="multi-btn" data-value="우주 쓰레기">우주 쓰레기</button><button type="button" class="multi-btn" data-value="국제 협력">국제 협력</button></span></div>
+    </div>
+    <div class="q"><div class="q-text"><span class="q-num">④</span>탐구 질문: 이 탐사로 알고 싶은 것</div><textarea class="free" data-key="plan_q" rows="2" data-keywords="알고 싶은,조사/관측" placeholder="예: 화성에 과거에 물이 흘렀다는 증거가 있을까?"></textarea></div>
+    <div class="q"><div class="q-text"><span class="q-num">⑤</span>방법을 고른 까닭과 기대 효과(과학적 의의 + 생활에 미칠 영향)</div><textarea class="free" data-key="plan_w" rows="3" data-keywords="까닭/왜냐하면,의의,생활/영향" placeholder="이 방법을 고른 까닭은 ~. 이 탐사로 ~를 알 수 있고, ~에 도움이 된다."></textarea></div>
+    <div id="card" style="margin-top:10px;border:2px dashed #0e7c80;border-radius:14px;padding:12px 14px;background:#f4fbfb;font-size:14px;line-height:1.8"></div>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">동료 평가 · 성찰</span>다른 모둠 계획 살펴보기</div>
+    <div class="q"><div class="q-text"><span class="q-num">6</span>다른 모둠 계획에서 좋은 점 한 가지와 더 고려할 점 한 가지를 써 보자.</div><textarea class="free" data-key="peer" rows="2" data-keywords="좋은 점,고려" placeholder="좋은 점: ~ / 더 고려할 점: ~"></textarea></div>
+    <div class="q"><div class="q-text"><span class="q-num">7</span><b>가치</b> 많은 비용이 드는데도 우주탐사를 계속해야 할까? 오늘 조사한 성과와 영향을 근거로 내 생각을 써 보자.</div><textarea class="free" data-key="val" rows="3" data-keywords="성과/의의,생활/기술,비용" placeholder="나는 ~라고 생각한다. 왜냐하면 ~"></textarea></div>
+    <table class="data-t" style="margin-top:10px"><tr><th style="text-align:left">평가 기준</th><th>스스로 평가</th></tr><tr><td style="text-align:left"><b>과정·기능</b> 우주탐사 성과를 조사해 근거 있는 탐사 계획을 세웠는가?</td><td><span class="choice-group" id="self1"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr><tr><td style="text-align:left"><b>가치·태도</b> 우주탐사가 인류에게 주는 유용성과 문제를 함께 생각했는가?</td><td><span class="choice-group" id="self2"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr></table>
+  </section>
+
+  <section class="card" data-part="submit">
+    <div class="card-title"><span class="badge">제출</span>학생 정보 · 제출하기</div>
+    <div class="card-hint">모든 활동을 마친 뒤 제출하면 전체가 한 번에 채점되고 피드백이 나타나요. 답안은 선생님 스프레드시트(중2 탭)에 기록돼요.</div>
+    <div class="ws-student">
+      <input id="ws-grade" placeholder="학년" inputmode="numeric" value="2">
+      <input id="ws-class" placeholder="반" inputmode="numeric">
+      <input id="ws-number" placeholder="번호" inputmode="numeric">
+      <input class="name" id="ws-name" placeholder="이름">
+    </div>
+    <div class="check-row" style="border-top:none;padding-top:0;margin-top:0">
+      <button class="btn primary" id="ws-submit">제출하고 채점받기</button>
+      <button class="btn ghost" id="ws-reset">처음부터 다시 풀기</button>
+      <span class="score" id="ws-result"></span>
+    </div>
+    <div class="ws-status" id="ws-status"></div>
+    <div class="summary" id="ws-summary"></div>
+  </section>
+
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 중학교 과학 2 Ⅷ. 별과 우주 · 우주탐사 [9과15-04] · 탐구 활동 '우주탐사 계획 세우기'(2022 개정 교육과정) · 교과서 그림 없이 만든 워크시트</footer>
+</div>
+
+<script src="../g1-3/livebook.js"></script>
+<script src="../../js/ws-kit.js"></script>
+<script src="../../data/inquiry-g2.js"></script>
+<script src="../../js/inquiry-kit.js"></script>
+<script>
+WS.worksheet = "중2 Ⅷ 우주탐사 우주탐사의 의의와 영향";
+const $ = id => document.getElementById(id);
+const picked = id => () => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+document.querySelectorAll(".choice-group[id^=self]").forEach(g => WS.custom(g.id, { el: g, value: picked(g.id) }));
+
+const pk = id => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pks = id => [...$(id).querySelectorAll(".picked")].map(b => b.dataset.value);
+function card() { const t = pk("tg") || "(탐사할 곳)", m = pk("md") || "(방법)", cs = pks("cs"), q = document.querySelector("[data-key=plan_q]").value.trim();
+  $("card").innerHTML = "🚀 <b>우리 모둠 미션 카드</b><br>목표: <b>" + t + "</b> · 방법: <b>" + m + "</b><br>고려할 점: " + (cs.length ? cs.join(", ") : "(아직 고르지 않음)") + "<br>탐구 질문: " + (q ? q.replace(/[<>&]/g, "") : "(④에 적어 보자)"); }
+document.addEventListener("click", e => { if (e.target.closest("#tg,#md,#cs")) setTimeout(card, 0); });
+document.querySelector("[data-key=plan_q]").addEventListener("input", card); card();
+WS.custom("plan_target", { el: $("tg"), value: () => pk("tg") });
+WS.custom("plan_method", { el: $("md"), value: () => pk("md") });
+WS.custom("plan_consider", { el: $("cs"), value: () => pks("cs").join(",") });
+
+</script>
+</body>
+</html>

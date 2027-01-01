@@ -52,7 +52,7 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
 <header><div class="in">
   <a href="./">← KISPP 과학실</a>
   <h1>학습 레벨과 피드백</h1>
-  <div class="bar"><select class="s" id="grade" aria-label="학년"><option>중1</option><option selected>중2</option></select><select class="s" id="unit" aria-label="단원"></select><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
+  <div class="bar"><select class="s" id="grade" aria-label="학년"><option>중1</option><option selected>중2</option><option>중3</option></select><select class="s" id="unit" aria-label="단원"></select><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
 </div></header>
 <main class="in" id="main"></main>
 <div id="sheet"></div>
@@ -60,8 +60,8 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
 (function () {
   var A = window.KISPP_ASSESS, K = window.KISPP_ASSESS_KEY, L = window.KISPP_LEVEL, esc = L.esc, NAMES = L.NAMES;
   var UNITS = window.KISPP_ASSESS_UNITS, UNIT = "g2-7", ALL = Object.keys(A), SL = [], URLS = (window.KISPP_CONFIG || {}).SUBMIT_URLS || {}, GR = "중2", URL_ = URLS[GR] || "";
-  // 판정할 문항이 있는 학년은 중2뿐. 중1은 명단과 확인번호만 준비함
-  var FILES = { "중1": "code-g1.gs", "중2": "code-g2.gs" }, hasItems = function () { return GR === "중2"; };
+  // 판정할 문항이 있는 학년은 중2뿐. 중1과 중3은 명단과 확인번호만 준비함
+  var FILES = { "중1": "code-g1.gs", "중2": "code-g2.gs", "중3": "code-g3.gs" }, hasItems = function () { return GR === "중2"; };
   var $ = function (id) { return document.getElementById(id); };
   var D = null, KEY = "", DEMO = false, VIEW = "map", CUR = "", STU = "", draft = {};
   try { $("key").value = sessionStorage.getItem("kispp-tkey") || ""; } catch (e) {}

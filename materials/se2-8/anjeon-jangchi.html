@@ -8,6 +8,14 @@
 <title>과학탐구실험2 Ⅰ-8 — 안전사고 예방 장치 고안</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1</span>운동 관련 안전사고를 예방하는 구조물 탐구하기</div>
     <div class="card-hint">사각 모형 안에 빨대로 보강재를 넣은 구조물을 지지대로 고정하고, 바닥에서 30 cm 높이에 매단 추의 끈을 잘라 떨어뜨려요. 느린 영상으로 부서지는 과정을 보고, 사각 보드가 벌어진 정도와 분리된 빨대 수로 부서진 정도를 비교하세요. ⚠️ 가위를 사용할 때 손을 다치지 않게 해요. (모의 실험)</div>
+    <figure class="fig mid"><img src="img/anjeon-jangchi-p41-drop.jpg" alt="구조물 모형에 추를 떨어뜨려 부서진 정도 확인하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 41쪽</span>구조물 모형에 추를 떨어뜨려 부서진 정도 확인하기</figcaption></figure>
     <div class="seg" id="st-pick" style="margin-bottom:8px"><button type="button" data-v="none" class="on">보강재 없음</button><button type="button" data-v="bar">가로 막대</button><button type="button" data-v="arch">곡선(아치)</button><button type="button" data-v="tri">삼각형</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="st-svg" viewBox="0 0 400 240" aria-label="구조물 낙하 실험"></svg></div>
@@ -57,6 +66,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동 2</span>운동 관련 안전사고를 예방하는 장치 고안하기</div>
     <div class="card-hint">예시: <b>발목 부상</b> — 신발 바닥에 공기층이나 탄성이 큰 구조물을 넣으면 발과 바닥의 충돌 시간이 길어져 발목에 작용하는 힘이 줄어요.</div>
+    <figure class="fig mid"><img src="img/anjeon-jangchi-p40-gear.jpg" alt="운동 관련 안전장치 — 헬멧, 보호대, 안전 밧줄, 안전 스위치" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 40쪽</span>운동 관련 안전장치 — 헬멧, 보호대, 안전 밧줄, 안전 스위치</figcaption></figure>
     <div class="q" data-why="장갑 속 푹신한 충전재는 빠르게 날아오는 공과의 충돌 시간을 길게 해 손을 보호하고, 안전모 속 다공성 흡수층은 충돌 시간을 길게 해 머리를 보호해요. 경기장 벽의 보호 패드도 같은 원리예요. 모두 충격량이 같을 때 충돌 시간을 늘려 힘을 줄여요.">
       <div class="q-text"><span class="q-num">1</span>안전사고와 예방 방법을 연결하시오.</div>
       <table class="t" id="pv-table" style="margin-top:6px"></table>

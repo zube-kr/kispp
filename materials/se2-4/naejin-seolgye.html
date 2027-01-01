@@ -8,6 +8,14 @@
 <title>과학탐구실험2 Ⅰ-4 — 내진 설계의 원리</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">활동 1</span>내진 설계가 적용된 건축물 조사하기</div>
     <div class="card-hint">내진 설계 기술은 지진의 피해를 어떤 방식으로 줄이는지에 따라 <b>면진 기술</b>(건축물과 지반 사이를 분리해 흔들림 전달을 최소화), <b>제진 기술</b>(흔들림을 억제하는 장치 설치), <b>내진 기술</b>(충격에 파손되지 않도록 튼튼하게 건설)로 나눠요.</div>
+    <figure class="fig mid"><img src="img/naejin-seolgye-p26-buildings.jpg" alt="내진 설계가 적용된 건축물 — 일본 도쿄 국제 포럼, 타이완 타이베이 101, 서울 롯데월드타워" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 26쪽</span>내진 설계가 적용된 건축물 — 일본 도쿄 국제 포럼, 타이완 타이베이 101, 서울 롯데월드타워</figcaption></figure>
     <div class="q" data-why="땅과 건물 사이의 고무 받침·댐퍼는 지반의 흔들림이 건물에 전달되는 것을 줄이는 면진 기술, 건물 꼭대기에 매단 큰 진자(동조 질량 감쇠기)는 흔들림을 억제하는 제진 기술, 층마다 중심부와 외벽을 대각선으로 잇는 구조물이나 굵은 기둥·내력벽은 건물을 튼튼하게 하는 내진 기술이에요.">
       <div class="q-text"><span class="q-num">1</span>각 사례에 적용된 내진 설계 기술을 고르시오.</div>
       <table class="t" id="tech-table" style="margin-top:6px"></table>
@@ -34,6 +43,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 2</span>제진 기술의 원리 알아보기 — 진동대 실험</div>
     <div class="card-hint">주름 빨대 사각형 4개로 만든 구조물을 진동 모터가 달린 받침대에 세웠어요. 기술을 켜고 끄며 [진동 시작]을 눌러 꼭대기의 흔들림을 비교하세요. 진동 모터의 빠르기도 바꿔 볼 수 있어요. (모의 모형)</div>
+    <figure class="fig mid"><img src="img/naejin-seolgye-p28-tmd.jpg" alt="추 매달기 구조물로 제진 기술 확인하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 28쪽</span>추 매달기 구조물로 제진 기술 확인하기</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="eq-svg" viewBox="0 0 400 260" aria-label="진동대 위 구조물"></svg></div>
       <div class="panel">

@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#cm-city button{font-size:12px}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1</span>한반도와 전 지구의 기온 변화 경향성 파악하기</div>
     <div class="card-hint">기상청 기상자료개방포털의 '기후 통계 분석 → 기온 분석'에서 1912년부터 현재까지 6개 지역의 연평균 기온을 모은다고 생각해 보세요. 아래 그래프는 실제 경향을 본뜬 <b>모의 자료</b>예요. 지역을 골라 보고, 6개 지역 평균과 추세선을 확인하세요. 일부 지역은 1950~1953년(6·25 전쟁 시기) 자료가 없어요.</div>
+    <figure class="fig mid"><img src="img/gihu-bigdata-p61-global.jpg" alt="전 지구 평균 기온의 추이 (출처: 미국해양대기청)" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 61쪽</span>전 지구 평균 기온의 추이 (출처: 미국해양대기청)</figcaption></figure>
     <div class="seg" id="cm-city" style="margin-bottom:6px"></div>
     <div class="seg" id="cm-gap" style="margin-bottom:8px"><button type="button" data-v="drop" class="on">자료가 없는 연도 삭제</button><button type="button" data-v="keep">있는 지역만으로 평균</button></div>
     <div class="stage"><svg id="cm-svg" viewBox="0 0 400 230" aria-label="연평균 기온 그래프"></svg></div>

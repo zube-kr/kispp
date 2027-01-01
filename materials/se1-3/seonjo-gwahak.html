@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#jg-table td,#jg-table th{font-size:11.5px;padding:4px 3px}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">탐구 문제</span>우리 선조들의 과학 기술</div>
     <div class="card-hint">측우기 이전에는 흙에 막대를 꽂아 빗물이 얼마나 스며들었는지 확인했어요. 측우기는 둥근 금속 통에 담긴 빗물을 재서 비의 양을 더 정확히 알게 해 주었고, 과거 기록과 비교해 앞으로의 강수 상황에 대비할 수 있게 했어요.</div>
+    <div class="fig-row"><figure class="fig small"><img src="img/seonjo-gwahak-p28-rain.jpg" alt="측우기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 28쪽</span>측우기</figcaption></figure><figure class="fig"><img src="img/seonjo-gwahak-p28-tools.jpg" alt="앙부일구, 혼천의, 신기전 — 우리 선조들의 과학 기술" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 28쪽</span>앙부일구, 혼천의, 신기전 — 우리 선조들의 과학 기술</figcaption></figure></div>
     <div class="q" data-why="측우기는 강수량을 측정하고, 혼천의는 하늘(천체)의 변화를 관측하며, 앙부일구는 해시계로 그림자를 이용해 시각과 절기를 알려 농사 시기를 파악하게 했어요. 자격루는 물시계로 스스로 종을 쳐 시각을 알렸고, 신기전은 로켓 화기로 영토를 지키는 데 쓰였어요.">
       <div class="q-text"><span class="q-num">1</span>과학 기술 사례와 쓰임을 연결하시오.</div>
       <table class="t" id="tc-table" style="margin-top:6px"></table>
@@ -53,6 +62,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 2</span>자격루의 원리 알아보기</div>
     <div class="card-hint">자격루의 <b>파수호</b>는 물을 흘려보내는 항아리, <b>수수호</b>는 떨어지는 물을 받는 항아리예요. 수수호에 물이 차면 잣대가 올라가 구슬을 건드려 인형이 종을 쳐요. 가상 장치에서 컵 ㉮~㉰는 파수호, 눈금실린더는 수수호에 해당해요. 컵 ㉰의 <b>수위 조절 구멍</b>을 막은 채(과정 1~5)와 연 채(과정 6~9)로 각각 실험해, 눈금실린더에 물이 10 mL씩 채워질 때마다 걸린 시간을 비교하세요.</div>
+    <figure class="fig mid"><img src="img/seonjo-gwahak-p30-setup.jpg" alt="컵과 빨대로 만드는 간이 자격루 장치" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 30쪽</span>컵과 빨대로 만드는 간이 자격루 장치</figcaption></figure>
     <div class="seg" id="jg-mode" style="margin-bottom:8px"><button type="button" data-v="off" class="on">수위 조절 구멍 막음</button><button type="button" data-v="on">수위 조절 구멍 엶</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="jg-svg" viewBox="0 0 400 260" aria-label="자격루 모형"></svg></div>

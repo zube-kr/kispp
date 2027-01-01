@@ -8,6 +8,14 @@
 <title>과학탐구실험2 Ⅰ-6 — 외래종과 생물다양성</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1</span>스마트 기기를 이용하여 주변의 다양한 생물 조사하기</div>
     <div class="card-hint">지도의 장소를 눌러 이동하면 그곳에서 발견한 생물이 도감에 추가돼요. 스마트 기기로 사진을 찍어 포털·앱에서 이름과 원산지를 찾았다고 생각해 보세요. ⚠️ 식물을 함부로 꺾거나 동물에게 해를 끼치지 않아요.</div>
+    <figure class="fig mid"><img src="img/oeraejong-p32-survey.jpg" alt="스마트 기기로 주변 생물 조사하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 32쪽</span>스마트 기기로 주변 생물 조사하기</figcaption></figure>
     <div class="sim-wrap">
       <div class="stage"><svg id="mp-svg" viewBox="0 0 400 230" aria-label="조사 지도"></svg></div>
       <div class="panel"><div class="readout" id="mp-read">장소를 눌러 생물을 찾아보세요.</div></div>
@@ -61,6 +70,7 @@
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">활동 2</span>외래종이 생물다양성에 미치는 영향 논증하기</div>
     <div class="card-hint">한국 외래생물 정보시스템에서 외래생물의 뜻, 유입 경로, 관리 방법을 조사해요. 외래종은 사람들의 필요(식용, 양식, 관상, 사료 등)에 따라 도입되기도 하고, 국제 교류 과정에서 화물이나 선박에 섞여 의도하지 않게 들어오기도 해요.</div>
+    <figure class="fig mid"><img src="img/oeraejong-p34-alien.jpg" alt="우리나라에 서식하는 외래종 — 뉴트리아, 블루길, 서양민들레" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험2 교과서 34쪽</span>우리나라에 서식하는 외래종 — 뉴트리아, 블루길, 서양민들레</figcaption></figure>
     <div class="q" data-why="뉴트리아는 1985년 모피와 식용으로 수입되었지만 사육 포기와 관리 미흡으로 자연에 퍼져 우포늪의 수생식물과 희귀식물, 주변 농작물에 피해를 줘요. 블루길은 토종 어류의 알과 치어를 먹어 개체수를 줄여요. 서양민들레는 1920년 무렵부터 기록이 있으며 우리나라에 토착화한 귀화식물로 생태계의 주요 구성원이 되었어요.">
       <div class="q-text"><span class="q-num">1</span>외래종과 우리나라 생태계에 미친 영향을 연결하시오.</div>
       <table class="t" id="cs-table" style="margin-top:6px"></table>

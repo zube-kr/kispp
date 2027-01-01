@@ -8,6 +8,14 @@
 <title>과학탐구실험1 Ⅱ-3 — 뉴턴의 프리즘 실험</title>
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -23,6 +31,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">탐구 문제</span>데카르트의 생각과 뉴턴의 가설</div>
     <div class="card-hint">무지개는 태양 빛이 공기 중의 물방울을 통과할 때 굴절과 반사가 일어나 빛이 퍼져서 나타나요. 뉴턴은 프리즘을 통과한 빛 중 특정 색의 빛만 골라 다시 프리즘에 통과시키는 실험을 생각해 냈어요.</div>
+    <figure class="fig mid"><img src="img/newton-prism-p56-newton.jpg" alt="프리즘 실험을 하는 뉴턴" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 56쪽</span>프리즘 실험을 하는 뉴턴</figcaption></figure>
     <div class="q" data-why="데카르트의 생각이 맞다면(프리즘이 빛을 물들인다면) 첫 번째 프리즘을 통과한 특정 색의 빛이 두 번째 프리즘을 통과할 때 또 다른 색으로 변해야 해요. 뉴턴은 같은 색이 나타날 것이라는 가설을 세웠어요.">
       <div class="q-text"><span class="q-num">1</span>데카르트의 생각이 옳다면 빨간색 빛을 두 번째 프리즘에 통과시킬 때 <span class="choice-group" data-key="hy_des" data-answer="변한다"><button type="button" class="choice-btn" data-value="변한다">또 다른 색으로 변해야</button><button type="button" class="choice-btn" data-value="같다">빨간색 그대로여야</button></span> 한다. 뉴턴은 <span class="choice-group" data-key="hy_new" data-answer="같다"><button type="button" class="choice-btn" data-value="같다">같은 색이 나타날 것</button><button type="button" class="choice-btn" data-value="흰색">다시 흰색이 될 것</button></span>이라는 가설을 세웠다.</div>
       <span class="fb"></span>
@@ -33,6 +42,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1·2</span>프리즘으로 백색광 분해하기 · 뉴턴의 프리즘 실험 따라 하기</div>
     <div class="card-hint">[활동 1] 백열등 손전등 → 슬릿(폭 2 mm 정도) → 프리즘 → 스크린으로 스펙트럼을 관찰해요. [활동 2] 슬릿 B와 프리즘 B를 추가하고, 프리즘 A를 회전시켜 원하는 색의 빛만 슬릿 B를 통과하도록 조절해요. ⚠️ 실제 실험에서 칼로 슬릿을 만들 때는 손을 다치지 않게 조심해요.</div>
+    <div class="fig-row"><figure class="fig"><img src="img/newton-prism-p57-setup1.jpg" alt="활동 1 — 손전등, 슬릿, 프리즘으로 백색광 분해하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 57쪽</span>활동 1 — 손전등, 슬릿, 프리즘으로 백색광 분해하기</figcaption></figure><figure class="fig"><img src="img/newton-prism-p58-setup2.jpg" alt="활동 2 — 뉴턴의 프리즘 실험 따라 하기 (프리즘 A, B)" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 58쪽</span>활동 2 — 뉴턴의 프리즘 실험 따라 하기 (프리즘 A, B)</figcaption></figure></div>
     <div class="seg" id="pr-mode" style="margin-bottom:8px"><button type="button" data-v="1" class="on">활동 1: 프리즘 1개</button><button type="button" data-v="2">활동 2: 프리즘 2개</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="pr-svg" viewBox="0 0 400 230" aria-label="프리즘 실험"></svg></div>
@@ -55,6 +65,7 @@
   <!-- 3. 탐구 정리 -->
   <section class="card" data-part="lab">
     <div class="card-title"><span class="badge lab">탐구 정리</span>백색광에 대한 생각의 변화</div>
+    <figure class="fig mid"><img src="img/newton-prism-p59-cartoon.jpg" alt="데카르트와 뉴턴의 생각 비교" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 59쪽</span>데카르트와 뉴턴의 생각 비교</figcaption></figure>
     <div class="q" data-why="두 번째 프리즘을 통과해도 빛의 색이 바뀌지 않으므로 프리즘은 빛을 변형(물들이지)하지 않고, 빛은 색에 따라 굴절하는 정도가 달라요. 따라서 백색광은 하나의 색을 가진 단색광이 아니라 여러 가지 색의 빛이 혼합된 혼합광이에요.">
       <div class="q-text"><span class="q-num">1</span>뉴턴의 실험 결과, 프리즘은 빛을 <span class="choice-group" data-key="sm_prism" data-answer="변형안함"><button type="button" class="choice-btn" data-value="변형안함">변형하지 않고, 빛의 색에 따라 굴절 정도가 다르다</button><button type="button" class="choice-btn" data-value="물들임">여러 가지 색으로 물들인다</button></span>. 결론적으로 백색광은 <span class="choice-group" data-key="sm_white" data-answer="혼합"><button type="button" class="choice-btn" data-value="단색">하나의 색을 가진 단색광</button><button type="button" class="choice-btn" data-value="혼합">여러 가지 색의 빛이 혼합된 혼합광</button></span>이다.</div>
       <span class="fb"></span>

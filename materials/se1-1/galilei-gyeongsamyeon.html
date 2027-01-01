@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="../../js/ws-kit.css">
 <link rel="stylesheet" href="../../js/inquiry-kit.css">
 <style>#gl-table input.blank{width:52px}#gl-table td,#gl-table th{padding:4px 3px;font-size:12px}</style>
+<style>
+  /* tbfig */ .fig{ margin:12px 0; background:#fff; border:1px solid #e3e8ea; border-radius:14px; padding:8px; }
+  .fig img{ display:block; width:100%; height:auto; border-radius:10px; }
+  .fig figcaption{ font-size:12px; color:#5e7375; margin-top:6px; display:flex; gap:6px; align-items:center; flex-wrap:wrap; line-height:1.5; }
+  .fig figcaption .tb{ background:#0e7c80; color:#fff; border-radius:6px; padding:1px 7px; font-weight:800; font-size:11px; }
+  .fig-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .fig.small{ max-width:360px; } .fig.mid{ max-width:620px; }
+</style>
 </head>
 <body data-submit="full">
 <div class="wrap">
@@ -24,6 +32,7 @@
   <section class="card" data-part="concept">
     <div class="card-title"><span class="badge concept">탐구 문제</span>아리스토텔레스와 갈릴레이, 그리고 달 위의 실험</div>
     <div class="card-hint">아리스토텔레스는 돌멩이가 땅으로 떨어지는 것은 물체가 본래 자신이 속한 장소로 향하는 운동이며, 무거울수록 더 빨리 떨어진다고 설명했어요. 이 설명은 천 년 가까이 진리로 여겨졌지만, 갈릴레이는 물체가 떨어지는 데 걸리는 시간은 질량과 관계없음을 밝혀냈어요. 1971년 달에 착륙한 아폴로 15호의 우주 비행사 데이비드 스콧은 매의 깃털과 망치를 동시에 떨어뜨렸어요.</div>
+    <figure class="fig mid"><img src="img/galilei-gyeongsamyeon-p20-moon.jpg" alt="달 표면에서 망치와 깃털을 떨어뜨리는 실험 (아폴로 15호, 1971)" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 20쪽</span>달 표면에서 망치와 깃털을 떨어뜨리는 실험 (아폴로 15호, 1971)</figcaption></figure>
     <div class="q" data-why="달에는 공기가 거의 없어 공기 저항이 없으므로 깃털과 망치가 동시에 떨어졌어요. 지구에서 깃털이 천천히 떨어지는 것은 질량 때문이 아니라 공기 저항 때문이에요.">
       <div class="q-text"><span class="q-num">1</span>달에서 매의 깃털과 망치를 동시에 떨어뜨리면 <span class="choice-group" data-key="moon_res" data-answer="동시"><button type="button" class="choice-btn" data-value="망치">망치가 먼저</button><button type="button" class="choice-btn" data-value="동시">동시에</button><button type="button" class="choice-btn" data-value="깃털">깃털이 먼저</button></span> 땅에 떨어진다. 지구에서 깃털이 천천히 떨어지는 까닭은 <span class="choice-group" data-key="moon_why" data-answer="공기"><button type="button" class="choice-btn" data-value="공기">공기 저항</button><button type="button" class="choice-btn" data-value="질량">작은 질량</button></span> 때문이다.</div>
       <span class="fb"></span>
@@ -34,6 +43,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 1</span>갈릴레이의 사고 실험 이해하기</div>
     <div class="card-hint"><b>사고 실험</b>은 직접 해 보기 힘든 실험을 이론적 가능성에 바탕을 두고 논리적인 생각만으로 진행하는 가상의 실험이에요. "무거운 물체가 더 빨리 떨어진다"는 가정을 받아들이고, 무거운 물체와 가벼운 물체를 줄로 연결해 떨어뜨리면 어떻게 될지 두 가지로 추론해 보세요.</div>
+    <figure class="fig mid"><img src="img/galilei-gyeongsamyeon-p21-thought.jpg" alt="두 사람의 대화로 재구성한 갈릴레이의 사고 실험" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 21쪽</span>두 사람의 대화로 재구성한 갈릴레이의 사고 실험</figcaption></figure>
     <div class="seg" id="th-pick" style="margin-bottom:8px"><button type="button" data-v="a" class="on">추론 ① 더 무거워진다</button><button type="button" data-v="b">추론 ② 가벼운 것이 방해한다</button></div>
     <div class="sim-wrap">
       <div class="stage"><svg id="th-svg" viewBox="0 0 400 220" aria-label="사고 실험"></svg></div>
@@ -50,6 +60,7 @@
   <section class="card" data-part="lab sim">
     <div class="card-title"><span class="badge lab">활동 2</span>갈릴레이의 경사면을 이용한 물체의 낙하 운동 실험 따라 하기</div>
     <div class="card-hint">1.5 m 나무 막대 2개에 눈금자를 붙인 레일의 한쪽 끝에 높이 약 6 cm의 받침대를 놓아 경사면을 만들었어요. 메트로놈은 0.5초에 1회 소리가 나요. 갈릴레이는 낙하 운동이 너무 빨라 직접 재기 어려워 <b>경사면으로 운동을 느리게</b> 만들어 연구했어요.<br>구슬을 고르고 [▶ 굴리고 촬영]을 누른 뒤, 레일 위의 붙임쪽지를 눌러 위치를 읽어 아래 표에 기록하세요.</div>
+    <figure class="fig mid"><img src="img/galilei-gyeongsamyeon-p22-ramp.jpg" alt="나무 막대 경사면과 스마트 기기로 유리구슬의 운동 촬영하기" loading="lazy"><figcaption><span class="tb">비상교육 과학탐구실험1 교과서 22쪽</span>나무 막대 경사면과 스마트 기기로 유리구슬의 운동 촬영하기</figcaption></figure>
     <div class="seg" id="gl-ball" style="margin-bottom:8px"><button type="button" data-v="glass" class="on">🔵 유리구슬(5 g)</button><button type="button" data-v="steel">⚪ 쇠구슬(16 g)</button></div>
     <div class="stage"><svg id="gl-svg" viewBox="0 0 400 170" aria-label="경사면 레일"></svg></div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0"><button type="button" class="btn main small" id="gl-go">▶ 굴리고 촬영</button><div class="readout" id="gl-read" style="flex:1;min-width:200px">구슬을 굴려 보세요.</div></div>

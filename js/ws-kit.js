@@ -333,6 +333,7 @@
     var reset = document.getElementById("ws-reset");
     if (reset) reset.addEventListener("click", function () {
       if (!confirm("모든 답을 지우고 처음부터 다시 풀까요?")) return;
+      if (window.KISPP_WORK) window.KISPP_WORK.reset();
       location.reload();
     });
   }

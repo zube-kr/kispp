@@ -32,6 +32,13 @@
  *      키는 코드에 적지 말고 반드시 스크립트 속성에만 넣으세요(코드는 저장소에 공개됩니다).
  *   ③ (AI를 켰다면) 위쪽 함수 목록에서 testGemini 를 골라 [실행] → 권한 승인 → 실행 로그에서 ✅ 확인
  *   AI 도우미는 정답을 알려 주지 않고, 생각을 이끄는 질문과 단서(힌트)만 줍니다.
+ *
+ * ▣ 개인 확인 · 학습 레벨(L1~L4) · 피드백 (2027-01 추가, 전기와 자기 단원 시범)
+ *   ① 위 ①과 같이 [배포 관리]에서 '새 버전'으로 올립니다.
+ *   ② kispp.vercel.app/level.html 에서 교사 키로 [불러오기]를 누르면 '명단' 탭이 저절로 생깁니다.
+ *   ③ '명단' 탭에 이름을 적고 다시 [불러오기]를 누르면 확인번호 4자리가 저절로 채워집니다. 학생마다 자기 번호만 알려 주세요.
+ *      - 학생이 늘면 맨 아래에 새 줄을 더하고, 떠나면 재적 칸을 X로 바꿉니다. 다른 학생 이름으로 덮어쓰지 마세요(기록이 섞입니다).
+ *   답과 판정은 '성장기록' 탭에 한 줄씩 쌓이고 지워지지 않아 L2 → L3 같은 변화가 남습니다.
  */
 
 var GRADE = "중2"; // 이 스프레드시트의 학년
@@ -45,6 +52,7 @@ function doPost(e) {
   var act = actionBody_(e);
   if (act && act.action === "ai") return handleAi_(act);
   if (act && act.action === "log") return handleLog_(act);
+  if (act && String(act.action).indexOf("lv") === 0) return handleLv_(act); // 개인 확인·레벨·피드백
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000); // 여러 학생이 동시에 제출해도 줄이 섞이지 않게
@@ -72,7 +80,7 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === "status") return json_({ ok: true, lms: 1, grade: GRADE, ai: !!aiConfig_().key });
+  if (p.action === "status") return json_({ ok: true, lms: 1, lv: 1, grade: GRADE, ai: !!aiConfig_().key });
   if (p.action === "dash") return handleDash_(p);
   return ContentService.createTextOutput("KISPP 과학실 " + GRADE + " 답안 저장소가 작동 중입니다. 학생 답안은 워크시트의 [제출] 버튼으로 보내 주세요.");
 }
@@ -380,3 +388,117 @@ function testGemini() {
   Logger.log("힌트 예시(정답을 말하지 않아야 함): " + demo.getContent());
   Logger.log("✅ 설정 완료: 모델 " + best + ". 워크시트를 새로고침하면 AI 힌트 도우미가 켜집니다.");
 }
+
+
+/* =====================================================================
+ * 개인 확인 · 학습 레벨 · 피드백
+ *   학생은 번호 + 확인번호로 자기 기록만 보고, 교사는 TEACHER_KEY로 반 전체를 봅니다.
+ * ===================================================================== */
+var ROSTER_SHEET = "명단";
+var ROSTER_HEADERS = ["반", "번호", "이름", "확인번호", "재적", "학생ID(고치지 마세요)"];
+var ROSTER_SIZE = 7; // 명단 탭을 처음 만들 때의 줄 수. 나중에 시트에서 줄을 더하면 됩니다.
+var GROW_SHEET = "성장기록";
+var GROW_HEADERS = ["시각", "기록ID", "구분", "차시", "워크시트", "반", "번호", "이름", "학생ID", "고른 답", "까닭", "도전 답", "확신", "레벨", "교사 피드백", "다음 과제", "근거"];
+
+function handleLv_(d) {
+  if (d.action === "lvMine" || d.action === "lvAnswer") {
+    var who = lvStudent_(d);
+    if (who.error) return json_({ ok: false, error: who.error, message: who.message });
+    if (d.action === "lvAnswer") {
+      var slug = lvSlug_(d.slug);
+      if (!slug) return json_({ ok: false, error: "slug", message: "차시를 알 수 없어요." });
+      if (!String(d.why || "").trim()) return json_({ ok: false, error: "empty", message: "까닭을 써 주세요." });
+      lvAppend_([[new Date(), lvId_(d.id), d.retry ? "다시 답" : "답", slug, clip_(d.ws, 120), who.cls, who.num, who.name, who.sid,
+        lvText_(d.pick, 200), lvText_(d.why, 2000), lvText_(d.up, 2000), lvText_(d.conf, 20), "", "", "", "온라인"]]);
+    }
+    return json_({ ok: true, name: who.name, rows: lvRows_(who.sid) });
+  }
+  if (d.action === "lvDash" || d.action === "lvJudge") {
+    var key = (PropertiesService.getScriptProperties().getProperty("TEACHER_KEY") || "").trim();
+    if (!key) return json_({ ok: false, error: "no_key", message: "스크립트 속성에 TEACHER_KEY가 아직 없어요." });
+    if (String(d.key || "").trim() !== key) { Utilities.sleep(800); return json_({ ok: false, error: "bad_key", message: "교사 키가 맞지 않아요." }); }
+    var list = lvRoster_(true);
+    if (d.action === "lvJudge") {
+      var s = list.filter(function (x) { return x.sid && x.sid === String(d.sid || ""); })[0];
+      var sl = lvSlug_(d.slug), lv = Number(d.level);
+      if (!s || !sl || !(lv >= 1 && lv <= 4)) return json_({ ok: false, error: "bad", message: "학생, 차시, 레벨을 확인해 주세요." });
+      lvAppend_([[new Date(), lvId_(d.id), "판정", sl, clip_(d.ws, 120), s.cls, s.num, s.name, s.sid, "", "", "", "", lv,
+        lvText_(d.fb, 1000), lvText_(d.next, 1000), lvText_(d.basis, 20)]]);
+    }
+    return json_({ ok: true, grade: GRADE, rows: lvRows_(""),
+      roster: list.filter(function (x) { return x.sid && x.on; }).map(function (x) { return { sid: x.sid, cls: x.cls, num: x.num, name: x.name }; }) });
+  }
+  return json_({ ok: false, error: "action" });
+}
+
+// 명단 읽기. fix=true 이면 탭을 만들고, 이름이 있는 줄의 빈 확인번호·학생ID를 채웁니다.
+function lvRoster_(fix) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(ROSTER_SHEET);
+  if (!sh && !fix) return [];
+  var lock = fix ? LockService.getScriptLock() : null;
+  if (lock) lock.waitLock(20000);
+  try {
+    if (!sh) {
+      sh = ss.getSheetByName(ROSTER_SHEET) || tab_(ROSTER_SHEET, ROSTER_HEADERS, []);
+      if (sh.getLastRow() < 2) {
+        var blank = [];
+        for (var i = 1; i <= ROSTER_SIZE; i++) blank.push([1, i, "", "", "O", ""]);
+        sh.getRange(2, 1, blank.length, ROSTER_HEADERS.length).setValues(blank);
+      }
+    }
+    if (sh.getLastRow() < 2) return [];
+    var rg = sh.getRange(2, 1, sh.getLastRow() - 1, ROSTER_HEADERS.length), v = rg.getValues(), used = {};
+    v.forEach(function (r) { if (r[3] !== "") used[String(r[3])] = 1; });
+    v.forEach(function (r, i) {
+      if (!fix || !String(r[2]).trim()) return;
+      if (r[3] === "") {
+        var pin; do { pin = String(1000 + Math.floor(Math.random() * 9000)); } while (used[pin]);
+        used[pin] = 1; r[3] = pin; sh.getRange(i + 2, 4).setValue(pin);
+      }
+      if (r[5] === "") { r[5] = "s" + Utilities.getUuid().replace(/-/g, "").slice(0, 10); sh.getRange(i + 2, 6).setValue(r[5]); }
+    });
+    return v.map(function (r) {
+      return { cls: String(r[0]), num: String(r[1]), name: String(r[2]).trim(), pin: String(r[3]).trim(), on: !/^x$/i.test(String(r[4]).trim()), sid: String(r[5]).trim() };
+    });
+  } finally { if (lock) lock.releaseLock(); }
+}
+
+// 번호와 확인번호가 모두 맞는 학생 한 명. 다섯 번 틀리면 10분 동안 잠급니다.
+function lvStudent_(d) {
+  var num = String(d.num || "").replace(/[^0-9]/g, "").slice(0, 3), pin = String(d.pin || "").trim();
+  var cache = CacheService.getScriptCache(), ck = "lvfail:" + num, fail = Number(cache.get(ck) || 0);
+  if (fail >= 5) return { error: "locked", message: "여러 번 틀려 잠시 잠겼어요. 10분 뒤에 다시 하거나 선생님께 말씀드려요." };
+  var s = num && pin ? lvRoster_(false).filter(function (x) { return x.on && x.sid && x.name && x.pin && x.num === String(Number(num)) && x.pin === pin; })[0] : null;
+  if (!s) { cache.put(ck, String(fail + 1), 600); Utilities.sleep(500); return { error: "pin", message: "번호나 확인번호가 맞지 않아요." }; }
+  cache.remove(ck);
+  return s;
+}
+
+function lvRows_(sid) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GROW_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, GROW_HEADERS.length).getValues().filter(function (r) {
+    return r[8] !== "" && (!sid || String(r[8]) === sid);
+  }).map(function (r) {
+    return { t: r[0] instanceof Date ? r[0].getTime() : Number(r[0]) || 0, kind: String(r[2]), slug: String(r[3]), sid: sid ? "" : String(r[8]),
+      pick: String(r[9]), why: String(r[10]), up: String(r[11]), conf: String(r[12]), level: Number(r[13]) || 0, fb: String(r[14]), next: String(r[15]), basis: String(r[16]) };
+  });
+}
+
+// 같은 기록ID가 이미 있으면 다시 쓰지 않습니다(다시 보내기를 눌러도 한 줄만 남게).
+function lvAppend_(rows) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sh = tab_(GROW_SHEET, GROW_HEADERS, [11, 12, 15, 16]), last = sh.getLastRow(), from = Math.max(2, last - 299);
+    var ids = last >= 2 ? sh.getRange(from, 2, last - from + 1, 1).getValues().map(function (r) { return String(r[0]); }) : [];
+    rows = rows.filter(function (r) { return ids.indexOf(String(r[1])) < 0; });
+    if (rows.length) sh.getRange(last + 1, 1, rows.length, GROW_HEADERS.length).setValues(rows);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+}
+
+function lvSlug_(v) { v = String(v || ""); return /^[a-z]+\d-\d+\/[\w-]{1,60}$/.test(v) ? v : ""; }
+function lvId_(v) { v = String(v || "").replace(/[^\w-]/g, "").slice(0, 40); return v || Utilities.getUuid(); }
+// = 이나 + 로 시작하는 답이 시트에서 수식으로 바뀌지 않게 합니다.
+function lvText_(v, n) { v = clip_(v, n); return /^[=+\-@]/.test(v) ? "'" + v : v; }

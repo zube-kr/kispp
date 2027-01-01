@@ -34,7 +34,7 @@
   }
 
   // slugs 가 한 개면 워크시트 카드, 여러 개면 단원 전체 화면
-  function mount(box, url, slugs) {
+  function mount(box, url, slugs, units) {
     var who = null, rows = [], open = "", draft = {}, timer = 0, online = false, single = slugs.length === 1;
     function touch() { clearTimeout(timer); if (who) timer = setTimeout(function () { leave("한동안 쓰지 않아 화면을 비웠어요."); }, IDLE); }
     box.addEventListener("input", touch); box.addEventListener("click", touch);
@@ -66,12 +66,23 @@
 
     function home() {
       if (single) { open = slugs[0]; return lesson(); }
-      box.innerHTML = head(who.name + "의 배움 기록") + '<p class="lv-sub">단원의 차시를 눌러 피드백을 읽고 다시 답해요.</p><div class="lv-opts">' + slugs.map(function (s) {
+      box.innerHTML = head(who.name + "의 배움 기록") + '<p class="lv-sub">차시를 눌러 피드백을 읽고 다시 답해요.</p>' + groups();
+      bindOut();
+      box.querySelectorAll("[data-s]").forEach(function (b) { b.addEventListener("click", function () { open = b.dataset.s; draft = {}; lesson(); box.scrollIntoView({ block: "start" }); }); });
+    }
+    // 피드백이 온 차시를 맨 위에, 나머지는 단원별로 접어서
+    function groups() {
+      var news = slugs.filter(function (s) { var x = summary(rows, s); return x.judge && !x.wait; }).sort(function (a, b) { return summary(rows, b).judge.t - summary(rows, a).judge.t; });
+      return (news.length ? '<h3>읽을 피드백</h3>' + list(news.slice(0, 5)) : '<p>아직 새 피드백이 없어요.</p>') + '<h3 style="margin-top:18px">단원별로 보기</h3>' + units.map(function (u) {
+        var k = slugs.filter(function (s) { return s.split("/")[0] === u[0]; }), n = k.filter(function (s) { return summary(rows, s).rows.length; }).length;
+        return '<details class="lv-unit"><summary>' + esc(u[1]) + ' <span class="lv-sub">' + k.length + '차시 중 ' + n + '차시 기록</span></summary>' + list(k) + '</details>';
+      }).join("");
+    }
+    function list(k) {
+      return '<div class="lv-opts">' + k.map(function (s) {
         var x = summary(rows, s), st = x.judge ? NAMES[x.judge.level - 1] + (x.wait ? " · 다시 쓴 답을 선생님이 보는 중" : x.judge.next ? " · 피드백 있음" : "") : x.wait ? "선생님이 보는 중" : "아직 답하지 않음";
         return '<button type="button" data-s="' + esc(s) + '"><b>' + esc(A[s].title) + '</b><br><span class="lv-sub">' + esc(st) + '</span></button>';
       }).join("") + '</div>';
-      bindOut();
-      box.querySelectorAll("[data-s]").forEach(function (b) { b.addEventListener("click", function () { open = b.dataset.s; draft = {}; lesson(); box.scrollIntoView({ block: "start" }); }); });
     }
 
     function lesson() {
@@ -130,7 +141,8 @@
     if (!m || !A[m[1]] || p.get("part") || p.get("embed") === "1") return;
     var subs = document.querySelectorAll('[data-part="submit"]'), sub = subs[subs.length - 1], box = document.createElement("div");
     box.className = "lv-box"; box.id = "lv-check";
-    if (sub) sub.before(box); else (document.querySelector(".wrap") || document.body).appendChild(box);
+    var foot = document.querySelector(".wrap > footer");
+    if (sub) sub.before(box); else if (foot) foot.before(box); else (document.querySelector(".wrap") || document.body).appendChild(box);
     mount(box, CFG.LMS_URL || "", [m[1]]);
     var a = document.createElement("p"); a.className = "lv-sub"; a.style.margin = "-10px 0 22px"; a.innerHTML = '지난 차시의 피드백은 <a href="../../growth.html">내 배움 기록</a>에서 봐요.'; box.after(a);
   }

@@ -21,7 +21,7 @@ header h1{ font-size:25px; margin:4px 0 10px; letter-spacing:-.02em; }
 .pan{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
 h2{ font-size:19px; margin:0 0 6px; } h3{ font-size:16.5px; margin:0; } .note{ color:var(--sub); font-size:14px; margin:4px 0; }
 .scroll{ overflow-x:auto; } table{ border-collapse:separate; border-spacing:4px; font-size:14px; }
-.map th{ text-align:center; font-weight:700; font-size:13px; padding:4px 6px; vertical-align:bottom; min-width:84px; line-height:1.35; } .map th.nm{ text-align:left; min-width:92px; position:sticky; left:0; background:#fff; } .map tbody th{ vertical-align:middle; }
+.map th{ text-align:center; font-weight:700; font-size:13px; padding:4px 6px; vertical-align:bottom; min-width:76px; line-height:1.35; } .map th.nm{ text-align:left; min-width:92px; position:sticky; left:0; background:#fff; } .map tbody th{ vertical-align:middle; }
 .map td{ padding:0; } .map .std{ background:#eef3f5; border-radius:7px; }
 .cell{ width:100%; min-height:44px; border:1px solid transparent; border-radius:8px; cursor:pointer; background:#edf1f3; color:var(--sub); font-weight:700; font-size:13.5px; padding:4px; }
 .cell.l1,.lv.l1{ background:var(--l1); color:#651a12; } .cell.l2,.lv.l2{ background:var(--l2); color:#573a00; } .cell.l3,.lv.l3{ background:var(--l3); color:#0d3a63; } .cell.l4,.lv.l4{ background:var(--l4); color:#0d4a27; }
@@ -38,6 +38,7 @@ h2{ font-size:19px; margin:0 0 6px; } h3{ font-size:16.5px; margin:0; } .note{ c
 textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padding:9px 11px; background:#fff; resize:vertical; font-size:15px; font-weight:400; color:var(--ink); } select.s{ width:auto; max-width:100%; }
 .hist{ font-size:14px; border-left:3px solid var(--line); padding-left:12px; margin:8px 0; } .demo{ background:#fff3e2; color:#7a4100; border-radius:10px; padding:9px 13px; font-weight:700; margin-bottom:14px; }
 .msg{ font-weight:700; font-size:14px; min-height:1.4em; } .bad{ color:#b42318; }
+details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:pointer; font-weight:700; color:var(--a); } details.ex p{ margin:4px 0; }
 #sheet{ display:none; }
 @media (max-width:760px){ .stu,.crit{ grid-template-columns:minmax(0,1fr); } .in{ padding:16px 14px; } .pan{ padding:15px 13px; } }
 @media print{ body{ background:#fff; } header,main{ display:none; } #sheet{ display:block; font-size:12.5pt; line-height:1.55; } #sheet h1{ font-size:17pt; margin:0 0 4mm; } #sheet .ln{ border-bottom:1px solid #999; height:10mm; } #sheet ol{ list-style:none; padding:0; margin:2mm 0 4mm; } #sheet table{ border-collapse:collapse; } #sheet td{ border:1px solid #777; padding:1.5mm 5mm; } @page{ size:A4; margin:15mm; } }
@@ -51,17 +52,22 @@ textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padd
 <header><div class="in">
   <a href="./">← KISPP 과학실</a>
   <h1>학습 레벨과 피드백</h1>
-  <div class="bar"><span>중2 · 전기와 자기</span><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
+  <div class="bar"><span>중2</span><select class="s" id="unit" aria-label="단원"></select><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
 </div></header>
 <main class="in" id="main"></main>
 <div id="sheet"></div>
 <script>
 (function () {
   var A = window.KISPP_ASSESS, K = window.KISPP_ASSESS_KEY, L = window.KISPP_LEVEL, esc = L.esc, NAMES = L.NAMES;
-  var SL = Object.keys(A), URL_ = ((window.KISPP_CONFIG || {}).SUBMIT_URLS || {})["중2"] || "";
+  var UNITS = window.KISPP_ASSESS_UNITS, UNIT = "g2-7", ALL = Object.keys(A), SL = [], URL_ = ((window.KISPP_CONFIG || {}).SUBMIT_URLS || {})["중2"] || "";
   var $ = function (id) { return document.getElementById(id); };
-  var D = null, KEY = "", DEMO = false, VIEW = "map", CUR = SL[0], STU = "", draft = {};
+  var D = null, KEY = "", DEMO = false, VIEW = "map", CUR = "", STU = "", draft = {};
   try { $("key").value = sessionStorage.getItem("kispp-tkey") || ""; } catch (e) {}
+  try { UNIT = localStorage.getItem("kispp-lv-unit") || UNIT; } catch (e) {}
+  function setUnit(u) { if (!UNITS.some(function (x) { return x[0] === u; })) u = "g2-7"; UNIT = u; SL = ALL.filter(function (s) { return s.split("/")[0] === u; }); if (SL.indexOf(CUR) < 0) CUR = SL[0]; $("unit").value = u; try { localStorage.setItem("kispp-lv-unit", u); } catch (e) {} }
+  $("unit").innerHTML = UNITS.map(function (u) { return '<option value="' + u[0] + '">' + esc(u[1]) + '</option>'; }).join("");
+  setUnit(UNIT);
+  $("unit").onchange = function () { setUnit(this.value); if (D) draw(); };
   var lv = function (n, t) { return '<span class="lv l' + n + '">L' + n + (t ? " " + NAMES[n - 1] : "") + '</span>'; };
   var day = function (t) { var d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); };
   var mine = function (sid) { return D.rows.filter(function (r) { return r.sid === sid; }); };
@@ -87,7 +93,7 @@ textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padd
       .catch(function (e) { intro(e.message === "Failed to fetch" ? "연결이 되지 않았어요. 잠시 뒤 다시 눌러 주세요." : e.message); });
   };
   $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") $("go").click(); });
-  $("demo").onclick = function () { DEMO = true; draft = {}; VIEW = "map"; use(demoData()); draw(); };
+  $("demo").onclick = function () { DEMO = true; draft = {}; VIEW = "map"; setUnit("g2-7"); use(demoData()); draw(); };
 
   // 핵심어로 본 레벨 제안. 첫 답에만 붙이고, 결정은 선생님이 함.
   function suggest(slug, a) {
@@ -105,20 +111,20 @@ textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padd
     document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { VIEW = b.dataset.v; draw(); }; });
     ({ map: map, judge: judge, stu: stu })[VIEW]();
   }
-  function go(view, slug, sid) { VIEW = view; if (slug) CUR = slug; if (sid) STU = sid; draw(); var t = sid && view === "judge" && $("s-" + sid); if (t) t.scrollIntoView({ block: "start" }); else scrollTo(0, 0); }
+  function go(view, slug, sid) { VIEW = view; if (slug) { setUnit(slug.split("/")[0]); CUR = slug; } if (sid) STU = sid; draw(); var t = sid && view === "judge" && $("s-" + sid); if (t) t.scrollIntoView({ block: "start" }); else scrollTo(0, 0); }
 
   function map() {
     var n = D.roster.length, std = [], todo = [];
     SL.forEach(function (s) { var l = std[std.length - 1]; if (l && l.id === A[s].std) l.c++; else std.push({ id: A[s].std, c: 1 }); });
     D.roster.forEach(function (p) {
-      var low = 0;
-      SL.forEach(function (s) {
-        var x = sum(p.sid, s), t = A[s].title, a = x.answer;
-        if (x.judge && x.judge.level === 1) low++;
+      var low = 0, rs = mine(p.sid);
+      ALL.forEach(function (s) {
+        var x = L.summary(rs, s), t = A[s].title, a = x.answer;
+        if (x.judge && x.judge.level === 1 && SL.indexOf(s) >= 0) low++;
         if (x.wait) { var g = first(x); todo.push([x.judge ? 1 : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? 0 : 2, s, p.sid, p.name + " · " + t + ": " + (x.judge ? "피드백을 읽고 다시 쓴 답이 왔어요" : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? "틀린 답을 골랐는데 자신 있다고 했어요" : "판정을 기다려요")]); }
         else if (x.judge && x.judge.level < 3 && Date.now() - x.judge.t > 7 * 864e5) todo.push([3, s, p.sid, p.name + " · " + t + ": 피드백을 받은 지 일주일이 지났는데 다시 쓰지 않았어요"]);
       });
-      if (low >= 2) todo.push([0, "", p.sid, p.name + ": L1인 차시가 " + low + "개예요. 따로 만나 막힌 곳을 찾아봐요"]);
+      if (low >= 2) todo.push([0, "", p.sid, p.name + ": 이 단원에서 L1인 차시가 " + low + "개예요. 따로 만나 막힌 곳을 찾아봐요"]);
     });
     todo.sort(function (a, b) { return a[0] - b[0]; });
     $("view").innerHTML = '<div class="pan"><h2>학생 × 차시</h2><div class="keys">' + [1, 2, 3, 4].map(function (i) { return '<span>' + lv(i) + " " + NAMES[i - 1] + '</span>'; }).join("") + '<span>점선 테두리: 판정을 기다리는 답</span><span>화살표: 처음 → 지금</span></div>' +
@@ -130,7 +136,7 @@ textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padd
         var g = D.roster.map(function (p) { return sum(p.sid, s).judge; }).filter(Boolean), up = g.filter(function (j) { return j.level >= 3; }).length;
         return '<th>' + (g.length ? g.length + "명 중 " + up + "명" : "–") + (g.length && g.length < n ? '<br><span class="note">미판정 ' + (n - g.length) + '명</span>' : "") + '</th>';
       }).join("") + '</tr></tfoot></table></div><p class="note">칸을 누르면 그 학생의 답과 판정 칸이 열려요. 종이 답이나 관찰만으로도 판정할 수 있어요.</p></div>' +
-      '<div class="pan"><h2>먼저 볼 것</h2>' + (todo.length ? '<ul class="todo">' + todo.map(function (t, i) { return '<li><button data-i="' + i + '">' + esc(t[3]) + '</button></li>'; }).join("") + '</ul>' : '<p class="note">지금 기다리는 답이 없어요.</p>') + '</div>';
+      '<div class="pan"><h2>먼저 볼 것</h2><p class="note">다른 단원의 답도 함께 보여 줘요.</p>' + (todo.length ? '<ul class="todo">' + todo.map(function (t, i) { return '<li><button data-i="' + i + '">' + esc(t[3]) + '</button></li>'; }).join("") + '</ul>' : '<p class="note">지금 기다리는 답이 없어요.</p>') + '</div>';
     document.querySelectorAll(".cell").forEach(function (b) { b.onclick = function () { go("judge", b.dataset.s, b.dataset.p); }; });
     document.querySelectorAll(".todo button").forEach(function (b) { b.onclick = function () { var t = todo[+b.dataset.i]; go(t[1] ? "judge" : "stu", t[1], t[2]); }; });
   }
@@ -140,7 +146,7 @@ textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padd
     $("view").innerHTML = '<div class="pan"><div class="bar"><select class="s" id="ws" aria-label="차시">' + SL.map(function (s) { return '<option value="' + s + '"' + (s === CUR ? " selected" : "") + '>' + esc(A[s].title) + '</option>'; }).join("") + '</select><a href="materials/' + CUR + '.html">워크시트 열기</a><button class="btn" id="prt">종이 확인지 인쇄</button></div>' +
       '<p><b>핵심 목표</b> ' + esc(q.goal) + '</p><p class="note"><b>볼 증거</b> ' + esc(k.see) + '</p><p class="note"><b>피드백하는 순간</b> ' + esc(k.when) + '</p>' +
       '<p class="note"><b>고르기</b> ' + esc(q.pick.q) + ' <b>정답 ' + "ABCD"[k.ans] + '</b></p>' +
-      '<div class="crit">' + k.L.map(function (t, i) { return '<div>' + lv(i + 1, 1) + '<br>' + esc(t) + '</div>'; }).join("") + '</div></div>' + D.roster.map(card).join("");
+      '<div class="crit">' + k.L.map(function (t, i) { return '<div>' + lv(i + 1, 1) + '<br>' + esc(t) + '</div>'; }).join("") + '</div><details class="ex"><summary>예시 답 보기</summary><p><b>까닭 쓰기</b> ' + esc(q.why.q) + '<br>→ ' + esc(k.ex[0]) + '</p><p><b>도전</b> ' + esc(q.up.q) + '<br>→ ' + esc(k.ex[1]) + '</p></details></div>' + D.roster.map(card).join("");
     $("ws").onchange = function () { go("judge", this.value); };
     $("prt").onclick = print_;
     D.roster.forEach(function (p) { wire(p); });

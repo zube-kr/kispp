@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="../../js/config.js"></script>
+<script src="../../js/part-view.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중2 Ⅵ 호흡 — 호흡계와 호흡 운동</title>
+<link rel="stylesheet" href="../../js/ws-kit.css">
+<link rel="stylesheet" href="../g1-3/livebook.css">
+<link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+.sim-cv{display:block;width:100%;border-radius:14px;background:#0f1b24;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:13.5px}
+.sim-ctl input[type=range]{flex:1;min-width:160px}
+.sim-note{font-size:12.5px;color:#5e7375;margin:4px 0 0}
+.mini-t td,.mini-t th{font-size:13.5px}
+</style>
+</head>
+<body data-submit="full">
+<div class="wrap">
+  <a class="kispp-back" href="../../index.html#/g2/6">← KISPP 과학실 · 중학교 2학년 Ⅵ. 동물과 에너지</a>
+
+  <div class="lb-hero" style="background:linear-gradient(135deg,#1d4a5e,#3d2b55)">
+    <div class="in">
+      <span class="chip">Ⅵ. 동물과 에너지 · [9과13-03]</span>
+      <h1>호흡계와<br><span>호흡 운동 모형</span></h1>
+      <p>폐에는 근육이 없는데 어떻게 공기를 들이마실까? 페트병과 고무풍선으로 만든 모형을 조작해 보고, 모형이 실제 몸과 어떤 점이 같고 다른지 따져 본 뒤 더 나은 모형으로 고쳐 보자.</p>
+      <div class="goal">🎯 호흡계의 구조와 기능을 이해하고, 호흡 운동의 원리를 나타내는 모형을 만들 수 있다.</div>
+    </div>
+  </div>
+
+  <section class="card" data-part="concept">
+    <div class="card-title"><span class="badge concept">개념</span>공기가 지나는 길과 폐포에서의 기체 교환</div>
+    <div class="book"><p>호흡계는 몸 밖에서 산소를 받아들이고 몸 안에서 생긴 이산화 탄소를 내보낸다. 코로 들어온 공기는 <span class="key">기관</span>을 지나 두 갈래의 <span class="key">기관지</span>로 나뉘어 좌우의 <span class="key">폐</span>로 들어간다. 기관지는 폐 속에서 더 가늘게 갈라지고, 그 끝에는 작은 공기주머니인 <span class="key">폐포</span>가 포도송이처럼 붙어 있다.</p>
+    <p>폐포는 수억 개가 있어 공기와 닿는 표면적이 매우 넓고, 폐포 벽은 얇으며 모세 혈관으로 둘러싸여 있다. 폐포 속 공기의 산소는 모세 혈관으로, 모세 혈관 속 혈액의 이산화 탄소는 폐포로 이동한다. 이처럼 기체는 농도가 높은 곳에서 낮은 곳으로 이동한다.</p>
+    <p>폐는 근육이 없어 스스로 커지거나 작아지지 못한다. 폐를 둘러싼 갈비뼈와 아래쪽의 <span class="key">가로막</span>이 움직여 흉강(가슴 속 공간)의 부피가 달라지면 폐가 따라서 커지거나 작아지는데, 이를 <span class="key">호흡 운동</span>이라고 한다.</p></div>
+    <div class="q" data-why="코 → 기관 → 기관지 → 폐포 순서로 공기가 지나가요.">
+      <div class="q-text"><span class="q-num">1</span>들이마신 공기가 지나가는 순서대로 놓아 보자.</div>
+      <ol class="order-list" data-key="path" data-answer="nose,tr,br,al"><li data-id="br">기관지</li><li data-id="al">폐포</li><li data-id="nose">코</li><li data-id="tr">기관</li></ol>
+    </div>
+    <div class="q" data-why="폐포에는 산소가 많고 모세 혈관 속 혈액에는 이산화 탄소가 많아요. 기체는 농도가 높은 곳에서 낮은 곳으로 이동해요. 폐포가 많으면 표면적이 넓어 기체 교환이 잘 일어나요.">
+      <div class="q-text"><span class="q-num">2</span>폐포에서 모세 혈관으로 이동하는 기체는 <span class="choice-group" data-key="g1" data-answer="산소"><button type="button" class="choice-btn" data-value="산소">산소</button><button type="button" class="choice-btn" data-value="이산화 탄소">이산화 탄소</button></span>, 모세 혈관에서 폐포로 이동하는 기체는 <span class="choice-group" data-key="g2" data-answer="이산화 탄소"><button type="button" class="choice-btn" data-value="산소">산소</button><button type="button" class="choice-btn" data-value="이산화 탄소">이산화 탄소</button></span></div>
+      <div class="q-text" style="margin-top:6px">폐가 수억 개의 폐포로 이루어져 있으면 공기와 닿는 표면적이 <span class="choice-group" data-key="g3" data-answer="넓어져"><button type="button" class="choice-btn" data-value="넓어져">넓어져</button><button type="button" class="choice-btn" data-value="좁아져">좁아져</button></span> 기체 교환이 효율적으로 일어난다.</div>
+    </div>
+  </section>
+
+  <section class="card" data-part="lab sim">
+    <div class="card-title"><span class="badge sim">모형 실험</span>페트병 호흡 운동 모형 조작하기</div>
+    <div class="card-hint">밑을 자른 페트병에 Y자 관과 고무풍선 두 개를 끼우고, 밑면을 고무막으로 막은 모형이에요. 고무막을 아래로 당겼다 놓으면서 풍선과 병 속 공간을 관찰하고, 오른쪽의 실제 몸과 비교해 보자.</div>
+    <canvas class="sim-cv" id="cv"></canvas>
+    <div class="sim-ctl"><b>고무막(가로막) 당기기</b><input type="range" id="pl" min="0" max="1" step="0.01" value="0"><button type="button" class="btn small ghost" id="auto">저절로 숨쉬기</button></div>
+    <p class="sim-note">※ 압력 변화는 '높다·낮다'로만 나타낸 모식 애니메이션이에요.</p>
+    <div class="q" data-why="고무막을 당기면 병 속 공간의 부피가 커지고 압력이 낮아져, 바깥 공기가 Y자 관으로 들어와 풍선이 부풀어요. 들숨 때 가로막이 내려가는 것과 같아요.">
+      <div class="q-text"><span class="q-num">3</span>고무막을 아래로 당기면 병 속 공간의 부피는 <span class="choice-group" data-key="m1" data-answer="커지고"><button type="button" class="choice-btn" data-value="커지고">커지고</button><button type="button" class="choice-btn" data-value="작아지고">작아지고</button></span>, 압력은 <span class="choice-group" data-key="m2" data-answer="낮아져"><button type="button" class="choice-btn" data-value="높아져">높아져</button><button type="button" class="choice-btn" data-value="낮아져">낮아져</button></span> 풍선이 <span class="choice-group" data-key="m3" data-answer="부푼다"><button type="button" class="choice-btn" data-value="부푼다">부푼다</button><button type="button" class="choice-btn" data-value="오므라든다">오므라든다</button></span></div>
+    </div>
+    <div class="q" data-why="고무막 — 가로막, 고무풍선 — 폐, 페트병 속 공간 — 흉강, Y자 관 — 기관과 기관지">
+      <div class="q-text"><span class="q-num">4</span>모형의 각 부분은 우리 몸의 어느 부분에 해당할까?</div>
+      <table class="data-t mini-t" style="margin-top:6px">
+      <tr><td>가로막</td><td><span class="choice-group" data-key="c1" data-answer="고무막"><button type="button" class="choice-btn" data-value="고무막">고무막</button><button type="button" class="choice-btn" data-value="고무풍선">고무풍선</button><button type="button" class="choice-btn" data-value="페트병 속 공간">페트병 속 공간</button><button type="button" class="choice-btn" data-value="Y자 관">Y자 관</button></span></td></tr><tr><td>폐</td><td><span class="choice-group" data-key="c2" data-answer="고무풍선"><button type="button" class="choice-btn" data-value="고무막">고무막</button><button type="button" class="choice-btn" data-value="고무풍선">고무풍선</button><button type="button" class="choice-btn" data-value="페트병 속 공간">페트병 속 공간</button><button type="button" class="choice-btn" data-value="Y자 관">Y자 관</button></span></td></tr>
+      <tr><td>흉강</td><td><span class="choice-group" data-key="c3" data-answer="페트병 속 공간"><button type="button" class="choice-btn" data-value="고무막">고무막</button><button type="button" class="choice-btn" data-value="고무풍선">고무풍선</button><button type="button" class="choice-btn" data-value="페트병 속 공간">페트병 속 공간</button><button type="button" class="choice-btn" data-value="Y자 관">Y자 관</button></span></td></tr><tr><td>기관과 기관지</td><td><span class="choice-group" data-key="c4" data-answer="Y자 관"><button type="button" class="choice-btn" data-value="고무막">고무막</button><button type="button" class="choice-btn" data-value="고무풍선">고무풍선</button><button type="button" class="choice-btn" data-value="페트병 속 공간">페트병 속 공간</button><button type="button" class="choice-btn" data-value="Y자 관">Y자 관</button></span></td></tr></table>
+    </div>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">정리 · 모형 평가</span>들숨과 날숨, 그리고 모형의 한계</div>
+    <div class="q" data-why="들숨: 갈비뼈 올라감, 가로막 내려감 → 흉강 부피 커짐 → 압력 낮아짐 → 공기가 폐로 들어옴. 날숨은 그 반대예요.">
+      <table class="data-t mini-t"><tr><th></th><th>갈비뼈</th><th>가로막</th><th>흉강의 부피</th><th>공기의 이동</th></tr>
+      <tr><td>들숨</td><td><span class="choice-group" data-key="i1" data-answer="올라감"><button type="button" class="choice-btn" data-value="올라감">올라감</button><button type="button" class="choice-btn" data-value="내려감">내려감</button></span></td><td><span class="choice-group" data-key="i2" data-answer="내려감"><button type="button" class="choice-btn" data-value="올라감">올라감</button><button type="button" class="choice-btn" data-value="내려감">내려감</button></span></td><td><span class="choice-group" data-key="i3" data-answer="커짐"><button type="button" class="choice-btn" data-value="커짐">커짐</button><button type="button" class="choice-btn" data-value="작아짐">작아짐</button></span></td><td><span class="choice-group" data-key="i4" data-answer="몸 밖 → 폐"><button type="button" class="choice-btn" data-value="몸 밖 → 폐">몸 밖 → 폐</button><button type="button" class="choice-btn" data-value="폐 → 몸 밖">폐 → 몸 밖</button></span></td></tr>
+      <tr><td>날숨</td><td><span class="choice-group" data-key="e1" data-answer="내려감"><button type="button" class="choice-btn" data-value="올라감">올라감</button><button type="button" class="choice-btn" data-value="내려감">내려감</button></span></td><td><span class="choice-group" data-key="e2" data-answer="올라감"><button type="button" class="choice-btn" data-value="올라감">올라감</button><button type="button" class="choice-btn" data-value="내려감">내려감</button></span></td><td><span class="choice-group" data-key="e3" data-answer="작아짐"><button type="button" class="choice-btn" data-value="커짐">커짐</button><button type="button" class="choice-btn" data-value="작아짐">작아짐</button></span></td><td><span class="choice-group" data-key="e4" data-answer="폐 → 몸 밖"><button type="button" class="choice-btn" data-value="몸 밖 → 폐">몸 밖 → 폐</button><button type="button" class="choice-btn" data-value="폐 → 몸 밖">폐 → 몸 밖</button></span></td></tr></table>
+    </div>
+    <div class="q" data-why="페트병은 단단해서 갈비뼈가 올라가고 내려가며 흉강이 앞뒤·옆으로 커지는 움직임을 나타내지 못해요.">
+      <div class="q-text"><span class="q-num">5</span>이 모형으로 나타낼 수 <b>없는</b> 움직임은 <span class="choice-group" data-key="lim" data-answer="갈비뼈의 움직임"><button type="button" class="choice-btn" data-value="가로막의 움직임">가로막의 움직임</button><button type="button" class="choice-btn" data-value="폐가 부푸는 모습">폐가 부푸는 모습</button><button type="button" class="choice-btn" data-value="갈비뼈의 움직임">갈비뼈의 움직임</button></span></div>
+    </div>
+    <div class="q"><div class="q-text"><span class="q-num">6</span><b>모형 수정</b> 갈비뼈의 움직임까지 나타내려면 모형을 어떻게 고치면 좋을지 재료와 방법을 제안해 보자.</div><textarea class="free" data-key="fix" rows="3" data-keywords="갈비뼈,부피" placeholder="페트병 대신 ~를 쓰고, ~"></textarea></div>
+    <table class="data-t" style="margin-top:10px"><tr><th style="text-align:left">평가 기준</th><th>스스로 평가</th></tr><tr><td style="text-align:left"><b>과정·기능</b> 모형의 각 부분을 몸의 구조와 대응하고 한계를 찾아 고쳤는가?</td><td><span class="choice-group" id="self1"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr><tr><td style="text-align:left"><b>가치·태도</b> 모둠원과 의견을 나누며 모형을 창의적으로 개선했는가?</td><td><span class="choice-group" id="self2"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr></table>
+  </section>
+
+  <section class="card" data-part="submit">
+    <div class="card-title"><span class="badge">제출</span>학생 정보 · 제출하기</div>
+    <div class="card-hint">모든 활동을 마친 뒤 제출하면 전체가 한 번에 채점되고 피드백이 나타나요. 답안은 선생님 스프레드시트(중2 탭)에 기록돼요.</div>
+    <div class="ws-student">
+      <input id="ws-grade" placeholder="학년" inputmode="numeric" value="2">
+      <input id="ws-class" placeholder="반" inputmode="numeric">
+      <input id="ws-number" placeholder="번호" inputmode="numeric">
+      <input class="name" id="ws-name" placeholder="이름">
+    </div>
+    <div class="check-row" style="border-top:none;padding-top:0;margin-top:0">
+      <button class="btn primary" id="ws-submit">제출하고 채점받기</button>
+      <button class="btn ghost" id="ws-reset">처음부터 다시 풀기</button>
+      <span class="score" id="ws-result"></span>
+    </div>
+    <div class="ws-status" id="ws-status"></div>
+    <div class="summary" id="ws-summary"></div>
+  </section>
+
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 중학교 과학 2 Ⅵ. 동물과 에너지 · 호흡계 [9과13-03](2022 개정 교육과정) · 교과서 그림 없이 만든 워크시트 · 모형·몸 그림은 모식 애니메이션</footer>
+</div>
+
+<script src="../g1-3/livebook.js"></script>
+<script src="../../js/ws-kit.js"></script>
+<script src="../../data/inquiry-g2.js"></script>
+<script src="../../js/inquiry-kit.js"></script>
+<script>
+WS.worksheet = "중2 Ⅵ 호흡 호흡계와 호흡 운동";
+const $ = id => document.getElementById(id);
+const picked = id => () => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+document.querySelectorAll(".choice-group[id^=self]").forEach(g => WS.custom(g.id, { el: g, value: picked(g.id) }));
+
+let AUTO = false, ph = 0; const SEEN = new Set();
+$("auto").addEventListener("click", () => { AUTO = !AUTO; });
+WS.custom("model_seen", { el: $("cv"), value: () => [...SEEN].join(",") });
+LB.loop($("cv"), (dt, t) => {
+  if (AUTO) { ph += dt * 1.6; $("pl").value = (0.5 - 0.5 * Math.cos(ph)).toFixed(2); }
+  const k = +$("pl").value; SEEN.add(k > 0.7 ? "당김" : k < 0.2 ? "놓음" : "중간");
+  const g = LB.fit($("cv"), 280), c = g.c, W = g.w, H = 280; c.fillStyle = "#0f1b24"; c.fillRect(0, 0, W, H);
+  const half = W / 2, cx = half * 0.5;
+  // 모형
+  c.strokeStyle = "#cfe7ff"; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - 14, 20); c.lineTo(cx - 14, 50); c.quadraticCurveTo(cx - 80, 70, cx - 80, 110); c.lineTo(cx - 80, 220); c.moveTo(cx + 14, 20); c.lineTo(cx + 14, 50); c.quadraticCurveTo(cx + 80, 70, cx + 80, 110); c.lineTo(cx + 80, 220); c.stroke();
+  const mem = 220 + 38 * k; c.strokeStyle = "#ffd23f"; c.lineWidth = 3; c.beginPath(); c.moveTo(cx - 80, 220); c.quadraticCurveTo(cx, mem + 18 * k, cx + 80, 220); c.stroke();
+  c.beginPath(); c.moveTo(cx, mem + 9 * k); c.lineTo(cx, mem + 9 * k + 14); c.stroke(); c.lineWidth = 1;
+  c.strokeStyle = "#9fd3ff"; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, 10); c.lineTo(cx, 95); c.moveTo(cx, 95); c.lineTo(cx - 28, 125); c.moveTo(cx, 95); c.lineTo(cx + 28, 125); c.stroke(); c.lineWidth = 1;
+  const r = 14 + 20 * k; c.fillStyle = "rgba(255,120,150,.85)"; [[-1], [1]].forEach(([s]) => { c.beginPath(); c.ellipse(cx + s * (28 + r * 0.35), 125 + r * 0.8, r * 0.75, r, 0, 0, 7); c.fill(); });
+  const d = AUTO ? Math.sin(ph) : 0; if (Math.abs(d) > 0.2 || (!AUTO && k > 0.05)) { c.fillStyle = "#9fe8ff"; const dir = AUTO ? Math.sign(d) : 1, yy = 30 + ((t / 15) % 40) * dir * (dir > 0 ? 1 : -1); c.beginPath(); c.moveTo(cx + 30, yy); c.lineTo(cx + 24, yy - 8 * dir); c.lineTo(cx + 36, yy - 8 * dir); c.fill(); c.font = "11px Pretendard, sans-serif"; c.fillText(dir > 0 ? "공기 들어옴" : "공기 나감", cx + 40, 34); }
+  c.fillStyle = "#fff"; c.font = "bold 12px Pretendard, sans-serif"; c.fillText("페트병 모형", 8, 18); c.font = "11.5px Pretendard, sans-serif";
+  c.fillText("병 속 압력: " + (k > 0.5 ? "낮아짐" : "높아짐(원래대로)"), 8, H - 8);
+  // 실제 몸
+  const bx = half + half * 0.5; c.strokeStyle = "rgba(255,255,255,.25)"; c.beginPath(); c.moveTo(half, 10); c.lineTo(half, H - 10); c.stroke();
+  c.fillStyle = "#fff"; c.font = "bold 12px Pretendard, sans-serif"; c.fillText("실제 몸 (가슴 단면 모식)", half + 8, 18);
+  const lift = 10 * k; c.strokeStyle = "#e8d7b0"; c.lineWidth = 3; for (let i = 0; i < 5; i++) { const y = 70 + i * 26; c.beginPath(); c.moveTo(bx - 90, y + 14 - lift); c.quadraticCurveTo(bx - 60, y - 6 - lift * 1.4, bx - 20, y); c.moveTo(bx + 90, y + 14 - lift); c.quadraticCurveTo(bx + 60, y - 6 - lift * 1.4, bx + 20, y); c.stroke(); }
+  c.lineWidth = 1; const lr = 1 + 0.18 * k; c.fillStyle = "rgba(255,120,150,.75)"; [-1, 1].forEach(s => { c.beginPath(); c.ellipse(bx + s * 42, 130, 30 * lr, 62 * lr, 0, 0, 7); c.fill(); });
+  const dia = 205 + 24 * k; c.strokeStyle = "#ffd23f"; c.lineWidth = 3; c.beginPath(); c.moveTo(bx - 95, 225); c.quadraticCurveTo(bx, dia - 40 * (1 - k), bx + 95, 225); c.stroke(); c.lineWidth = 1;
+  c.fillStyle = "#ffd23f"; c.font = "11.5px Pretendard, sans-serif"; c.fillText("가로막 " + (k > 0.5 ? "내려감" : "올라감"), bx - 30, 250); c.fillStyle = "#e8d7b0"; c.fillText("갈비뼈 " + (k > 0.5 ? "올라감" : "내려감"), bx + 40, 60);
+  c.fillStyle = "#fff"; c.fillText(k > 0.5 ? "들숨: 흉강 부피↑ 압력↓" : "날숨: 흉강 부피↓ 압력↑", half + 8, H - 8);
+});
+
+</script>
+</body>
+</html>

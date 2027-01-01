@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script src="../../js/config.js"></script>
+<script src="../../js/part-view.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중3 Ⅶ-02 재해·재난의 발생 원인과 피해</title>
+<link rel="stylesheet" href="../../js/ws-kit.css">
+<link rel="stylesheet" href="../g1-3/livebook.css">
+<link rel="stylesheet" href="../../js/inquiry-kit.css">
+<style>
+.sim-cv{display:block;width:100%;border-radius:14px;background:#0f1b24;margin:8px 0}
+.sim-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:13.5px}
+.sim-ctl input[type=range]{flex:1;min-width:160px}
+.sim-note{font-size:12.5px;color:#5e7375;margin:4px 0 0}
+.mini-t td,.mini-t th{font-size:13.5px}
+.card-out{margin-top:10px;border:2px dashed #0e7c80;border-radius:14px;padding:12px 14px;background:#f4fbfb;font-size:14px;line-height:1.8}
+
+</style>
+</head>
+<body data-submit="full">
+<div class="wrap">
+  <a class="kispp-back" href="../../index.html#/g3/7">← KISPP 과학실 · 중학교 3학년 Ⅶ. 재해·재난과 안전</a>
+
+  <div class="lb-hero">
+    <img class="bg" src="img/p255-weather.jpg" alt="">
+    <img class="lb-qmark" src="img/p252-cartoon.jpg" alt="재해·재난 관련 데이터를 모으면 어떤 점이 좋을까?">
+    <div class="in">
+      <span class="chip">살아있는 교과서 · Ⅶ. 재해·재난과 안전 · 02 <span class="pg" style="margin:0">252~255쪽</span></span>
+      <h1>재해·재난의<br><span>발생 원인과 피해</span></h1>
+      <p>재해·재난 관련 데이터를 많이 모으면 어떤 점이 좋을까? 공공데이터의 빅데이터로 재해·재난 사례를 분석하고, 여섯 가지 재해·재난의 발생 원인과 피해를 과학적으로 정리해 보자.</p>
+      <div class="goal">🎯 이 단원을 배우면 — 재해·재난 사례와 관련된 자료를 조사하여 발표할 수 있다. 재해·재난의 발생 원인과 피해를 과학적으로 분석할 수 있다.</div>
+    </div>
+  </div>
+
+  <section class="card" data-part="lab">
+    <div class="card-title"><span class="badge lab">탐구 · 자료 변환·비교·분석·해석하기</span>빅데이터를 이용하여 재해·재난 사례 분석하기 <span class="pg">252~253쪽</span></div>
+<figure class="fig" style="max-width:340px"><img src="img/p252-cartoon.jpg" alt="재해·재난 관련 데이터를 모으면 어떤 점이 좋을까?"><figcaption><span class="tb">비상교육 교과서 252쪽</span>재해·재난 관련 데이터를 모으면 어떤 점이 좋을까?</figcaption></figure>
+    <div class="book"><p>실시간으로 수집되는 방대한 양의 <span class="key">빅데이터</span>를 과학적으로 분석하면 다양한 현상을 더 정확하게 이해할 수 있다. 재해·재난 사례를 분석할 때에도 빅데이터를 활용하면 발생 원인, 피해 규모 등을 보다 체계적으로 파악할 수 있다.</p></div>
+    <div class="steps-box"><ol><li>모둠별로 재해·재난 중 한 가지를 선택한다.</li><li><b>자료 수집</b> 선택한 재해·재난과 관련된 빅데이터를 공공데이터 사이트에서 찾는다. (e-나라지표 www.index.go.kr: 연도별 자연재해 피해, 발생 횟수 / 재난안전데이터 공유플랫폼 www.safetydata.go.kr: 재난 관련 빅데이터 내려받기 / 국민재난안전포털 www.safekorea.go.kr: 지역별 재난 기록 검색)</li><li><b>자료 분석</b> 재해·재난 사례, 발생 원인, 피해, 빅데이터 자료 분석을 조사 항목으로 다양하게 조사하여 분석한다. 각 사례는 누리망, 서적, 뉴스 기사 등 다양한 자료를 조사하여 비교한다.</li><li>조사하여 분석한 내용을 다양한 방식으로 정리해 발표한다.</li></ol></div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">1</span>우리 모둠이 선택한 재해·재난 <span class="choice-group" id="pick"><button type="button" class="choice-btn" data-value="감염성 질병 확산">감염성 질병 확산</button><button type="button" class="choice-btn" data-value="화학 물질 유출">화학 물질 유출</button><button type="button" class="choice-btn" data-value="운송 수단 사고">운송 수단 사고</button><button type="button" class="choice-btn" data-value="지진">지진</button><button type="button" class="choice-btn" data-value="화산">화산</button><button type="button" class="choice-btn" data-value="기상 재해">기상 재해</button></span></div>
+    </div>
+<figure class="fig"><img src="img/p253-report.jpg" alt="보고서 예시 — ○○시 교통사고 발생 분석 보고서 (빅데이터 출처: 한국도로교통공단 교통사고분석시스템, 2025년)"><figcaption><span class="tb">비상교육 교과서 253쪽</span>보고서 예시 — ○○시 교통사고 발생 분석 보고서 (빅데이터 출처: 한국도로교통공단 교통사고분석시스템, 2025년)</figcaption></figure>
+    <div class="q" data-why="사람과 차가 많이 다니는 곳은 접촉이 많아 사고가 많고, 고속도로는 속력이 빨라 운동 에너지가 커서 사고가 나면 중상이나 사망으로 이어지기 쉬워요.">
+      <div class="q-text"><span class="q-num">2</span>보고서 예시에서 사고가 시청 인근, 역 근처, 주요 교차로 부근에서 많이 발생한 까닭은 <span class="choice-group" data-key="rep1" data-answer="사람과 차가 많이 다니는 곳"><button type="button" class="choice-btn" data-value="사람과 차가 많이 다니는 곳">사람과 차가 많이 다니는 곳</button><button type="button" class="choice-btn" data-value="제한 속도가 높은 곳">제한 속도가 높은 곳</button><button type="button" class="choice-btn" data-value="비가 자주 오는 곳">비가 자주 오는 곳</button></span>이기 때문이고, 사망 사고가 주로 고속도로에서 발생한 까닭은 <span class="choice-group" data-key="rep2" data-answer="제한 속도가 높아서"><button type="button" class="choice-btn" data-value="교통량이 적어서">교통량이 적어서</button><button type="button" class="choice-btn" data-value="제한 속도가 높아서">제한 속도가 높아서</button><button type="button" class="choice-btn" data-value="신호등이 많아서">신호등이 많아서</button></span>이다.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">3</span>우리 모둠 분석 보고서</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><td style="text-align:left">사례</td><td style="text-align:left"><textarea class="free" data-key="r_case" rows="1" placeholder="예) 2025년 ○○시 교통사고"></textarea></td></tr><tr><td style="text-align:left">발생 원인</td><td style="text-align:left"><textarea class="free" data-key="r_cause" rows="2" data-keywords="원인" placeholder="과학적 원인: ~"></textarea></td></tr><tr><td style="text-align:left">피해</td><td style="text-align:left"><textarea class="free" data-key="r_dmg" rows="2" placeholder="인명 피해, 재산 피해, 생활 피해 ~"></textarea></td></tr><tr><td style="text-align:left">빅데이터 자료 분석</td><td style="text-align:left"><textarea class="free" data-key="r_data" rows="3" data-keywords="출처/자료,특징/많이,까닭/때문" placeholder="어떤 자료(출처, 기간)에서 어떤 특징이 나타났고, 그 까닭은 ~"></textarea></td></tr></table>
+    </div>
+    <table class="data-t" style="margin-top:10px"><tr><th style="text-align:left">나의 활동 확인하기</th><th>스스로 평가</th></tr><tr><td style="text-align:left"><b>과정·기능</b> 빅데이터를 이용하여 재해·재난 사례를 과학적으로 분석했는가?</td><td><span class="choice-group" id="self1"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr><tr><td style="text-align:left"><b>가치·태도</b> 재해·재난 사례를 분석하는 과정에서 새로운 정보나 다양한 관점을 수용했는가?</td><td><span class="choice-group" id="self2"><button type="button" class="choice-btn" data-value="상">잘함</button><button type="button" class="choice-btn" data-value="중">보통</button><button type="button" class="choice-btn" data-value="하">노력 필요</button></span></td></tr></table>
+  </section>
+
+  <section class="card" data-part="lab sim">
+    <div class="card-title"><span class="badge sim">연습 · 빅데이터 탐색기</span>월별 재해 발생 자료 읽기 (가상 자료)</div>
+    <div class="card-hint">빅데이터를 분석하는 연습을 해 보자. 재해 종류를 고르면 월별 발생 건수 막대그래프가 나타나요. 막대 위에 마우스를 올리거나 눌러 보세요. <b>이 자료는 분석 연습을 위해 만든 가상 자료예요. 실제 통계는 공공데이터 사이트에서 확인하세요.</b></div>
+    <div class="sim-ctl"><b>재해 종류</b><span class="choice-group" id="dk"><button type="button" class="choice-btn" data-value="rain">호우·태풍</button><button type="button" class="choice-btn" data-value="heat">폭염</button><button type="button" class="choice-btn" data-value="snow">대설·한파</button></span></div>
+    <canvas class="sim-cv" id="cv"></canvas><p class="sim-note" id="cv-o">재해 종류를 골라 보세요.</p>
+    <div class="q" data-why="우리나라는 여름에 장마와 태풍으로 비가 많이 오고, 겨울에 찬 공기가 내려와 눈과 한파가 잦아요.">
+      <div class="q-text"><span class="q-num">4</span>그래프를 읽어 보자. 호우·태풍은 <span class="choice-group" data-key="g1" data-answer="7~9월"><button type="button" class="choice-btn" data-value="12~2월">12~2월</button><button type="button" class="choice-btn" data-value="3~5월">3~5월</button><button type="button" class="choice-btn" data-value="7~9월">7~9월</button></span>, 대설·한파는 <span class="choice-group" data-key="g2" data-answer="12~2월"><button type="button" class="choice-btn" data-value="12~2월">12~2월</button><button type="button" class="choice-btn" data-value="3~5월">3~5월</button><button type="button" class="choice-btn" data-value="7~9월">7~9월</button></span>에 많이 발생한다.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">5</span>호우·태풍이 여름에 많이 발생하는 까닭을 날씨와 관련지어 설명해 보자. (중3 Ⅱ단원 날씨와 기후변화를 떠올려 보자.)</div><textarea class="free" data-key="g3" rows="2" data-keywords="여름,장마/태풍,수증기/바다" placeholder="여름에는 ~하므로 ~"></textarea>
+    </div>
+    <div class="q" data-why="교육과정은 다양한 자료를 조사하여 비교하라고 해요. 공공 기관 통계, 뉴스, 서적을 함께 보면 한쪽으로 치우친 해석을 줄일 수 있어요.">
+      <div class="q-text"><span class="q-num">6</span>자료를 조사할 때 편향된 관점을 갖지 않으려면 <span class="choice-group" data-key="g4" data-answer="여러 출처의 자료를 비교한다"><button type="button" class="choice-btn" data-value="한 사람의 글만 믿는다">한 사람의 글만 믿는다</button><button type="button" class="choice-btn" data-value="여러 출처의 자료를 비교한다">여러 출처의 자료를 비교한다</button><button type="button" class="choice-btn" data-value="조회 수가 많은 영상만 본다">조회 수가 많은 영상만 본다</button></span></div>
+    </div>
+  </section>
+
+  <section class="card" data-part="concept">
+    <div class="card-title"><span class="badge concept">개념</span>재해·재난의 발생 원인과 피해는 무엇일까? <span class="pg">254~255쪽</span></div>
+    <div class="book"><p>재해·재난은 다양한 요인이 복합적으로 작용해 발생하기 때문에 언제, 어떻게 발생할지 정확하게 예측하기가 어렵다. 따라서 재해·재난으로 생기는 피해를 줄이려면 빅데이터를 활용하여 발생 원인을 과학적으로 이해해야 한다.</p></div>
+    <div class="fig-row"><figure class="fig"><img src="img/p254-infect.jpg" alt="감염성 질병(수두) 국내 발생 현황 (출처: 질병관리청 감염병 통계 대시보드, 2025년)"><figcaption><span class="tb">비상교육 교과서 254쪽</span>감염성 질병(수두) 국내 발생 현황 (출처: 질병관리청 감염병 통계 대시보드, 2025년)</figcaption></figure>
+<figure class="fig"><img src="img/p254-chem.jpg" alt="화학 물질 유출 사고 현황 (출처: 화학물질종합정보시스템, 2025년)"><figcaption><span class="tb">비상교육 교과서 254쪽</span>화학 물질 유출 사고 현황 (출처: 화학물질종합정보시스템, 2025년)</figcaption></figure>
+<figure class="fig"><img src="img/p254-traffic.jpg" alt="기상 상태별 교통사고 분석 (출처: 한국도로교통공단 교통사고분석시스템, 2025년)"><figcaption><span class="tb">비상교육 교과서 254쪽</span>기상 상태별 교통사고 분석 (출처: 한국도로교통공단 교통사고분석시스템, 2025년)</figcaption></figure>
+</div>
+    <div class="fig-row"><figure class="fig"><img src="img/p255-quake.jpg" alt="지진 발생 데이터 (출처: seismic-explorer.concord.org, 2025년)"><figcaption><span class="tb">비상교육 교과서 255쪽</span>지진 발생 데이터 (출처: seismic-explorer.concord.org, 2025년)</figcaption></figure>
+<figure class="fig"><img src="img/p255-volcano.jpg" alt="백두산 화산 활동 감시 (출처: 온라인 지진 과학관, 2025년)"><figcaption><span class="tb">비상교육 교과서 255쪽</span>백두산 화산 활동 감시 (출처: 온라인 지진 과학관, 2025년)</figcaption></figure>
+<figure class="fig"><img src="img/p255-weather.jpg" alt="해수면 온도 분석으로 태풍 감시 (출처: 기상청 날씨누리, 2025년)"><figcaption><span class="tb">비상교육 교과서 255쪽</span>해수면 온도 분석으로 태풍 감시 (출처: 기상청 날씨누리, 2025년)</figcaption></figure>
+</div>
+    <div class="book"><p><b>감염성 질병 확산</b> 감염성 질병은 병원체(바이러스나 세균 등 질병을 일으키는 미생물)가 주로 비말, 공기, 오염된 물체나 음식 등을 통해 퍼진다. 대규모로 발생하면 건강에 큰 피해를 주고 일상생활에도 큰 혼란이 생길 수 있다. 빅데이터 분석으로 감염 경로와 확산 요인을 파악하여 위험 지역을 예측할 수 있다.</p><p><b>화학 물질 유출</b> 유해 화학 물질을 안전하게 관리하지 못했을 때 발생한다. 노출되면 호흡기 질환이나 피부 질환이 생길 수 있고, 자연환경이 오염되어 동식물에도 피해를 줄 수 있다.</p><p><b>운송 수단 사고</b> 자동차, 철도, 선박, 항공기 등에서 발생하며, 주로 안전 규정 위반, 정비 불량 등 사람의 부주의로 일어난다. 사고 기록과 운행 데이터를 분석하여 시간대별, 기상 조건별 위험 요인을 찾아내고 있다.</p><p><b>지진</b> 지각을 이루는 판이 서로 부딪치거나 미끄러질 때 발생하고, 건물과 도로가 파손되고 인명 피해가 발생할 수 있다. 지진계와 위성 관측 자료를 분석하여 지진 발생 패턴을 파악하고 있다.</p><p><b>화산</b> 화산이 폭발하면서 용암, 화산재, 화산 가스 등이 방출된다. 화재, 산사태 등의 피해가 발생하고, 호흡기에 영향을 주거나 항공기 운항을 방해하기도 한다.</p><p><b>기상 재해</b> 비, 바람, 눈 등의 기상 현상으로 생기는 재해·재난으로 태풍, 호우, 폭설, 홍수, 가뭄 등이 해당한다. 농작물 피해, 도로와 시설물 파손, 교통 마비, 정전이 발생할 수 있다.</p></div>
+    <div class="q" data-why="감염성 질병 — 병원체 전파, 화학 물질 — 관리 실패, 운송 수단 — 사람의 부주의, 지진 — 판의 운동, 화산 — 분출물, 기상 재해 — 기상 현상">
+      <div class="q-text"><span class="q-num">7</span>재해·재난과 발생 원인을 짝지어 보자.</div>
+      <table class="data-t mini-t" style="margin-top:6px"><tr><td style="text-align:left">감염성 질병 확산</td><td><select class="blank" data-key="cause1" data-answer="b" data-show="병원체가 비말·공기·오염된 물체로 퍼짐" style="max-width:100%"><option value="">— 발생 원인 고르기 —</option><option value="a">판이 서로 부딪치거나 미끄러짐</option><option value="b">병원체가 비말·공기·오염된 물체로 퍼짐</option><option value="c">유해 화학 물질 관리 실패</option><option value="d">안전 규정 위반·정비 불량</option><option value="e">용암·화산재·화산 가스 방출</option><option value="f">비·바람·눈 등의 기상 현상</option></select></td></tr><tr><td style="text-align:left">화학 물질 유출</td><td><select class="blank" data-key="cause2" data-answer="c" data-show="유해 화학 물질 관리 실패" style="max-width:100%"><option value="">— 발생 원인 고르기 —</option><option value="a">판이 서로 부딪치거나 미끄러짐</option><option value="b">병원체가 비말·공기·오염된 물체로 퍼짐</option><option value="c">유해 화학 물질 관리 실패</option><option value="d">안전 규정 위반·정비 불량</option><option value="e">용암·화산재·화산 가스 방출</option><option value="f">비·바람·눈 등의 기상 현상</option></select></td></tr><tr><td style="text-align:left">운송 수단 사고</td><td><select class="blank" data-key="cause3" data-answer="d" data-show="안전 규정 위반·정비 불량" style="max-width:100%"><option value="">— 발생 원인 고르기 —</option><option value="a">판이 서로 부딪치거나 미끄러짐</option><option value="b">병원체가 비말·공기·오염된 물체로 퍼짐</option><option value="c">유해 화학 물질 관리 실패</option><option value="d">안전 규정 위반·정비 불량</option><option value="e">용암·화산재·화산 가스 방출</option><option value="f">비·바람·눈 등의 기상 현상</option></select></td></tr><tr><td style="text-align:left">지진</td><td><select class="blank" data-key="cause4" data-answer="a" data-show="판이 서로 부딪치거나 미끄러짐" style="max-width:100%"><option value="">— 발생 원인 고르기 —</option><option value="a">판이 서로 부딪치거나 미끄러짐</option><option value="b">병원체가 비말·공기·오염된 물체로 퍼짐</option><option value="c">유해 화학 물질 관리 실패</option><option value="d">안전 규정 위반·정비 불량</option><option value="e">용암·화산재·화산 가스 방출</option><option value="f">비·바람·눈 등의 기상 현상</option></select></td></tr><tr><td style="text-align:left">화산</td><td><select class="blank" data-key="cause5" data-answer="e" data-show="용암·화산재·화산 가스 방출" style="max-width:100%"><option value="">— 발생 원인 고르기 —</option><option value="a">판이 서로 부딪치거나 미끄러짐</option><option value="b">병원체가 비말·공기·오염된 물체로 퍼짐</option><option value="c">유해 화학 물질 관리 실패</option><option value="d">안전 규정 위반·정비 불량</option><option value="e">용암·화산재·화산 가스 방출</option><option value="f">비·바람·눈 등의 기상 현상</option></select></td></tr><tr><td style="text-align:left">기상 재해</td><td><select class="blank" data-key="cause6" data-answer="f" data-show="비·바람·눈 등의 기상 현상" style="max-width:100%"><option value="">— 발생 원인 고르기 —</option><option value="a">판이 서로 부딪치거나 미끄러짐</option><option value="b">병원체가 비말·공기·오염된 물체로 퍼짐</option><option value="c">유해 화학 물질 관리 실패</option><option value="d">안전 규정 위반·정비 불량</option><option value="e">용암·화산재·화산 가스 방출</option><option value="f">비·바람·눈 등의 기상 현상</option></select></td></tr></table>
+    </div>
+    <div class="q" data-why="화산재는 높은 하늘까지 올라가 넓게 퍼지므로 항공기 운항에 영향을 줘요.">
+      <div class="q-text"><span class="q-num">8</span>화산 폭발이 항공기 운항을 방해하는 까닭은 하늘로 퍼진 <span class="choice-group" data-key="v1" data-answer="화산재"><button type="button" class="choice-btn" data-value="용암">용암</button><button type="button" class="choice-btn" data-value="화산재">화산재</button><button type="button" class="choice-btn" data-value="지진파">지진파</button></span>가 비행을 위험하게 하기 때문이다.</div>
+    </div>
+  </section>
+
+  <section class="card" data-part="quiz">
+    <div class="card-title"><span class="badge quiz">스스로 확인하기</span>재해·재난의 발생 원인과 피해 <span class="pg">255쪽</span></div>
+    <div class="q" data-why="빅데이터: 실시간으로 수집되는 방대한 양의 자료">
+      <div class="q-text"><span class="q-num">✔</span><b>개념 확인</b> 실시간으로 수집되는 방대한 양의 ( <input class="blank w-s" data-key="k1" data-answer="빅데이터" style="width:90px"> )을/를 활용하면 재해·재난의 발생 원인, 피해 규모 등을 체계적으로 분석할 수 있다.</div>
+    </div>
+    <div class="q">
+      <div class="q-text"><span class="q-num">💭</span><b>사고력</b> 최근에는 감염성 질병 확산을 예측하기 위해 사람이나 동물의 이동 경로 데이터를 모아 분석하고 있다. 감염성 질병 확산을 막는 데 이러한 데이터를 조사하는 것이 중요한 까닭을 설명해 보자.</div><textarea class="free" data-key="think" rows="3" data-keywords="이동/경로,전파/퍼지,예측/위험 지역" data-model="병원체는 감염된 사람이나 동물이 이동하며 접촉하는 곳으로 퍼진다. 이동 경로 데이터를 분석하면 감염 경로와 확산 요인을 파악해 위험 지역을 미리 예측하고, 그 지역에 방역과 검사를 집중해 확산을 막을 수 있다." placeholder="병원체는 ~을 통해 퍼지므로 이동 경로를 알면 ~"></textarea>
+    </div>
+  </section>
+
+  <section class="card" data-part="submit">
+    <div class="card-title"><span class="badge">제출</span>학생 정보 · 제출하기</div>
+    <div class="card-hint">모든 활동을 마친 뒤 제출하면 전체가 한 번에 채점되고 피드백이 나타나요. 답안은 선생님 스프레드시트(중3 탭)에 기록돼요.</div>
+    <div class="ws-student">
+      <input id="ws-grade" placeholder="학년" inputmode="numeric" value="3">
+      <input id="ws-class" placeholder="반" inputmode="numeric">
+      <input id="ws-number" placeholder="번호" inputmode="numeric">
+      <input class="name" id="ws-name" placeholder="이름">
+    </div>
+    <div class="check-row" style="border-top:none;padding-top:0;margin-top:0">
+      <button class="btn primary" id="ws-submit">제출하고 채점받기</button>
+      <button class="btn ghost" id="ws-reset">처음부터 다시 풀기</button>
+      <span class="score" id="ws-result"></span>
+    </div>
+    <div class="ws-status" id="ws-status"></div>
+    <div class="summary" id="ws-summary"></div>
+  </section>
+
+  <footer>KISPP 과학실 · 프놈펜한국국제학교 · 중학교 과학 3 Ⅶ. 재해·재난과 안전 · 02 재해·재난의 발생 원인과 피해 [9과22-01] · 탐구 활동 '빅데이터를 이용하여 재해·재난 사례 분석하기' · 비상교육 중학 과학 교과서(252~255쪽) 바탕, 교과서 그림 수록(출처 표시) · 빅데이터 탐색기의 월별 자료는 연습용 가상 자료</footer>
+</div>
+
+<script src="../g1-3/livebook.js"></script>
+<script src="../../js/ws-kit.js"></script>
+<script src="../../data/inquiry-g3.js"></script>
+<script src="../../js/inquiry-kit.js"></script>
+<script>
+WS.worksheet = "중3 Ⅶ-02 재해·재난의 발생 원인과 피해";
+const $ = id => document.getElementById(id);
+const picked = id => () => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pk = id => { const b = $(id).querySelector(".picked"); return b ? b.dataset.value : ""; };
+const pks = id => [...$(id).querySelectorAll(".picked")].map(b => b.dataset.value);
+const clean = s => String(s || "").replace(/[<>&]/g, "");
+document.querySelectorAll(".choice-group[id^=self]").forEach(g => WS.custom(g.id, { el: g, value: picked(g.id) }));
+
+const DATA = { rain: [1,1,2,3,4,9,22,26,17,4,2,1], heat: [0,0,0,0,2,8,24,27,6,0,0,0], snow: [18,14,5,1,0,0,0,0,0,0,4,16] };
+const NAME = { rain: "호우·태풍", heat: "폭염", snow: "대설·한파" };
+let K = "", HOV = -1;
+function draw() {
+  const H = 260, g = LB.fit($("cv"), H), c = g.c, W = g.w; c.fillStyle = "#0f1b24"; c.fillRect(0, 0, W, H);
+  const L = 40, R = 14, T = 24, B = 34, pw = W - L - R, ph = H - T - B;
+  c.strokeStyle = "#50646f"; c.beginPath(); c.moveTo(L, T); c.lineTo(L, T + ph); c.lineTo(L + pw, T + ph); c.stroke();
+  c.fillStyle = "#cfe0e6"; c.font = "11px Pretendard, sans-serif";
+  for (let v = 0; v <= 30; v += 10) { const y = T + ph - v / 30 * ph; c.fillText(v, 14, y + 4); c.strokeStyle = "rgba(255,255,255,.08)"; c.beginPath(); c.moveTo(L, y); c.lineTo(L + pw, y); c.stroke(); }
+  c.fillText("건수", 6, 14);
+  const bw = pw / 12;
+  for (let m = 0; m < 12; m++) { c.fillStyle = "#cfe0e6"; c.textAlign = "center"; c.fillText((m + 1) + "월", L + bw * (m + .5), T + ph + 18); c.textAlign = "left";
+    if (!K) continue; const v = DATA[K][m], h = v / 30 * ph;
+    c.fillStyle = m === HOV ? "#ffd23f" : K === "rain" ? "#4aa3ff" : K === "heat" ? "#ff7a45" : "#bfe3ff"; c.fillRect(L + bw * m + 4, T + ph - h, bw - 8, h); }
+  c.fillStyle = "#ffd23f"; c.font = "bold 12px Pretendard, sans-serif"; c.fillText(K ? "○○ 지역 월별 " + NAME[K] + " 발생 건수 (가상 자료, 10년 합계)" : "재해 종류를 골라 보세요", L, 15);
+}
+function hov(e) { if (!K) return; const r = $("cv").getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left, bw = (r.width - 54) / 12, m = Math.floor((x - 40) / bw);
+  HOV = m >= 0 && m < 12 ? m : -1; if (HOV >= 0) $("cv-o").textContent = (HOV + 1) + "월 " + NAME[K] + ": " + DATA[K][HOV] + "건 (가상 자료)"; draw(); }
+$("cv").addEventListener("mousemove", hov); $("cv").addEventListener("click", hov);
+const SEEN = new Set();
+$("dk").addEventListener("click", () => setTimeout(() => { K = pk("dk"); if (K) SEEN.add(K); HOV = -1; $("cv-o").textContent = K ? NAME[K] + " 자료를 읽어 보세요. 가장 많은 달과 가장 적은 달은?" : ""; draw(); }, 0));
+window.addEventListener("resize", draw); draw();
+WS.custom("sim_seen", { el: $("cv"), value: () => [...SEEN].join(",") });
+WS.custom("pick", { el: $("pick"), value: () => pk("pick") });
+
+</script>
+</body>
+</html>

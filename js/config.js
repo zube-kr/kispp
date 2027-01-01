@@ -9,7 +9,7 @@ window.KISPP_CONFIG = {
   // (학년 칸이 비어 있으면 위의 SUBMIT_URL을 씁니다.)
   SUBMIT_URLS: {
     "중1": "https://script.google.com/macros/s/AKfycby7g0MJdkO7jS9Evxtnm9pFwoZxd4u0FUwUucr4zaSGn3HnSAr79ULPaR0fmT_3ngMlAg/exec",
-    "중2": "https://script.google.com/macros/s/AKfycbx2LkRzkVNrprzErKFYLUvSbjQqkS1xLrHV02YcbcBGNqdwb7uQ4mWDtkf4wh0yfa0E1Q/exec",
+    "중2": "https://script.google.com/macros/s/AKfycbwvPkdQFU1qUQgxt5A9CfRiZDj57PKb2HO6q6Uo8H3bjGVnOye8T8BnjnN11Zrannva0g/exec",
     "중3": "https://script.google.com/macros/s/AKfycbytWKer-u6zdAhkOtb8iiY6OyEmv0L5qxT_1zI0kjs7-J48wO4TBh_M3yHk394s5ZUR1A/exec",
     "고1": "https://script.google.com/macros/s/AKfycbzxO5sDWe-V4NWVgdAth1-rYes1XBUsUCgsn-PKXLjh5RkaCJgEHXz8KK44_woGb7JN/exec",
     // 중학교 정보 전용 스프레드시트('프놈펜_중_정보', apps-script/code-info.gs)의 웹 앱 주소.

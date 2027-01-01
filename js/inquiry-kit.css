@@ -229,3 +229,13 @@ section.card.iq-card::before{ content:""; position:absolute; inset:0 0 auto 0; h
 .iq-unit{ border:1px dashed #c4b5fd; border-radius:12px; padding:8px 14px; margin:0 0 10px; background:#fff; }
 .iq-inq{ margin:4px 0 0; font-weight:700; color:#0f766e; }
 .iq-std p{ margin:0; }
+
+/* 카드 하나씩 공개 */
+.iq-rv{ margin:10px 0 12px; }
+.iq-rv ol{ list-style:none; margin:0 0 8px; padding:0; display:grid; gap:6px; }
+.iq-rv li{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:start; border:1px solid var(--line, #d3e3e1); border-radius:12px; padding:9px 12px; font-size:14px; line-height:1.6; }
+.iq-rv li b{ border-radius:8px; padding:1px 9px; background:#eef2ff; color:#3730a3; font-size:13px; white-space:nowrap; }
+.iq-rv li.y b{ background:#dcfce7; color:#166534; }
+.iq-rv li.n b{ background:#fee2e2; color:#991b1b; }
+.iq-rv-bar{ display:flex; gap:6px; flex-wrap:wrap; }
+.iq-rv-bar [disabled]{ opacity:.55; cursor:default; }

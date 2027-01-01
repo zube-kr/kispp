@@ -38,6 +38,8 @@
  *   ② kispp.vercel.app/level.html 에서 교사 키로 [불러오기]를 누르면 '명단' 탭이 저절로 생깁니다.
  *   ③ '명단' 탭에 이름을 적고 다시 [불러오기]를 누르면 확인번호 4자리가 저절로 채워집니다. 학생마다 자기 번호만 알려 주세요.
  *      - 학생이 늘면 맨 아래에 새 줄을 더하고, 떠나면 재적 칸을 X로 바꿉니다. 다른 학생 이름으로 덮어쓰지 마세요(기록이 섞입니다).
+ *   ④ 학생이 워크시트 위쪽에서 확인번호로 연결하면 [중간저장]한 내용이 '중간저장' 탭에 남아 다음 시간에 이어서 할 수 있습니다.
+ *      '중간저장' 탭의 내용 칸은 고치지 마세요. 학생×워크시트마다 한 줄이며 새로 저장하면 바뀝니다.
  *   답과 판정은 '성장기록' 탭에 한 줄씩 쌓이고 지워지지 않아 L2 → L3 같은 변화가 남습니다.
  */
 
@@ -52,6 +54,7 @@ function doPost(e) {
   var act = actionBody_(e);
   if (act && act.action === "ai") return handleAi_(act);
   if (act && act.action === "log") return handleLog_(act);
+  if (act && String(act.action).indexOf("sv") === 0) return handleSv_(act); // 중간저장·이어하기
   if (act && String(act.action).indexOf("lv") === 0) return handleLv_(act); // 개인 확인·레벨·피드백
 
   var lock = LockService.getScriptLock();
@@ -80,7 +83,7 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
-  if (p.action === "status") return json_({ ok: true, lms: 1, lv: 1, grade: GRADE, ai: !!aiConfig_().key });
+  if (p.action === "status") return json_({ ok: true, lms: 1, lv: 1, sv: 1, grade: GRADE, ai: !!aiConfig_().key });
   if (p.action === "dash") return handleDash_(p);
   return ContentService.createTextOutput("KISPP 과학실 " + GRADE + " 답안 저장소가 작동 중입니다. 학생 답안은 워크시트의 [제출] 버튼으로 보내 주세요.");
 }
@@ -502,3 +505,60 @@ function lvSlug_(v) { v = String(v || ""); return /^[a-z]+\d-\d+\/[\w-]{1,60}$/.
 function lvId_(v) { v = String(v || "").replace(/[^\w-]/g, "").slice(0, 40); return v || Utilities.getUuid(); }
 // = 이나 + 로 시작하는 답이 시트에서 수식으로 바뀌지 않게 합니다.
 function lvText_(v, n) { v = clip_(v, n); return /^[=+\-@]/.test(v) ? "'" + v : v; }
+
+
+/* =====================================================================
+ * 중간저장 · 이어하기
+ *   번호 + 확인번호로 들어오면 6시간짜리 임시 표(token)를 주고, 그 표로 자기 워크시트만 저장하고 불러옵니다.
+ * ===================================================================== */
+var SAVE_SHEET = "중간저장";
+var SAVE_CHUNKS = 8, SAVE_CHUNK = 45000; // 한 칸에 5만 자까지만 들어가므로 나누어 담음
+var SAVE_HEADERS = ["저장 시각", "학생ID", "차시", "워크시트", "반", "번호", "이름", "버전", "내용(고치지 마세요)"];
+
+function handleSv_(d) {
+  var cache = CacheService.getScriptCache(), slug = lvSlug_(d.slug), who;
+  if (!slug) return json_({ ok: false, error: "slug", message: "워크시트를 알 수 없어요." });
+  if (d.action === "svLogin") {
+    who = lvStudent_(d);
+    if (who.error) return json_({ ok: false, error: who.error, message: who.message });
+    var token = Utilities.getUuid();
+    cache.put("sv:" + token, who.sid, 21600);
+    return json_({ ok: true, token: token, cls: who.cls, num: who.num, name: who.name, saved: svRead_(who.sid, slug) });
+  }
+  var sid = /^[\w-]{20,60}$/.test(String(d.token || "")) ? cache.get("sv:" + d.token) : "";
+  who = sid ? lvRoster_(false).filter(function (x) { return x.sid === sid && x.on; })[0] : null;
+  if (!who) return json_({ ok: false, error: "login", message: "연결한 지 오래되었어요. 확인번호를 다시 넣어 주세요." });
+  if (d.action === "svLoad") return json_({ ok: true, saved: svRead_(sid, slug) });
+  if (d.action === "svSave") {
+    var data = String(d.data || ""), ver = Number(d.ver);
+    if (!data || !(ver > 0)) return json_({ ok: false, error: "empty", message: "저장할 내용이 없어요." });
+    if (data.length > SAVE_CHUNKS * SAVE_CHUNK) return json_({ ok: false, error: "big", message: "그림이 너무 커서 저장하지 못했어요. 그림을 줄여 주세요." });
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      var sh = tab_(SAVE_SHEET, SAVE_HEADERS, []), row = svFind_(sh, sid, slug);
+      var old = row ? Number(sh.getRange(row, 8).getValues()[0][0]) : 0;
+      // 다른 기기에서 먼저 저장한 내용을 말없이 덮어쓰지 않음
+      if (old && old !== ver && old !== Number(d.base) && !d.force) return json_({ ok: false, error: "conflict", ver: old, message: "다른 기기에서 저장한 내용이 있어요." });
+      var line = [new Date(), sid, slug, clip_(d.ws, 120), who.cls, who.num, who.name, ver];
+      // 조각 앞의 | 는 시트가 숫자나 수식으로 바꾸지 못하게 하는 표시
+      for (var i = 0; i < SAVE_CHUNKS; i++) { var part = data.substr(i * SAVE_CHUNK, SAVE_CHUNK); line.push(part ? "|" + part : ""); }
+      sh.getRange(row || sh.getLastRow() + 1, 1, 1, line.length).setValues([line]);
+      SpreadsheetApp.flush();
+    } finally { lock.releaseLock(); }
+    return json_({ ok: true, ver: ver });
+  }
+  return json_({ ok: false, error: "action" });
+}
+function svFind_(sh, sid, slug) {
+  if (sh.getLastRow() < 2) return 0;
+  var v = sh.getRange(2, 2, sh.getLastRow() - 1, 2).getValues();
+  for (var i = 0; i < v.length; i++) if (String(v[i][0]) === sid && String(v[i][1]) === slug) return i + 2;
+  return 0;
+}
+function svRead_(sid, slug) {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SAVE_SHEET), row = sh ? svFind_(sh, sid, slug) : 0;
+  if (!row) return null;
+  var r = sh.getRange(row, 1, 1, 8 + SAVE_CHUNKS).getValues()[0];
+  return { ver: Number(r[7]), data: r.slice(8).map(function (c) { return String(c).slice(1); }).join("") };
+}

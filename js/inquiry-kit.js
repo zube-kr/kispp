@@ -20,7 +20,7 @@
   var GRADE_NO = (CFG.GRADE_TAB || "").replace(/[^0-9]/g, "") || "1";
   var SKEY = "kispp-student", QKEY = "kispp-lms-queue", AKEY = "kispp-ai-count:" + SLUG, IKEY = "kispp-iq:" + SLUG;
   var NAMES = (DATA && DATA.names) || ["지호", "서아"];
-  var server = { checked: false, lms: false, ai: false };
+  var server = { checked: false, lms: false, ai: false, sv: false };
   var state = load(IKEY) || {};
 
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -41,9 +41,9 @@
     if (!URL_) { server.checked = true; return Promise.resolve(server); }
     return fetch(URL_ + (URL_.indexOf("?") < 0 ? "?" : "&") + "action=status", { cache: "no-store" })
       .then(function (r) { return r.text(); })
-      .then(function (t) { var j = JSON.parse(t); server.lms = !!j.lms; server.ai = !!j.ai; })
+      .then(function (t) { var j = JSON.parse(t); server.lms = !!j.lms; server.ai = !!j.ai; server.sv = !!j.sv && ON_WORK; })
       .catch(function () {})
-      .then(function () { server.checked = true; paintLink(); paintAi(); if (server.lms) flush(); return server; });
+      .then(function () { server.checked = true; paintLink(); paintAi(); if (server.lms) flush(); resume(); return server; });
   }
 
   function queue() { return load(QKEY) || []; }
@@ -124,33 +124,258 @@
   }
 
   function linkBar() {
-    var s = student();
     var b = el("div", "iq-link");
-    b.innerHTML = '<div class="iq-link-t"><b>🔗 내 학습 기록 연결</b><span id="iq-link-st"></span></div>' +
-      '<div class="iq-link-f"><label>학년<input value="' + esc(CFG.GRADE_TAB && CFG.GRADE_TAB !== "기타" ? CFG.GRADE_TAB : GRADE_NO) + '" disabled></label>' +
-      '<label>반<input id="iq-cls" inputmode="numeric" maxlength="2" value="' + esc(s.cls || "") + '"></label>' +
-      '<label>번호<input id="iq-num" inputmode="numeric" maxlength="2" value="' + esc(s.num || "") + '"></label>' +
-      '<label class="nm">이름<input id="iq-name" maxlength="10" value="' + esc(s.name || "") + '"></label>' +
-      '<button type="button" class="btn main small" id="iq-link-btn">연결하기</button></div>';
-    b.querySelector("#iq-link-btn").addEventListener("click", function () {
-      var v = function (id) { return b.querySelector(id).value.trim(); };
-      if (!v("#iq-cls") || !v("#iq-num") || !v("#iq-name")) { alert("반, 번호, 이름을 모두 적어 주세요."); return; }
-      save(SKEY, { cls: v("#iq-cls"), num: v("#iq-num"), name: v("#iq-name") });
-      syncSubmitFields(); flush(); paintLink();
-    });
+    b.innerHTML = '<div class="iq-link-t"><b>🔗 내 학습 기록 연결</b><span id="iq-link-st" role="status"></span></div>' +
+      '<form class="iq-link-f"><label>학년<input value="' + esc(CFG.GRADE_TAB && CFG.GRADE_TAB !== "기타" ? CFG.GRADE_TAB : GRADE_NO) + '" disabled></label>' +
+      '<label>반<input id="iq-cls" inputmode="numeric" maxlength="2" autocomplete="off"></label>' +
+      '<label>번호<input id="iq-num" inputmode="numeric" maxlength="2" autocomplete="off"></label>' +
+      '<label class="nm">이름<input id="iq-name" maxlength="10" autocomplete="off"></label>' +
+      '<label class="pin" hidden>확인번호<input id="iq-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>' +
+      '<button type="submit" class="btn main small" id="iq-link-btn">연결하기</button>' +
+      '<button type="button" class="btn small" id="iq-save-btn" hidden>💾 중간저장</button>' +
+      '<button type="button" class="btn ghost small" id="iq-out-btn" hidden>로그아웃</button></form>';
+    b.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); login(b); });
+    b.querySelector("#iq-save-btn").addEventListener("click", function () { saveWork(true); });
+    b.querySelector("#iq-out-btn").addEventListener("click", logout);
     return b;
   }
   function paintLink() {
     var st = document.getElementById("iq-link-st");
     if (!st) return;
-    var s = student(), q = queue().length;
-    var txt = !s.name ? "반·번호·이름을 적으면 내 생각이 선생님께 전달돼요."
+    var s = student(), on = !!s.name, q = queue().length, tk = !!token(), g = function (id) { return document.getElementById(id); };
+    st.textContent = linkMsg || (!on ? (server.sv ? "반·번호·확인번호로 연결하면 다음 시간에 이어서 할 수 있어요." : "반·번호·이름을 적으면 내 생각이 선생님께 전달돼요.")
       : !server.checked ? "연결 확인 중…"
-      : server.lms ? "✅ " + s.cls + "반 " + s.num + "번 " + s.name + " · 단계별 생각이 선생님 대시보드에 기록돼요" + (q ? " (보내는 중 " + q + ")" : "")
-      : "💾 " + s.name + " · 선생님 기록 서버 준비 전이라 이 기기에 저장해 둘게요" + (q ? " (" + q + "개)" : "");
-    st.textContent = txt;
-    st.className = s.name && server.lms ? "ok" : "";
+      : (server.lms ? "✅ " + s.cls + "반 " + s.num + "번 " + s.name + " · 단계별 생각이 선생님 대시보드에 기록돼요" + (q ? " (보내는 중 " + q + ")" : "")
+        : "💾 " + s.name + " · 선생님 기록 서버 준비 전이라 이 기기에 저장해 둘게요" + (q ? " (" + q + "개)" : "")) +
+        (server.sv && !tk ? " · 확인번호를 넣으면 다른 기기에서도 이어 할 수 있어요" : ""));
+    st.className = linkMsg ? "bad" : on && server.lms ? "ok" : "";
+    [["iq-cls", s.cls], ["iq-num", s.num], ["iq-name", s.name]].forEach(function (x) { var e = g(x[0]); e.disabled = on; if (on) e.value = x[1] || ""; });
+    g("iq-pin").parentNode.hidden = !server.sv || (on && tk);
+    var btn = g("iq-link-btn"), need = on && server.sv && !tk;
+    btn.textContent = busyLink ? "확인 중…" : need ? "확인번호 확인" : on ? "✓ 연결됨" : "연결하기";
+    btn.disabled = busyLink || (on && !need);
+    btn.classList.toggle("linked", on && !need);
+    g("iq-save-btn").hidden = g("iq-out-btn").hidden = !on;
+    paintWork();
   }
+
+  // ── 중간저장 · 이어하기 ──────────────────────────────
+  // 확인번호로 연결하면 학년 시트에, 이름만으로 연결하면 이 기기에만 저장합니다.
+  // 확인번호는 어디에도 저장하지 않고, 6시간짜리 임시 표(token)만 이 탭에 둡니다.
+  // 가상 실험의 조작과 측정 표는 저장하지 않습니다(글·빈칸·고르기·순서·그림만).
+  var WKEY = "kispp-wk:" + SLUG, TKEY = "kispp-sv", ON_WORK = !!DATA && !PART && !EMBED;
+  var work = load(WKEY) || { base: 0, dirty: 0 }, lastJson = "", initBody = "", leaving = false, busyLink = false, saving = null, linkMsg = "", tidyT = 0;
+  function token() { try { var t = JSON.parse(sessionStorage.getItem(TKEY) || "null"); return t && t.own === own() ? t.token : ""; } catch (e) { return ""; } }
+  function setToken(t) { try { if (t) sessionStorage.setItem(TKEY, JSON.stringify({ token: t, own: own() })); else sessionStorage.removeItem(TKEY); } catch (e) {} }
+  function own() { var s = student(); return s.name ? [s.cls, s.num, s.name].join("-") : ""; }
+  function post(body) {
+    return fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.text(); }).then(function (t) { return JSON.parse(t); });
+  }
+  function when(v) { var d = new Date(v), p = function (n) { return (n < 10 ? "0" : "") + n; }; return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + d.getHours() + ":" + p(d.getMinutes()); }
+  // 워크시트 본문의 답 칸 (탐구 카드의 답은 state 에 따로 있음)
+  function inBody(e) { return !e.closest(".iq-card, .iq-link, .iq-ai, .iq-rail, .iq-wk, .lv-box, [data-part=submit]") && !/^(ws-(grade|class|number|name)|stuName)$/.test(e.id); }
+  function fields() {
+    var n = 0, seen = {};
+    return Array.prototype.filter.call(document.querySelectorAll("input, select, textarea"), function (e) { return inBody(e) && !/^(file|password|button|submit|reset)$/.test(e.type); })
+      .map(function (e) {
+        var k = e.id ? "#" + e.id : e.dataset.key ? "@" + e.dataset.key : "n" + n++;
+        if (seen[k]) k += "~" + seen[k]++; else seen[k] = 1; // 같은 이름의 칸이 둘 이상일 때
+        return { k: k, e: e, box: /^(checkbox|radio)$/.test(e.type) }; });
+  }
+  function picks() {
+    return Array.prototype.filter.call(document.querySelectorAll("[data-value]"), inBody).map(function (e) {
+      var g = e.parentNode.closest("[data-key], [id]");
+      return { k: (g ? g.dataset.key || g.id : "") + "|" + e.dataset.value, e: e };
+    });
+  }
+  function orders() { return Array.prototype.filter.call(document.querySelectorAll(".order-list[data-key]"), inBody); }
+  function readBody() {
+    var b = { f: {}, p: [], o: {} };
+    fields().forEach(function (x) { b.f[x.k] = x.box ? x.e.checked : x.e.value; });
+    picks().forEach(function (x) { if (x.e.classList.contains("picked")) b.p.push(x.k); });
+    orders().forEach(function (l) { b.o[l.dataset.key] = Array.prototype.map.call(l.children, function (li) { return li.dataset.id; }); });
+    return b;
+  }
+  function writeBody(b) {
+    if (!b) return;
+    fields().forEach(function (x) {
+      if (!b.f || !(x.k in b.f)) return;
+      var v = b.f[x.k];
+      if ((x.box ? x.e.checked : x.e.value) === v) return;
+      if (x.box) x.e.checked = v; else x.e.value = v;
+      ["input", "change"].forEach(function (n) { x.e.dispatchEvent(new Event(n, { bubbles: true })); });
+    });
+    picks().forEach(function (x) { x.e.classList.toggle("picked", (b.p || []).indexOf(x.k) >= 0); });
+    orders().forEach(function (l) {
+      ((b.o || {})[l.dataset.key] || []).forEach(function (id) { var li = Array.prototype.find.call(l.children, function (c) { return c.dataset.id === id; }); if (li) l.appendChild(li); });
+      Array.prototype.forEach.call(l.children, function (li, i) { var o = li.querySelector(".ord"); if (o) o.textContent = i + 1; });
+    });
+  }
+  function snap() { return JSON.stringify({ iq: state, body: readBody() }); }
+  function hasWork() { return Object.keys(state).some(function (k) { return k !== "done"; }) || JSON.stringify(readBody()) !== initBody; }
+  function touch() { clearTimeout(tidyT); tidyT = setTimeout(tidy, 500); }
+  // 바뀐 것이 있으면 이 기기에 바로 적어 둠(새로고침해도 남게)
+  function tidy() {
+    clearTimeout(tidyT);
+    if (leaving || !ON_WORK || !own()) return;
+    var j = snap();
+    if (j === lastJson) return;
+    lastJson = j; work.dirty = 1; work.own = own(); work.body = JSON.parse(j).body; save(WKEY, work); paintWork();
+  }
+  // 불러온 내용을 적어 두고 화면을 다시 열면 카드가 그 내용으로 만들어짐
+  function applyWork(data, ver, kept) {
+    var d; try { d = JSON.parse(data); } catch (e) { toast("저장된 내용을 읽지 못했어요."); return; }
+    leaving = true;
+    save(IKEY, d.iq || {}); save(WKEY, { own: own(), base: ver || 0, dirty: kept ? 1 : 0, at: kept || ver, body: d.body });
+    blank(); location.reload();
+  }
+  function askLoad(ver) { return confirm(when(ver) + "에 저장한 내용이 있어요. 불러올까요?\n\n확인: 저장한 내용으로 이어서 하기\n취소: 지금 화면의 내용으로 계속하기"); }
+  function merge(saved) {
+    if (!saved || !saved.ver || saved.ver === work.base) return;
+    if (saved.ver === work.sent) { work.base = saved.ver; if (work.sentJson === hash(lastJson)) work.dirty = 0; save(WKEY, work); paintWork(); return; }
+    if (!hasWork() || (work.base && !work.dirty) || askLoad(saved.ver)) applyWork(saved.data, saved.ver);
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+  function keepKey(o, slug) { return "kispp-keep:" + o + ":" + slug; }
+
+  function login(b) {
+    var v = function (id) { return b.querySelector(id).value.trim(); }, pin = v("#iq-pin");
+    linkMsg = "";
+    if (server.sv && pin) {
+      if (!v("#iq-num")) { linkMsg = "번호를 적어 주세요."; paintLink(); return; }
+      busyLink = true; paintLink();
+      post({ action: "svLogin", num: v("#iq-num"), pin: pin, slug: SLUG }).then(function (j) {
+        busyLink = false; b.querySelector("#iq-pin").value = "";
+        if (!j.ok) { linkMsg = j.message || "연결하지 못했어요."; paintLink(); return; }
+        linked({ cls: j.cls, num: j.num, name: j.name }); setToken(j.token); paintLink();
+        var k = load(keepKey(own(), SLUG));
+        if (k && (!j.saved || k.at > j.saved.ver)) openKept(k, j.saved ? j.saved.ver : 0); else merge(j.saved);
+      }).catch(function () { busyLink = false; linkMsg = "연결이 되지 않았어요. 잠시 뒤 다시 눌러 주세요."; paintLink(); });
+      return;
+    }
+    if (own()) { linkMsg = "확인번호 4자리를 적어 주세요."; paintLink(); return; }
+    if (!v("#iq-cls") || !v("#iq-num") || !v("#iq-name")) { linkMsg = server.sv ? "확인번호를 적거나, 확인번호가 없으면 이름을 적어 주세요." : "반, 번호, 이름을 모두 적어 주세요."; paintLink(); return; }
+    linked({ cls: v("#iq-cls"), num: v("#iq-num"), name: v("#iq-name") }); paintLink();
+    var k = load(keepKey(own(), SLUG));
+    if (k && k.pin) toast("이 기기에 저장한 내용이 있어요. 확인번호를 넣으면 이어서 할 수 있어요.");
+    else if (k) openKept(k, 0);
+  }
+  // 로그아웃할 때 서버에 못 보내고 이 기기에 남겨 둔 내용을 이어서 하기
+  function openKept(k, base) {
+    if (hasWork() && !askLoad(k.at)) return;
+    try { localStorage.removeItem(keepKey(own(), SLUG)); } catch (e) {}
+    applyWork(JSON.stringify(k), base, k.at);
+  }
+  function linked(s) {
+    save(SKEY, s); syncSubmitFields(); flush();
+    if (hasWork()) { lastJson = ""; tidy(); } else lastJson = snap();
+  }
+
+  function sendWork(slug, ws, data, w, force) {
+    var ver = Date.now();
+    w.sent = ver; w.sentJson = hash(data); save("kispp-wk:" + slug, w);
+    return post({ action: "svSave", token: token(), slug: slug, ws: ws, data: data, ver: ver, base: w.base || 0, force: !!force }).then(function (j) {
+      if (j.ok) { w.base = ver; w.at = ver; if (slug !== SLUG || data === lastJson) w.dirty = 0; save("kispp-wk:" + slug, w); }
+      return j;
+    });
+  }
+  // by: 학생이 직접 누름. 저절로 저장할 때는 묻거나 알리지 않음. 저장에 성공하면 true
+  function saveWork(by, force) {
+    if (!ON_WORK) return Promise.resolve(false);
+    if (!own()) { needStudent(); toast("먼저 내 학습 기록을 연결해요."); return Promise.resolve(false); }
+    tidy();
+    if (!token()) {
+      work.at = Date.now(); work.dirty = 0; save(WKEY, work); paintWork();
+      if (by) toast(server.sv ? "이 기기에 저장했어요. 확인번호를 넣으면 다른 기기에서도 이어 할 수 있어요." : "이 기기에 저장했어요. 다음에도 이 기기로 이어서 해요.");
+      return Promise.resolve(true);
+    }
+    if (saving) return saving.then(function () { return saveWork(by, force); });
+    if (!work.dirty && work.base && !force) { if (by) toast("모두 저장되어 있어요."); return Promise.resolve(true); }
+    saving = sendWork(SLUG, wsName(), lastJson || (lastJson = snap()), work, force).then(function (j) {
+      saving = null;
+      if (j.ok) { paintWork(); if (by) toast("저장했어요. 다음 시간에 번호와 확인번호로 이어서 해요."); return true; }
+      if (j.error === "conflict" && by && confirm("다른 기기에서 " + when(j.ver) + "에 저장한 내용이 있어요.\n지금 화면의 내용으로 바꿔 저장할까요?")) return saveWork(by, true);
+      if (j.error === "login") { setToken(""); paintLink(); }
+      paintWork(); if (by) toast(j.message || "저장하지 못했어요.");
+      return false;
+    }).catch(function () { saving = null; paintWork(); if (by) toast("저장하지 못했어요. 쓴 내용은 이 기기에 남아 있어요. 잠시 뒤 다시 눌러 주세요."); return false; });
+    paintWork();
+    return saving;
+  }
+  function blank() {
+    document.querySelectorAll("input, textarea").forEach(function (e) { if (/^(checkbox|radio)$/.test(e.type)) e.checked = e.defaultChecked; else if (e.type !== "file") e.value = e.defaultValue; });
+  }
+  // 로그아웃: 이 학생의 워크시트를 모두 저장한 뒤, 다음 학생에게 보이지 않게 기기에서 지움
+  function logout() {
+    var btn = document.getElementById("iq-out-btn"), who = own(), tk = token();
+    btn.disabled = true; btn.textContent = "저장하는 중…";
+    flush();
+    saveWork(false).then(function (ok) {
+      var left = ok ? [] : [SLUG], jobs = [], slugs = {};
+      Object.keys(localStorage).forEach(function (k) { var m = k.match(/^kispp-(?:iq|wk):(.+)$/); if (m) slugs[m[1]] = 1; });
+      Object.keys(slugs).forEach(function (s) {
+        var w = s === SLUG ? work : load("kispp-wk:" + s), d = { iq: load("kispp-iq:" + s) || {}, body: w && w.body };
+        if (tk && w && w.own === who) {
+          if (s !== SLUG && w.dirty) jobs.push(sendWork(s, s, JSON.stringify(d), w).then(function (j) { if (!j.ok) left.push(s); }, function () { left.push(s); }));
+        } else if (Object.keys(d.iq).length || d.body) { d.at = Date.now(); d.pin = w && w.base ? 1 : 0; save(keepKey(who, s), d); }
+      });
+      return Promise.all(jobs).then(function () {
+        if (left.length && !confirm("저장하지 못한 내용이 있어요. 지금 로그아웃하면 그 내용은 사라져요. 그래도 로그아웃할까요?")) { btn.disabled = false; btn.textContent = "로그아웃"; return; }
+        leaving = true; setToken("");
+        Object.keys(slugs).forEach(function (s) { localStorage.removeItem("kispp-iq:" + s); localStorage.removeItem("kispp-wk:" + s); });
+        localStorage.removeItem(SKEY); blank(); scrollTo(0, 0); location.reload();
+      });
+    });
+  }
+
+  function workButton() {
+    var w = el("div", "iq-wk", '<span class="iq-wk-msg" role="status" hidden></span><button type="button"><b>💾 중간저장</b><small></small></button>');
+    w.querySelector("button").addEventListener("click", function () { saveWork(true); });
+    document.body.appendChild(w);
+  }
+  var toastT = 0;
+  function toast(t) { var m = document.querySelector(".iq-wk-msg"); if (!m) return; m.textContent = t; m.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { m.hidden = true; }, 5000); }
+  function paintWork() {
+    var s = document.querySelector(".iq-wk small"); if (!s) return;
+    s.textContent = saving ? "저장하는 중…" : !own() ? "연결하면 쓸 수 있어요" : work.dirty ? "저장할 내용이 있어요" : work.at ? when(work.at) + " 저장" : "";
+  }
+  function startWork() {
+    if (!ON_WORK) return;
+    workButton();
+    // 워크시트 자체 스크립트가 칸을 모두 만든 다음에 답을 채움
+    setTimeout(function () {
+      initBody = JSON.stringify(readBody());
+      if (own() && work.own === own()) writeBody(work.body);
+      lastJson = snap();
+      if (own() && work.own !== own() && hasWork()) { lastJson = ""; tidy(); }
+      ["input", "change", "click", "pointerup"].forEach(function (n) { document.addEventListener(n, touch); });
+      paintLink();
+      ready = true; resume();
+    }, 0);
+    setInterval(function () { if (token() && work.dirty) saveWork(false); }, 120000);
+    window.addEventListener("pagehide", function () {
+      if (leaving) return;
+      tidy();
+      if (!token() || !work.dirty || !navigator.sendBeacon) return;
+      var ver = Date.now(), body = JSON.stringify({ action: "svSave", token: token(), slug: SLUG, ws: wsName(), data: lastJson, ver: ver, base: work.base || 0 });
+      work.sent = ver; work.sentJson = hash(lastJson); save(WKEY, work);
+      try { navigator.sendBeacon(URL_, new Blob([body], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+    });
+  }
+  // 이미 연결된 채로 다른 워크시트를 열었을 때, 저장해 둔 내용이 있으면 이어서 보여 줌
+  var ready = false, resumed = false;
+  function resume() {
+    if (!ready || resumed || !server.sv || !token()) return;
+    resumed = true;
+    post({ action: "svLoad", token: token(), slug: SLUG }).then(function (j) {
+      if (j.ok) { merge(j.saved); if (!leaving && work.dirty) saveWork(false); } else if (j.error === "login") { setToken(""); paintLink(); }
+    }).catch(function () {});
+  }
+  window.KISPP_WORK = {
+    // [처음부터 다시 풀기]: 본문의 답만 지움
+    reset: function () { if (!ON_WORK || !own()) return; leaving = true; work.body = null; work.dirty = 1; work.own = own(); save(WKEY, work); blank(); }
+  };
   function syncSubmitFields() {
     var s = student(), set = function (id, v) { var e = document.getElementById(id); if (e && v && !e.value) e.value = v; };
     set("ws-class", s.cls); set("ws-number", s.num); set("ws-name", s.name);
@@ -705,7 +930,7 @@
     },
     reflect: function (id, st, n, m) {
       var c = stageCard(id, st, n, m, "자기·동료 성찰", "새로 알게 된 것, 헷갈리는 것, 모둠에서 내가 한 일을 돌아봐요.");
-      var Q = [["IQ_알게된것", "💡 새롭게 알게 된 것"], ["IQ_헷갈림", "🌀 아직 헷갈리는 것"]].concat(m.team ? [["IQ_기여", "🤝 모둠에서 내가 맡은 일과 친구에게 고마운 점"]] : []);
+      var Q = [["IQ_성찰_알게된것", "💡 새롭게 알게 된 것"], ["IQ_성찰_헷갈림", "🌀 아직 헷갈리는 것"]].concat(m.team ? [["IQ_기여", "🤝 모둠에서 내가 맡은 일과 친구에게 고마운 점"]] : []);
       c.insertAdjacentHTML("beforeend", Q.map(function (q) { return '<div class="iq-q"><div class="iq-qt">' + q[1] + '</div>' + ta(q[0], "", 2) + '</div>'; }).join("") +
         '<div class="iq-q"><div class="iq-qt">📏 학습을 마친 지금, 나의 이해 정도</div>' + conf("conf2", state.conf2) + '</div>');
       saveRow(c, "성찰 기록하기", function (msg) {
@@ -1004,7 +1229,7 @@
   }
   function finish() {
     syncSubmitFields();
-    paintRail(); paintLink();
+    paintRail(); startWork(); paintLink();
     // 레일: 화면에 보이는 단계 표시
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (ents) {

@@ -27,7 +27,7 @@
 .lv-fb{ border-left:4px solid #0e7c80; background:#f4fafa; border-radius:0 11px 11px 0; padding:11px 14px; margin:10px 0; }
 .lv-fb b{ display:block; font-size:13px; color:#0e6569; }
 .lv-old{ font-size:14px; color:#56696b; white-space:pre-wrap; overflow-wrap:anywhere; }
-body.lv-solo .iq-fab, body.lv-solo .iq-ai{ display:none !important; }
+body.lv-solo .iq-fab, body.lv-solo .iq-ai, body.lv-solo .iq-wk{ display:none !important; }
 .lv-box h3{ font-size:16px; margin:12px 0 8px; }
 .lv-unit{ border:1px solid #dde8e7; border-radius:11px; padding:4px 13px; margin-bottom:7px; } .lv-unit summary{ cursor:pointer; font-weight:700; padding:8px 0; } .lv-unit .lv-opts{ padding-bottom:10px; }
 @media (max-width:480px){ .lv-box{ padding:16px 14px; } .lv-steps li{ font-size:12.5px; } }

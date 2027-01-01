@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 레벨과 피드백 · KISPP 과학실</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{ --ink:#1f2b33; --sub:#5d6c75; --line:#dbe3e7; --bg:#f3f6f7; --a:#0b5f78; --l1:#f6c9c4; --l2:#f9dfa8; --l3:#bcd9f5; --l4:#b5e3c6; }
+*{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--ink); font-family:Pretendard,"Noto Sans KR",sans-serif; line-height:1.6; }
+button,input,select,textarea{ font:inherit; color:inherit; } a{ color:var(--a); }
+header{ background:#0b4a5e; color:#fff; } header a{ color:#fff; font-size:14px; }
+.in{ max-width:1180px; margin:0 auto; padding:18px 20px; }
+header h1{ font-size:25px; margin:4px 0 10px; letter-spacing:-.02em; }
+.bar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.bar input{ width:180px; padding:9px 12px; border:1px solid #fff; border-radius:9px; background:#fff; color:var(--ink); }
+.btn{ cursor:pointer; min-height:42px; padding:8px 15px; border-radius:9px; border:1px solid var(--a); background:#fff; color:var(--a); font-weight:700; }
+.btn.main{ background:var(--a); color:#fff; } .btn:disabled{ opacity:.55; cursor:default; }
+.tabs{ display:flex; gap:6px; margin-bottom:16px; flex-wrap:wrap; } .tabs .btn[aria-pressed=true]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.pan{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px; }
+h2{ font-size:19px; margin:0 0 6px; } h3{ font-size:16.5px; margin:0; } .note{ color:var(--sub); font-size:14px; margin:4px 0; }
+.scroll{ overflow-x:auto; } table{ border-collapse:separate; border-spacing:4px; font-size:14px; }
+.map th{ text-align:center; font-weight:700; font-size:13px; padding:4px 6px; vertical-align:bottom; min-width:84px; line-height:1.35; } .map th.nm{ text-align:left; min-width:92px; position:sticky; left:0; background:#fff; } .map tbody th{ vertical-align:middle; }
+.map td{ padding:0; } .map .std{ background:#eef3f5; border-radius:7px; }
+.cell{ width:100%; min-height:44px; border:1px solid transparent; border-radius:8px; cursor:pointer; background:#edf1f3; color:var(--sub); font-weight:700; font-size:13.5px; padding:4px; }
+.cell.l1,.lv.l1{ background:var(--l1); color:#651a12; } .cell.l2,.lv.l2{ background:var(--l2); color:#573a00; } .cell.l3,.lv.l3{ background:var(--l3); color:#0d3a63; } .cell.l4,.lv.l4{ background:var(--l4); color:#0d4a27; }
+.cell.wait{ border:2px dashed var(--a); color:var(--a); } .cell:not(.l1):not(.l2):not(.l3):not(.l4).wait{ background:#fff; }
+.cell small{ display:block; font-weight:600; font-size:11.5px; }
+.keys{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px; margin:8px 0; } .lv{ display:inline-block; padding:1px 9px; border-radius:6px; font-weight:800; font-size:13px; }
+.todo{ margin:0; padding-inline-start:1.2em; } .todo button{ border:0; background:none; padding:0; color:var(--a); text-decoration:underline; text-underline-offset:3px; cursor:pointer; text-align:left; }
+.crit{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:10px; } .crit div{ border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:14px; }
+.stu{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+.ans{ font-size:15px; white-space:pre-wrap; overflow-wrap:anywhere; margin:2px 0 9px; } .ans b,.lab{ display:block; font-size:13px; color:var(--sub); font-weight:700; }
+.flag{ display:inline-block; background:#fff3e2; color:#7a4100; border-radius:6px; font-size:13px; font-weight:700; padding:2px 9px; margin:0 5px 5px 0; } .flag.ok{ background:#e7f5ec; color:#14532d; }
+.pick{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:4px 0 10px; } .pick button{ cursor:pointer; min-height:46px; border-radius:9px; border:2px solid var(--line); background:#fff; font-weight:800; font-size:14px; }
+.pick button[aria-pressed=true]{ border-color:var(--ink); } .pick button[aria-pressed=true].l1{ background:var(--l1); } .pick button[aria-pressed=true].l2{ background:var(--l2); } .pick button[aria-pressed=true].l3{ background:var(--l3); } .pick button[aria-pressed=true].l4{ background:var(--l4); }
+textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padding:9px 11px; background:#fff; resize:vertical; font-size:15px; font-weight:400; color:var(--ink); } select.s{ width:auto; max-width:100%; }
+.hist{ font-size:14px; border-left:3px solid var(--line); padding-left:12px; margin:8px 0; } .demo{ background:#fff3e2; color:#7a4100; border-radius:10px; padding:9px 13px; font-weight:700; margin-bottom:14px; }
+.msg{ font-weight:700; font-size:14px; min-height:1.4em; } .bad{ color:#b42318; }
+#sheet{ display:none; }
+@media (max-width:760px){ .stu,.crit{ grid-template-columns:minmax(0,1fr); } .in{ padding:16px 14px; } .pan{ padding:15px 13px; } }
+@media print{ body{ background:#fff; } header,main{ display:none; } #sheet{ display:block; font-size:12.5pt; line-height:1.55; } #sheet h1{ font-size:17pt; margin:0 0 4mm; } #sheet .ln{ border-bottom:1px solid #999; height:10mm; } #sheet ol{ list-style:none; padding:0; margin:2mm 0 4mm; } #sheet table{ border-collapse:collapse; } #sheet td{ border:1px solid #777; padding:1.5mm 5mm; } @page{ size:A4; margin:15mm; } }
+</style>
+<script src="js/config.js"></script>
+<script src="data/assess-g2.js"></script>
+<script src="data/assess-g2-key.js"></script>
+<script src="js/level-kit.js"></script>
+</head>
+<body>
+<header><div class="in">
+  <a href="./">← KISPP 과학실</a>
+  <h1>학습 레벨과 피드백</h1>
+  <div class="bar"><span>중2 · 전기와 자기</span><input id="key" type="password" placeholder="교사 키" aria-label="교사 키" autocomplete="current-password"><button class="btn" id="go">불러오기</button><button class="btn" id="demo">예시 데이터로 보기</button></div>
+</div></header>
+<main class="in" id="main"></main>
+<div id="sheet"></div>
+<script>
+(function () {
+  var A = window.KISPP_ASSESS, K = window.KISPP_ASSESS_KEY, L = window.KISPP_LEVEL, esc = L.esc, NAMES = L.NAMES;
+  var SL = Object.keys(A), URL_ = ((window.KISPP_CONFIG || {}).SUBMIT_URLS || {})["중2"] || "";
+  var $ = function (id) { return document.getElementById(id); };
+  var D = null, KEY = "", DEMO = false, VIEW = "map", CUR = SL[0], STU = "", draft = {};
+  try { $("key").value = sessionStorage.getItem("kispp-tkey") || ""; } catch (e) {}
+  var lv = function (n, t) { return '<span class="lv l' + n + '">L' + n + (t ? " " + NAMES[n - 1] : "") + '</span>'; };
+  var day = function (t) { var d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); };
+  var mine = function (sid) { return D.rows.filter(function (r) { return r.sid === sid; }); };
+  var sum = function (sid, slug) { return L.summary(mine(sid), slug); };
+
+  function intro(err) {
+    $("main").innerHTML = (err ? '<div class="pan bad"><b>' + esc(err) + '</b></div>' : "") + '<div class="pan"><h2>처음 한 번만 준비해요</h2><ol style="margin:6px 0;padding-inline-start:1.3em">' +
+      '<li>중2 시트의 Apps Script에 <b>apps-script/code-g2.gs</b>의 새 코드를 붙여넣고, 배포 관리에서 <b>새 버전</b>으로 올려요.</li>' +
+      '<li>여기서 교사 키로 [불러오기]를 누르면 시트에 <b>명단</b> 탭이 생겨요.</li>' +
+      '<li>명단 탭에 학생 이름을 적고 다시 [불러오기]를 누르면 확인번호가 채워져요. 학생마다 자기 번호만 알려 줘요.</li></ol>' +
+      '<p class="note">준비하기 전에는 [예시 데이터로 보기]로 화면을 미리 볼 수 있어요.</p></div>';
+  }
+  intro();
+  function use(j) { D = { roster: j.roster || [], rows: j.rows || [] }; if (!D.roster.some(function (s) { return s.sid === STU; })) STU = (D.roster[0] || {}).sid || ""; }
+  $("go").onclick = function () {
+    KEY = $("key").value.trim(); if (!KEY) { $("key").focus(); return; }
+    try { sessionStorage.setItem("kispp-tkey", KEY); } catch (e) {}
+    DEMO = false; draft = {}; $("main").innerHTML = '<div class="pan">불러오는 중…</div>';
+    L.ready(URL_).then(function (ok) {
+      if (!ok) throw new Error("중2 시트의 Apps Script가 아직 새 버전이 아니거나 연결되지 않았어요.");
+      return L.post(URL_, { action: "lvDash", key: KEY });
+    }).then(function (j) { if (!j.ok) throw new Error(j.message || "불러오지 못했어요."); use(j); if (!D.roster.length) return intro("명단 탭에 학생 이름을 적은 뒤 다시 불러와 주세요."); draw(); })
+      .catch(function (e) { intro(e.message === "Failed to fetch" ? "연결이 되지 않았어요. 잠시 뒤 다시 눌러 주세요." : e.message); });
+  };
+  $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") $("go").click(); });
+  $("demo").onclick = function () { DEMO = true; draft = {}; VIEW = "map"; use(demoData()); draw(); };
+
+  // 핵심어로 본 레벨 제안. 첫 답에만 붙이고, 결정은 선생님이 함.
+  function suggest(slug, a) {
+    var k = K[slug], i = "ABCD".indexOf(String(a.pick).charAt(0)), right = i === k.ans;
+    var hit = function (ks, t) { return ks.map(function (x) { return { n: x[0], ok: x[1].test(t || "") }; }); };
+    var w = hit(k.keys, a.why), u = hit(k.upKeys, a.up), all = function (x) { return x.every(function (y) { return y.ok; }); };
+    return { right: right, mis: right ? "" : k.mis[i] || "", why: w, level: !right ? 1 : !all(w) ? 2 : a.up && all(u) ? 4 : 3 };
+  }
+  function first(s) { return s.rows.filter(function (r) { return !r.level && r.pick; })[0] || null; }
+
+  function draw() {
+    var h = (DEMO ? '<div class="demo">예시 데이터예요. 이름과 답은 모두 꾸민 것이고, 판정해도 저장되지 않아요.</div>' : "") +
+      '<div class="tabs">' + [["map", "단원 지도"], ["judge", "차시 판정"], ["stu", "학생별 성장"]].map(function (t) { return '<button class="btn" data-v="' + t[0] + '" aria-pressed="' + (VIEW === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div>';
+    $("main").innerHTML = h + '<div id="view"></div>';
+    document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { VIEW = b.dataset.v; draw(); }; });
+    ({ map: map, judge: judge, stu: stu })[VIEW]();
+  }
+  function go(view, slug, sid) { VIEW = view; if (slug) CUR = slug; if (sid) STU = sid; draw(); var t = sid && view === "judge" && $("s-" + sid); if (t) t.scrollIntoView({ block: "start" }); else scrollTo(0, 0); }
+
+  function map() {
+    var n = D.roster.length, std = [], todo = [];
+    SL.forEach(function (s) { var l = std[std.length - 1]; if (l && l.id === A[s].std) l.c++; else std.push({ id: A[s].std, c: 1 }); });
+    D.roster.forEach(function (p) {
+      var low = 0;
+      SL.forEach(function (s) {
+        var x = sum(p.sid, s), t = A[s].title, a = x.answer;
+        if (x.judge && x.judge.level === 1) low++;
+        if (x.wait) { var g = first(x); todo.push([x.judge ? 1 : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? 0 : 2, s, p.sid, p.name + " · " + t + ": " + (x.judge ? "피드백을 읽고 다시 쓴 답이 왔어요" : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? "틀린 답을 골랐는데 자신 있다고 했어요" : "판정을 기다려요")]); }
+        else if (x.judge && x.judge.level < 3 && Date.now() - x.judge.t > 7 * 864e5) todo.push([3, s, p.sid, p.name + " · " + t + ": 피드백을 받은 지 일주일이 지났는데 다시 쓰지 않았어요"]);
+      });
+      if (low >= 2) todo.push([0, "", p.sid, p.name + ": L1인 차시가 " + low + "개예요. 따로 만나 막힌 곳을 찾아봐요"]);
+    });
+    todo.sort(function (a, b) { return a[0] - b[0]; });
+    $("view").innerHTML = '<div class="pan"><h2>학생 × 차시</h2><div class="keys">' + [1, 2, 3, 4].map(function (i) { return '<span>' + lv(i) + " " + NAMES[i - 1] + '</span>'; }).join("") + '<span>점선 테두리: 판정을 기다리는 답</span><span>화살표: 처음 → 지금</span></div>' +
+      '<div class="scroll"><table class="map"><thead><tr><th class="nm">성취기준</th>' + std.map(function (s) { return '<th class="std" colspan="' + s.c + '">' + s.id + '</th>'; }).join("") + '</tr><tr><th class="nm">학생</th>' + SL.map(function (s) { return '<th>' + esc(A[s].title) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+      D.roster.map(function (p) { return '<tr><th class="nm">' + esc(p.num) + "번 " + esc(p.name) + '</th>' + SL.map(function (s) {
+        var x = sum(p.sid, s), v = x.judge ? x.judge.level : 0, f = x.levels[0];
+        return '<td><button class="cell' + (v ? " l" + v : "") + (x.wait ? " wait" : "") + '" data-s="' + s + '" data-p="' + esc(p.sid) + '" aria-label="' + esc(p.name + ", " + A[s].title + ", " + (v ? "L" + v : "기록 없음") + (x.wait ? ", 판정 기다림" : "")) + '">' + (v ? (f !== v ? "L" + f + " → L" + v : "L" + v) : x.wait ? "답 옴" : "–") + (v && x.wait ? '<small>다시 답 옴</small>' : "") + '</button></td>';
+      }).join("") + '</tr>'; }).join("") + '</tbody><tfoot><tr><th class="nm">L3 이상</th>' + SL.map(function (s) {
+        var g = D.roster.map(function (p) { return sum(p.sid, s).judge; }).filter(Boolean), up = g.filter(function (j) { return j.level >= 3; }).length;
+        return '<th>' + (g.length ? g.length + "명 중 " + up + "명" : "–") + (g.length && g.length < n ? '<br><span class="note">미판정 ' + (n - g.length) + '명</span>' : "") + '</th>';
+      }).join("") + '</tr></tfoot></table></div><p class="note">칸을 누르면 그 학생의 답과 판정 칸이 열려요. 종이 답이나 관찰만으로도 판정할 수 있어요.</p></div>' +
+      '<div class="pan"><h2>먼저 볼 것</h2>' + (todo.length ? '<ul class="todo">' + todo.map(function (t, i) { return '<li><button data-i="' + i + '">' + esc(t[3]) + '</button></li>'; }).join("") + '</ul>' : '<p class="note">지금 기다리는 답이 없어요.</p>') + '</div>';
+    document.querySelectorAll(".cell").forEach(function (b) { b.onclick = function () { go("judge", b.dataset.s, b.dataset.p); }; });
+    document.querySelectorAll(".todo button").forEach(function (b) { b.onclick = function () { var t = todo[+b.dataset.i]; go(t[1] ? "judge" : "stu", t[1], t[2]); }; });
+  }
+
+  function judge() {
+    var q = A[CUR], k = K[CUR];
+    $("view").innerHTML = '<div class="pan"><div class="bar"><select class="s" id="ws" aria-label="차시">' + SL.map(function (s) { return '<option value="' + s + '"' + (s === CUR ? " selected" : "") + '>' + esc(A[s].title) + '</option>'; }).join("") + '</select><a href="materials/' + CUR + '.html">워크시트 열기</a><button class="btn" id="prt">종이 확인지 인쇄</button></div>' +
+      '<p><b>핵심 목표</b> ' + esc(q.goal) + '</p><p class="note"><b>볼 증거</b> ' + esc(k.see) + '</p><p class="note"><b>피드백하는 순간</b> ' + esc(k.when) + '</p>' +
+      '<p class="note"><b>고르기</b> ' + esc(q.pick.q) + ' <b>정답 ' + "ABCD"[k.ans] + '</b></p>' +
+      '<div class="crit">' + k.L.map(function (t, i) { return '<div>' + lv(i + 1, 1) + '<br>' + esc(t) + '</div>'; }).join("") + '</div></div>' + D.roster.map(card).join("");
+    $("ws").onchange = function () { go("judge", this.value); };
+    $("prt").onclick = print_;
+    D.roster.forEach(function (p) { wire(p); });
+  }
+  function dk(p) { return CUR + "|" + p.sid; }
+  function card(p) {
+    var x = sum(p.sid, CUR), a = first(x), g = a ? suggest(CUR, a) : null, d = draft[dk(p)] || {}, h = "";
+    if (!x.rows.length) h = '<p class="note">온라인 답이 없어요. 종이 답이나 수업에서 본 모습으로 판정할 수 있어요.</p>';
+    if (a) {
+      h += '<div>' + (g.right ? '<span class="flag ok">고르기 맞음</span>' : '<span class="flag">' + esc(g.mis) + '</span>') + (!g.right && L.CONF.indexOf(a.conf) >= 2 ? '<span class="flag">틀렸는데 자신 있음</span>' : "") +
+        g.why.map(function (y) { return '<span class="flag' + (y.ok ? " ok" : "") + '">' + esc(y.n) + (y.ok ? "" : " 안 보임") + '</span>'; }).join("") + '</div>' +
+        '<p class="ans"><b>고른 답</b>' + esc(a.pick) + '</p><p class="ans"><b>까닭</b>' + esc(a.why) + '</p>' + (a.up ? '<p class="ans"><b>도전</b>' + esc(a.up) + '</p>' : "") + '<p class="ans"><b>자신감</b>' + esc(a.conf) + '</p>';
+    }
+    h += x.rows.filter(function (r) { return r !== a; }).map(function (r) { return '<div class="hist">' + (r.level ? "<b>" + day(r.t) + " 판정</b> " + lv(r.level) + " " + esc(r.basis) + "<br>" + esc(r.fb) : "<b>" + day(r.t) + " 다시 쓴 답</b> (" + esc(r.conf) + ')<br><span style="white-space:pre-wrap">' + esc(r.why) + "</span>") + '</div>'; }).join("");
+    var basis = d.basis || (x.wait ? "온라인" : "종이");
+    return '<section class="pan" id="s-' + esc(p.sid) + '"><div class="bar" style="margin-bottom:10px"><h3>' + esc(p.num) + "번 " + esc(p.name) + '</h3>' + (x.judge ? lv(x.judge.level, 1) : "") + (x.wait ? '<span class="flag">판정을 기다려요</span>' : "") + '</div><div class="stu"><div>' + h + '</div><div>' +
+      '<span class="lab">레벨 정하기' + (g && !x.judge ? " · 핵심어로 본 제안 L" + g.level : "") + '</span><div class="pick">' + NAMES.map(function (n, i) { return '<button type="button" class="l' + (i + 1) + '" data-l="' + (i + 1) + '" aria-pressed="' + (d.level === i + 1) + '">L' + (i + 1) + "<br>" + n + '</button>'; }).join("") + '</div>' +
+      '<label class="lab">피드백<textarea rows="3" data-f="fb" maxlength="900" placeholder="레벨을 누르면 문장이 채워져요. 고쳐 써도 돼요.">' + esc(d.fb || "") + '</textarea></label><label class="lab" style="margin-top:8px">다음 과제<textarea rows="2" data-f="next" maxlength="900">' + esc(d.next || "") + '</textarea></label>' +
+      '<div class="bar" style="margin-top:8px"><label class="note">근거 <select class="s" data-f="basis">' + ["온라인", "종이", "관찰"].map(function (b) { return '<option' + (b === basis ? " selected" : "") + '>' + b + '</option>'; }).join("") + '</select></label><button class="btn main" data-save>판정하고 피드백 보내기</button></div><p class="msg" role="status"></p></div></div></section>';
+  }
+  function wire(p) {
+    var c = $("s-" + p.sid), key = dk(p), slug = CUR, d = function () { return draft[key] || (draft[key] = {}); };
+    c.querySelectorAll("[data-l]").forEach(function (b) {
+      b.onclick = function () {
+        var n = +b.dataset.l, v = d(), k = K[slug];
+        ["fb", "next"].forEach(function (f) { if (!v[f] || (v.level && v[f] === k[f][v.level - 1])) { v[f] = k[f][n - 1]; c.querySelector('[data-f="' + f + '"]').value = v[f]; } });
+        v.level = n; c.querySelectorAll("[data-l]").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+      };
+    });
+    c.querySelectorAll("[data-f]").forEach(function (t) { t.addEventListener("input", function () { d()[t.dataset.f] = t.value; }); });
+    c.querySelector("[data-save]").onclick = function () {
+      var v = d(), m = c.querySelector(".msg"), btn = this;
+      if (!v.level) { m.textContent = "레벨을 먼저 골라 주세요."; m.className = "msg bad"; return; }
+      v.id = v.id || L.uid();
+      var body = { action: "lvJudge", key: KEY, id: v.id, slug: slug, ws: A[slug].title, sid: p.sid, level: v.level, fb: v.fb || "", next: v.next || "", basis: c.querySelector('[data-f="basis"]').value };
+      var ok = function (j) { use(j); delete draft[key]; if (VIEW !== "judge" || CUR !== slug) return; var t = document.createElement("div"); t.innerHTML = card(p); c.replaceWith(t.firstChild); wire(p); var mm = $("s-" + p.sid).querySelector(".msg"); mm.textContent = DEMO ? "예시라서 이 화면에만 반영했어요." : "저장했어요. 학생이 다시 들어오면 피드백이 보여요."; };
+      if (DEMO) { D.rows.push({ t: Date.now(), kind: "판정", slug: slug, sid: p.sid, pick: "", why: "", up: "", conf: "", level: v.level, fb: body.fb, next: body.next, basis: body.basis }); return ok(D); }
+      btn.disabled = true; m.className = "msg"; m.textContent = "저장하는 중…";
+      L.post(URL_, body).then(function (j) { if (!j.ok) throw new Error(j.message); ok(j); })
+        .catch(function (e) { btn.disabled = false; m.className = "msg bad"; m.textContent = (e.message && e.message !== "Failed to fetch" ? e.message : "저장하지 못했어요.") + " 쓴 내용은 그대로 있어요."; });
+    };
+  }
+
+  function stu() {
+    var p = D.roster.filter(function (s) { return s.sid === STU; })[0], by = {};
+    SL.forEach(function (s) { (by[A[s].std] = by[A[s].std] || []).push(s); });
+    $("view").innerHTML = '<div class="pan"><select class="s" id="who" aria-label="학생">' + D.roster.map(function (s) { return '<option value="' + esc(s.sid) + '"' + (s.sid === STU ? " selected" : "") + '>' + esc(s.num) + "번 " + esc(s.name) + '</option>'; }).join("") + '</select>' +
+      '<p class="note">같은 성취기준을 서로 다른 두 차시에서 L3 이상으로 보이면 ‘두 번 확인’으로 표시해요. 한 번의 판정보다 믿을 만해요.</p></div>' +
+      Object.keys(by).map(function (st) {
+        var good = by[st].filter(function (s) { var j = sum(p.sid, s).judge; return j && j.level >= 3; }).length;
+        return '<div class="pan"><div class="bar"><h3>' + st + '</h3>' + (good >= 2 ? '<span class="flag ok">L3 이상 두 번 확인</span>' : good ? '<span class="flag">L3 이상 한 번</span>' : "") + '</div>' + by[st].map(function (s) {
+          var x = sum(p.sid, s), j = x.judge;
+          return '<div class="hist"><b>' + esc(A[s].title) + '</b> ' + (x.levels.length ? x.levels.map(function (n) { return lv(n); }).join(" → ") : '<span class="note">아직 판정 없음</span>') + (x.wait ? ' <span class="flag">판정을 기다려요</span>' : "") + (j && j.fb ? '<br>' + esc(j.fb) : "") + '<br><button class="btn" style="margin-top:5px" data-s="' + s + '">답과 판정 보기</button></div>';
+        }).join("") + '</div>';
+      }).join("");
+    $("who").onchange = function () { STU = this.value; draw(); };
+    document.querySelectorAll("#view [data-s]").forEach(function (b) { b.onclick = function () { go("judge", b.dataset.s, STU); }; });
+  }
+
+  function print_() {
+    var q = A[CUR], ln = function (n) { return new Array(n + 1).join('<div class="ln"></div>'); };
+    $("sheet").innerHTML = '<h1>개인 확인 · ' + esc(q.title) + '</h1><p>____번 &nbsp; 이름 ______________ &nbsp; 날짜 ____월 ____일</p><p><b>핵심 목표</b> ' + esc(q.goal) + '</p>' +
+      '<p><b>1. 고르기</b> ' + esc(q.pick.q) + '</p>' + (q.table ? '<table>' + q.table.map(function (r) { return '<tr><td>' + r.map(esc).join('</td><td>') + '</td></tr>'; }).join("") + '</table>' : "") + '<ol>' + q.pick.opts.map(function (o, i) { return '<li>' + "ABCD"[i] + ". " + esc(o) + '</li>'; }).join("") + '</ol>' +
+      '<p><b>2. 까닭 쓰기</b> ' + esc(q.why.q) + '</p>' + ln(4) + '<p><b>3. 도전 (할 수 있으면 써요)</b> ' + esc(q.up.q) + '</p>' + ln(4) + '<p><b>얼마나 자신 있나요?</b> ' + L.CONF.map(function (c) { return "□ " + c; }).join(" &nbsp; ") + '</p>';
+    window.print();
+  }
+
+  // 꾸민 학생 7명의 예시
+  function demoData() {
+    var names = ["김보기", "이보기", "박보기", "최보기", "정보기", "강보기", "윤보기"], now = Date.now(), rows = [];
+    var roster = names.map(function (n, i) { return { sid: "d" + i, cls: "1", num: String(i + 1), name: n }; });
+    var ans = function (i, s, ago, pick, why, up, conf) { rows.push({ t: now - ago * 864e5, kind: "답", slug: s, sid: "d" + i, pick: "ABCD"[pick] + ". " + A[s].pick.opts[pick], why: why, up: up || "", conf: L.CONF[conf], level: 0, fb: "", next: "", basis: "온라인" }); };
+    var re = function (i, s, ago, why, conf) { rows.push({ t: now - ago * 864e5, kind: "다시 답", slug: s, sid: "d" + i, pick: "", why: why, up: "", conf: L.CONF[conf], level: 0, fb: "", next: "", basis: "온라인" }); };
+    var jd = function (i, s, ago, n, b) { rows.push({ t: now - ago * 864e5, kind: "판정", slug: s, sid: "d" + i, pick: "", why: "", up: "", conf: "", level: n, fb: K[s].fb[n - 1], next: K[s].next[n - 1], basis: b || "온라인" }); };
+    var m = "g2-7/macha", y = "g2-7/yudo", j = "g2-7/jeollyu";
+    var W1 = "털가죽은 (+)전하를 띤다. 전자는 빨대로 이동했고 원자핵은 그대로 있기 때문이다.";
+    [[1, W1, "전자가 유리컵에서 랩으로 이동했다. 서로 다른 전하라 끌어당긴다.", 3, 4], [1, W1, "", 2, 3], [1, "전자가 빨대로 옮겨 가서 그렇다.", "", 1, 2], [0, "문지르면 전기가 만들어진다.", "", 3, 1], [1, W1, "잘 모르겠다.", 2, 3], [1, "전자가 이동했다.", "", 1, 2], [2, "원자핵이 옮겨 갔다.", "", 0, 1]].forEach(function (a, i) { ans(i, m, 12, a[0], a[1], a[2], a[3]); jd(i, m, 11, a[4]); });
+    re(2, m, 10, "문지르기 전에는 개수가 같았는데 털가죽은 (-)가 줄어서 (+)전하를 띤다.", 2); jd(2, m, 9, 3); re(5, m, 9, "털가죽은 전자를 잃어 (+), 빨대는 얻어 (-)이다.", 2); jd(5, m, 8, 3); re(6, m, 1, "옮겨 간 것은 전자이다. 털가죽의 (-)가 줄었다.", 1);
+    [[1, "전자가 먼 쪽으로 이동해서 가까운 쪽은 (+), 먼 쪽은 (-)를 띤다. 그래서 끌려온다.", "전자가 금속판 쪽으로 이동하고 금속박은 (+)가 되어 벌어진다.", 3, 4], [1, "전자가 밀려서 가까운 쪽이 (+)가 되어 빨대가 끌어당긴다.", "", 2, 3], [1, "전자가 먼 쪽으로 이동했다.", "", 1, 2], [3, "캔이 구르면서 마찰했다.", "", 2, 1], [1, "전자가 반대쪽으로 이동해서 가까운 쪽은 (+)이고 인력이 작용한다.", "", 2, 3], [0, "빨대의 전자가 넘어왔다.", "", 1, 1]].forEach(function (a, i) { ans(i, y, 9, a[0], a[1], a[2], a[3]); jd(i, y, 8, a[4]); });
+    jd(6, y, 8, 2, "관찰"); re(5, y, 6, "캔 속 전자가 먼 쪽으로 움직였다.", 1); jd(5, y, 5, 2);
+    [[2, "물이 물레방아를 돌려도 줄지 않는 것처럼 전류도 그대로 흐른다.", "전지를 더 센 것으로 바꾼 것과 같다. 전류가 세져 전구가 밝아진다.", 3], [2, "전구를 지나도 전류는 같다.", "", 2], [0, "전구가 전류를 써서 빛을 낸다.", "", 3], [0, "전구에서 전류가 줄어든다.", "", 1], [2, "물의 양이 물레방아를 지나도 같으니까 전류도 같다.", "", 2]].forEach(function (a, i) { ans(i, j, 0.1, a[0], a[1], a[2], a[3]); });
+    return { roster: roster, rows: rows };
+  }
+})();
+</script>
+</body>
+</html>

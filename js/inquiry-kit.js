@@ -445,6 +445,8 @@
         '<button type="button" data-clear>모두 지우기</button></div><canvas width="760" height="340"></canvas></div>' +
         ta("IQ_" + x.key, x.ref ? "맞은 점: ~ / 고친 점: ~ / 고치게 만든 증거: ~" : "내 모형 설명: ~이기 때문에 ~처럼 보인다.", 3);
     }
+    // 카드 하나씩 공개 (개념 획득의 예·아니오 카드, 탐구훈련의 단서, 선생님 시범 단계)
+    if (x.reveal) html += '<div class="iq-rv"><ol></ol><div class="iq-rv-bar"><button type="button" class="btn ghost small" data-rv-next></button><button type="button" class="btn ghost small" data-rv-reset>처음부터</button></div></div>';
     if (x.chips) html += '<div class="iq-stems" data-chips>' + x.chips.map(function (w) { return '<button type="button">' + esc(w) + '</button>'; }).join("") + '</div>';
     if (x.checks) html += '<div class="iq-self">' + x.checks.map(function (t, k) {
       return '<label><input type="checkbox" data-xc="' + k + '"' + ((state["XC_" + i] || [])[k] ? " checked" : "") + '> ' + esc(t) + '</label>';
@@ -462,6 +464,20 @@
     c.querySelectorAll("[data-xc]").forEach(function (cb) {
       cb.addEventListener("change", function () { var a = state["XC_" + i] = state["XC_" + i] || []; a[cb.dataset.xc] = cb.checked; persist(); });
     });
+    if (x.reveal) {
+      var rvItems = x.reveal.items || [], rvNext = c.querySelector("[data-rv-next]"), rvReset = c.querySelector("[data-rv-reset]"), rvList = c.querySelector(".iq-rv ol");
+      var paintRv = function () {
+        var n = Math.min(state["RV_" + i] || 0, rvItems.length);
+        rvList.innerHTML = rvItems.slice(0, n).map(function (it) {
+          return '<li class="' + (it[0] === "예" ? "y" : it[0] === "아니오" ? "n" : "") + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></li>';
+        }).join("");
+        rvNext.textContent = (x.reveal.label || "다음 카드 열기") + " (" + n + "/" + rvItems.length + ")";
+        rvNext.disabled = n >= rvItems.length; rvReset.hidden = !n;
+      };
+      rvNext.addEventListener("click", function () { state["RV_" + i] = (state["RV_" + i] || 0) + 1; persist(); paintRv(); });
+      rvReset.addEventListener("click", function () { state["RV_" + i] = 0; persist(); paintRv(); });
+      paintRv();
+    }
     var chips = c.querySelector("[data-chips]");
     if (chips) {
       var tgt = c.querySelector("textarea");
@@ -756,6 +772,14 @@
       if (anchor) { var mc = midCheck(); mc.querySelector(".iq-step").textContent = "전개 · 점검"; anchor.before(mc); }
     }
     (DES.extras || []).forEach(function (x, i) { if (x.at === "beforeQuiz" && anchorQuiz()) anchorQuiz().before(extraCard(x, i)); });
+    // at:"before" + card: 이름에 그 글자가 들어 있는 활동 카드 바로 앞에 놓음
+    (DES.extras || []).forEach(function (x, i) {
+      if (x.at !== "before") return;
+      var t = secs.find(function (y) { return cardName(y).indexOf(x.card) >= 0; }) || null, c = extraCard(x, i);
+      c.querySelector(".iq-step").textContent = "전개 · " + (x.step || "활동");
+      if (t) t.before(c); else devTail().after(c);
+    });
+    function devTail() { return secs[secs.length - 1] || actHead; }
     function anchorQuiz() { return secs.find(function (x) { return /스스로 확인|5분 테스트|결과 정리/.test(cardName(x)); }); }
     var endAt = sub || kids("footer")[0] || null;
     var h3 = head("평가", DES.closeName || "정리하고 확인하기", esc(DES.closeWhy || ""));

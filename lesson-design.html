@@ -274,11 +274,11 @@ $('gateF').addEventListener('submit',e=>{e.preventDefault();const k=$('gateKey')
 </div></section>
 
 <section class="band alt" id="suggest"><div class="wrap">
-<h2>새 유형과 모델로 바꿔 볼 워크시트</h2>
+<h2>새 유형과 모델로 바꾼 워크시트와 바꿔 볼 워크시트</h2>
 <p class="lead" id="recLead"></p>
 <div class="tools"><span id="fR" class="chips" style="margin:0"></span></div>
 <div class="scroll"><table class="stack" id="recT"></table></div>
-<p class="note" style="margin-top:12px">여기 적은 것은 추천이며 워크시트는 아직 바뀌지 않았습니다. 워크시트 설계를 추천대로 고치면 ‘반영됨’으로 표시됩니다. Think-Pair-Share는 이미 여러 차시에서 보조 기법으로 쓰고 있고, 4C/ID와 경험학습은 꼭 바꿔야 할 만큼 맞는 차시를 찾지 못해 넣지 않았습니다.</p>
+<p class="note" style="margin-top:12px">워크시트 설계를 추천대로 고치면 ‘워크시트에 반영한 것’으로 옮겨집니다. Think-Pair-Share는 이미 여러 차시에서 보조 기법으로 쓰고 있고, 4C/ID와 경험학습은 꼭 바꿔야 할 만큼 맞는 차시를 찾지 못해 넣지 않았습니다.</p>
 </div></section>
 
 <section class="band" id="types"><div class="wrap">
@@ -574,6 +574,28 @@ const RECS=[
 ['se1-9/gihu-bigdata',25,13,0,'추세선으로 미래를 내다보는 차시라 모델링으로 이어집니다.','스프레드시트에서 추세선의 기간을 30년과 100년으로 바꿔 예측값을 견주고, 시나리오와 다른 까닭을 씁니다.'],
 ['se2-5/yusa-gwahak',26,2,0,'주장을 기준으로 검증하는 차시라, 인공지능의 설명도 같은 기준으로 따져 볼 수 있습니다.','교사가 미리 받아 둔 인공지능 답변 하나를 전자칠판에 띄우고 ‘맞는 부분·틀린 부분·빠진 조건’으로 나눕니다.']
 ];
+/* 추천을 반영하기 전의 유형·모델 */
+const PREV={'g1-4/hwaksan':["체감·현상 탐구형", "현상 기반 스토리라인"],
+ 'g1-5/seolgye':["문제해결·공학설계형", "EDP 공학설계 과정"],
+ 'g1-7/mangwongyeong':["실험 기능·안전 훈련형", "5E 순환학습"],
+ 'g1-7/dal-wisang':["모형·시뮬레이션 조작형", "GEM 모델링 (생성-평가-수정)"],
+ 'g1-7/ilsik-wolsik':["개념 교정·논증형", "ADI 논증 기반 탐구 (줄임)"],
+ 'g2-1/sunmuljil':["관찰·분류형", "POGIL 과정 중심 안내 탐구"],
+ 'g2-3/saek-hapseong':["개념·원리 이해형", "5E 순환학습"],
+ 'g2-7/macha':["체감·현상 탐구형", "현상 기반 스토리라인"],
+ 'g2-7/yudo':["개념 교정·논증형", "개념변화 학습"],
+ 'g3-3/sujawon':["가치·토론·전이형", "사례 기반 학습"],
+ 'g3-4/deungsok':["데이터·그래프 해독형", "Modeling Instruction"],
+ 'g3-4/jayu-nakha':["개념 교정·논증형", "개념변화 학습"],
+ 'g3-7/wonin':["데이터·그래프 해독형", "사례 기반 학습"],
+ 'g3-7/daebi':["가치·토론·전이형", "STS/SSI 과학·기술·사회"],
+ 'g3-8/mirae':["가치·토론·전이형", "STS/SSI 과학·기술·사회"],
+ 'g3-8/jinro':["장기 프로젝트·자유 탐구형", "프로젝트 기반 학습 (계획 단계)"],
+ 'is2-6/gisul-mirae':["문제해결·공학설계형", "EDP 공학설계 과정"],
+ 'se1-6/gwinap-gureum':["현장·야외 탐사형", "5E 순환학습"],
+ 'se1-10/gwahak-masul':["의사소통·발표형", "PjBL 프로젝트 기반 학습 (미니)"],
+ 'se2-10/sensor-balmyeong':["의사소통·발표형", "PjBL 프로젝트 기반 학습 (미니)"],
+ 'se2-11/uju-gaebal':["가치·토론·전이형", "STS/SSI 과학·기술·사회"]};
 let fR='전체';
 let W=[], fG='전체', fT=0, fM=0;
 
@@ -624,15 +646,18 @@ function draw(){
      return gh+`<tr><td>${esc(w.unit)}</td><td><a href="${esc(w.url)}">${esc(w.title)}</a></td><td>${ty}</td><td>${mo}</td></tr>`;}).join('')||'<tr><td colspan="4" class="note">조건에 맞는 워크시트가 없습니다.</td></tr>')+'</tbody>';
 }
 const R=()=>RECS.map(([k,t,m,lv,why,how])=>({w:W.find(w=>w.k===k),t,m,lv,why,how})).filter(r=>r.w);
+const isDone=r=>r.w.t===r.t&&r.w.m===r.m;
 function drawRecs(){
-  const all=R(), a=all.filter(r=>r.lv), b=all.filter(r=>!r.lv);
-  $('recLead').textContent=`워크시트의 설계 요약을 모두 훑어 ${all.length}개를 골랐습니다. ${a.length}개는 바꾸는 편이 더 잘 맞고, ${b.length}개는 지금 설계를 두고 한 부분만 빌려 쓰면 좋습니다.`;
-  $('fR').innerHTML=[['전체','전체'],['1','바꾸면 더 맞는 것'],['0','한 부분만 빌려 쓸 것']].map(([v,n])=>`<button class="chip" data-r="${v}" aria-pressed="${v===fR}">${n}</button>`).join('');
+  const all=R(), d=all.filter(isDone), a=all.filter(r=>!isDone(r)&&r.lv), b=all.filter(r=>!isDone(r)&&!r.lv);
+  $('recLead').textContent=`워크시트의 설계 요약을 모두 훑어 ${all.length}개를 골랐습니다.`+(d.length?` ${d.length}개는 추천대로 워크시트에 반영했습니다.`:'')+(a.length?` ${a.length}개는 바꾸는 편이 더 잘 맞습니다.`:'')+(b.length?` ${b.length}개는 지금 설계를 두고 한 부분만 빌려 쓰면 좋습니다.`:'');
+  const G=[['d','워크시트에 반영한 것',d],['1','바꾸면 더 맞는 것',a],['0','한 부분만 빌려 쓸 것',b]].filter(g=>g[2].length);
+  if(fR!=='전체'&&!G.some(g=>g[0]===fR))fR='전체';
+  $('fR').innerHTML=[['전체','전체'],...G].map(([v,n])=>`<button class="chip" data-r="${v}" aria-pressed="${v===fR}">${n}</button>`).join('');
   const tb=n=>`<button class="lk" data-t="${n}">${esc(T[n].name)}</button>`, mb=n=>`<button class="lk" data-m="${n}">${esc(mShort(n))}</button>`;
-  const row=r=>{const done=r.w.t===r.t&&r.w.m===r.m;
-    return `<tr><td><span class="sub">${esc(r.w.g)} · ${esc(r.w.unit)}</span><a href="${esc(r.w.url)}">${esc(r.w.title)}</a></td><td>${esc(r.w.tn)}<span class="sub">${esc(r.w.m?mShort(r.w.m):r.w.mname)}</span></td><td>${done?'<b>반영됨</b><br>':''}${r.t===r.w.t?'<span class="sub">유형은 그대로</span>':tb(r.t)+'<br>'}${r.m===r.w.m?'<span class="sub">모델은 그대로 ('+esc(mShort(r.m))+')</span>':mb(r.m)}</td><td>${esc(r.why)}<span class="how"><b>바꿀 곳</b> ${esc(r.how)}</span></td></tr>`;};
-  const grp=(n,l)=>l.length?`<tr class="gh"><td colspan="4">${n}</td></tr>`+l.map(row).join(''):'';
-  $('recT').innerHTML='<thead><tr><th>워크시트</th><th>지금</th><th>추천</th><th>까닭과 바꿀 곳</th></tr></thead><tbody>'+(fR!=='0'?grp('바꾸면 더 맞는 것',a):'')+(fR!=='1'?grp('한 부분만 빌려 쓸 것',b):'')+'</tbody>';
+  const row=r=>{const done=isDone(r), p=done&&PREV[r.w.k]||[r.w.tn,r.w.m?mShort(r.w.m):r.w.mname], sameT=p[0]===T[r.t].name, sameM=(modelNo(p[1])||0)===r.m;
+    return `<tr><td><span class="sub">${esc(r.w.g)} · ${esc(r.w.unit)}</span><a href="${esc(r.w.url)}">${esc(r.w.title)}</a></td><td>${esc(p[0])}<span class="sub">${esc(modelNo(p[1])?mShort(modelNo(p[1])):p[1])}</span></td><td>${sameT?'<span class="sub">유형은 그대로</span>':tb(r.t)+'<br>'}${sameM?'<span class="sub">모델은 그대로 ('+esc(mShort(r.m))+')</span>':mb(r.m)}</td><td>${esc(r.why)}<span class="how"><b>${done?'바꾼 곳':'바꿀 곳'}</b> ${esc(r.how)}</span></td></tr>`;};
+  const grp=(n,l)=>`<tr class="gh"><td colspan="4">${n}</td></tr>`+l.map(row).join('');
+  $('recT').innerHTML='<thead><tr><th>워크시트</th><th>처음 설계</th><th>추천</th><th>까닭과 바꿀 곳</th></tr></thead><tbody>'+G.filter(g=>fR==='전체'||fR===g[0]).map(g=>grp(g[1],g[2])).join('')+'</tbody>';
 }
 /* ── 연결 지도에 워크시트 올리기 ── */
 let mG='중1', mU=0, mGhost=true;

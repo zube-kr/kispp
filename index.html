@@ -329,8 +329,9 @@
   }
 
   // 학생이 자기 단계와 선생님 피드백을 보는 화면으로 가는 띠 (준비된 학년에만 나옴)
+  const growthName = g => /^고등학교/.test(g.level) ? '고1' : g.label; // 고1은 네 과목이 한 화면을 함께 씀
   const growthLink = g => !g.growth ? '' :
-    `<a class="growth" href="${g.growth}"><span>📈</span><div><b>${g.label} 내 배움 기록</b><small>내 단계와 선생님 피드백을 보고 다시 답해요. 번호와 확인번호가 필요해요.</small></div><em>들어가기 →</em></a>`;
+    `<a class="growth" href="${g.growth}"><span>📈</span><div><b>${growthName(g)} 내 배움 기록</b><small>내 단계와 선생님 피드백을 보고 다시 답해요. 번호와 확인번호가 필요해요.</small></div><em>들어가기 →</em></a>`;
 
   function homeView() {
     const g = GRADES[state.g];
@@ -342,7 +343,7 @@
           <p>프놈펜한국국제학교 중·고등학생을 위한 과학 수업 공간입니다.<br>학년이나 과목을 고르고 이번 시간에 배울 단원으로 들어가 보세요.</p>
           ${levels().map(lv => `<div class="quick"><small>${lv}</small>${GRADES.map((x, i) => x.level !== lv ? '' :
             `<button class="${i === state.g ? 'on' : ''}" onclick="goHome(${i})">${x.label}</button>`).join('')}</div>`).join('')}
-          <div class="quick"><small>내 배움 기록</small>${GRADES.filter(x => x.growth).map(x => `<a class="mine" href="${x.growth}">📈 ${x.label} 내 배움 기록</a>`).join('')}</div>
+          <div class="quick"><small>내 배움 기록</small>${GRADES.filter((x, i) => x.growth && GRADES.findIndex(y => y.growth === x.growth) === i).map(x => `<a class="mine" href="${x.growth}">📈 ${growthName(x)} 내 배움 기록</a>`).join('')}</div>
         </div>
         <img class="hero-art" src="assets/hero-science.svg" alt="현미경과 시험관, 플라스크, DNA 그림">
       </section>

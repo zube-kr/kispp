@@ -41,6 +41,7 @@ textarea,select.s{ width:100%; border:1px solid #b9c7ce; border-radius:9px; padd
 details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:pointer; font-weight:700; color:var(--a); } details.ex p{ margin:4px 0; }
 #sheet{ display:none; }
 @media (max-width:760px){ .stu,.crit{ grid-template-columns:minmax(0,1fr); } .in{ padding:16px 14px; } .pan{ padding:15px 13px; } }
+.lv-tb{ border-collapse:collapse; margin:8px 0; } .lv-tb td{ border:1px solid #c7d8d7; padding:4px 12px; text-align:center; } .lv-tb td:first-child{ font-weight:700; }
 @media print{ body{ background:#fff; } header,main{ display:none; } #sheet{ display:block; font-size:12.5pt; line-height:1.55; } #sheet h1{ font-size:17pt; margin:0 0 4mm; } #sheet .it{ break-inside:avoid; } #sheet .ln{ border-bottom:1px solid #999; height:10mm; } #sheet ol{ list-style:none; padding:0; margin:2mm 0 4mm; } #sheet table{ border-collapse:collapse; } #sheet td{ border:1px solid #777; padding:1.5mm 5mm; } @page{ size:A4; margin:15mm; } }
 </style>
 <script src="js/config.js"></script>
@@ -76,13 +77,14 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
       window.KISPP_ASSESS = {}; window.KISPP_ASSESS_KEY = {};
       return script("data/assess-" + S.f + ".js").then(function () { return script("data/assess-" + S.f + "-key.js"); }).then(function () {
         S.K = window.KISPP_ASSESS_KEY; S.U = window.KISPP_ASSESS_UNITS; S.A = window.KISPP_ASSESS;
-        Object.keys(S.A).forEach(function (s) { if (S.A[s].mc) fill(S.A[s], S.K[s]); });
+        Object.keys(S.A).forEach(function (s) { fill(S.A[s], S.K[s]); });
         return S;
       });
     });
   }
-  // 6문항 차시의 레벨 기준·피드백·다음 과제 문장은 핵심 이름과 힌트로 만듦
+  // 레벨 기준·피드백·다음 과제 문장. 중2는 차시마다 쓴 문장이 있고, 나머지는 핵심 이름과 힌트로 만듦
   function fill(q, k) {
+    if (k.L) return;
     var nm = function (ks) { return ks.map(function (x) { return "‘" + x[0] + "’"; }).join(", "); }, a = nm(k.keys), b = nm(k.upKeys);
     k.L = ["1~4번을 1개 이하로 맞히거나, 반만 맞히고 5번에서 핵심을 쓰지 못함", "1~4번을 일부 맞히지만 5번에서 " + a + " 가운데 빠진 것이 있음", "1~4번을 3개 이상 맞히고 5번에서 " + a + "까지 모두 설명함", "1~4번을 모두 맞히고 6번에서도 " + b + "까지 들어 새로운 상황에 적용함"];
     k.fb = [k.hint[0], k.hint[1], a + "까지 모두 넣어 잘 설명했어요. 이제 새로운 상황에도 적용해 봐요.", "새로운 상황에서도 " + b + "까지 들어 설명했어요. 친구에게 설명해 줄 만큼 탄탄해요."];
@@ -132,14 +134,17 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
     }).catch(function (e) { if (same()) intro(e.message === "Failed to fetch" ? "연결이 되지 않았어요. 잠시 뒤 다시 눌러 주세요." : e.message); });
   };
   $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") $("go").click(); });
-  $("demo").onclick = function () { DEMO = true; draft = {}; VIEW = "map"; setUnit(SETS[GR].first); use(GR === "중2" ? demoData() : demoSix()); draw(); };
+  $("demo").onclick = function () { DEMO = true; draft = {}; VIEW = "map"; setUnit(SETS[GR].first); use(demoSix()); draw(); };
 
   // 핵심어로 본 레벨 제안. 첫 답에만 붙이고, 결정은 선생님이 함.
   var hit = function (ks, t) { return ks.map(function (x) { return { n: x[0], ok: x[1].test(t || "") }; }); }, all = function (x) { return x.every(function (y) { return y.ok; }); };
   function suggest(slug, a) {
-    var k = K[slug]; if (A[slug].mc) return six(slug, a);
-    var i = "ABCD".indexOf(String(a.pick).charAt(0)), right = i === k.ans, w = hit(k.keys, a.why), u = hit(k.upKeys, a.up);
-    return { right: right, mis: right ? "" : k.mis[i] || "", why: w, level: !right ? 1 : !all(w) ? 2 : a.up && all(u) ? 4 : 3 };
+    return L.readPick(a.pick) ? six(slug, a) : old(slug, a);
+  }
+  // 6문항으로 늘리기 전(2027년 1월 전) 중2가 낸 3문항 답: 고르기는 지금의 3번, 까닭은 5번, 도전은 6번
+  function old(slug, a) {
+    var m = A[slug].mc[2], k = K[slug], c = k.mc[2], i = m.opts.indexOf(String(a.pick).slice(3)), right = i === c[0], w = hit(k.keys, a.why), u = hit(k.upKeys, a.up);
+    return { old: true, right: right, mis: right ? "" : (c[2] || {})[i] || "고르기 틀림", why: w, level: !right ? 1 : !all(w) ? 2 : a.up && all(u) ? 4 : 3 };
   }
   // 단답 맞춰 보기: 띄어쓰기·기호는 무시하고, 숫자 답은 단위가 있어도 수가 같으면 맞음
   function saOk(list, text) {
@@ -151,16 +156,16 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
   }
   // 6문항: 1~4번은 자동으로 맞춰 보고, 5·6번은 핵심어가 보이는지만 살핌
   function six(slug, a) {
-    var q = A[slug], k = K[slug], p = L.readPick(a.pick) || { mc: [-1, -1, -1], sa: "" };
-    var it = p.mc.map(function (v, i) { var m = q.mc[i], c = k.mc[i]; return { no: i + 1, g: m.g, ok: v === c[0], my: v < 0 ? "답 없음" : "ABCD"[v] + ". " + m.opts[v], ans: "ABCD"[c[0]] + ". " + m.opts[c[0]], ex: c[1] }; });
+    var q = A[slug], k = K[slug], p = L.readPick(a.pick);
+    var it = p.mc.map(function (v, i) { var m = q.mc[i], c = k.mc[i]; return { no: i + 1, g: m.g, ok: v === c[0], my: "ABCD"[v] + ". " + m.opts[v], ans: "ABCD"[c[0]] + ". " + m.opts[c[0]], ex: c[1], mis: (c[2] || {})[v] || "" }; });
     it.push({ no: 4, g: q.sa.g, ok: saOk(k.sa, p.sa), my: p.sa, ans: k.sa[0], ex: "" });
     var n = it.filter(function (x) { return x.ok; }).length, w = hit(k.keys, a.why), u = hit(k.upKeys, a.up), some = w.some(function (y) { return y.ok; });
     return { items: it, n: n, right: n > 2, why: w, up: u, level: n < 2 || (n === 2 && !some) ? 1 : n < 3 || !all(w) ? 2 : n === 4 && all(u) ? 4 : 3 };
   }
-  // 레벨을 눌렀을 때 채울 문장. 6문항이면 이 학생이 틀린 문항의 풀이를 덧붙임
+  // 레벨을 눌렀을 때 채울 문장. 이 학생이 틀린 문항의 풀이를 덧붙임
   function auto(slug, sid, f, n) {
-    var t = K[slug][f][n - 1]; if (f !== "fb" || !A[slug].mc) return t;
-    var x = sum(sid, slug), a = first(x); if (!a || x.judge) return t;
+    var t = K[slug][f][n - 1]; if (f !== "fb") return t;
+    var x = sum(sid, slug), a = first(x); if (!a || x.judge || !L.readPick(a.pick)) return t;
     return t + six(slug, a).items.filter(function (y) { return !y.ok; }).map(function (y) { return "\n" + y.no + "번 다시 보기: " + (y.ex || "정답은 " + y.ans); }).join("");
   }
   function first(s) { return s.rows.filter(function (r) { return !r.level && r.pick; })[0] || null; }
@@ -182,7 +187,7 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
       ALL.forEach(function (s) {
         var x = L.summary(rs, s), t = A[s].title, a = x.answer;
         if (x.judge && x.judge.level === 1 && SL.indexOf(s) >= 0) low++;
-        if (x.wait) { var g = first(x); todo.push([x.judge ? 1 : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? 0 : 2, s, p.sid, p.name + " · " + t + ": " + (x.judge ? "피드백을 읽고 다시 쓴 답이 왔어요" : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? (A[s].mc ? "1~4번을 절반 이상 틀렸는데 자신 있다고 했어요" : "틀린 답을 골랐는데 자신 있다고 했어요") : "판정을 기다려요")]); }
+        if (x.wait) { var g = first(x); todo.push([x.judge ? 1 : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? 0 : 2, s, p.sid, p.name + " · " + t + ": " + (x.judge ? "피드백을 읽고 다시 쓴 답이 왔어요" : g && !suggest(s, g).right && L.CONF.indexOf(a.conf) >= 2 ? (L.readPick(g.pick) ? "1~4번을 절반 이상 틀렸는데 자신 있다고 했어요" : "틀린 답을 골랐는데 자신 있다고 했어요") : "판정을 기다려요")]); }
         else if (x.judge && x.judge.level < 3 && Date.now() - x.judge.t > 7 * 864e5) todo.push([3, s, p.sid, p.name + " · " + t + ": 피드백을 받은 지 일주일이 지났는데 다시 쓰지 않았어요"]);
       });
       if (low >= 2) todo.push([0, "", p.sid, p.name + ": 이 단원에서 L1인 차시가 " + low + "개예요. 따로 만나 막힌 곳을 찾아봐요"]);
@@ -205,32 +210,31 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
   function judge() {
     var q = A[CUR], k = K[CUR];
     $("view").innerHTML = '<div class="pan"><div class="bar"><select class="s" id="ws" aria-label="차시">' + SL.map(function (s) { return '<option value="' + s + '"' + (s === CUR ? " selected" : "") + '>' + esc(A[s].title) + '</option>'; }).join("") + '</select><a href="materials/' + CUR + '.html">워크시트 열기</a><button class="btn" id="prt">종이 확인지 인쇄</button></div>' +
-      (q.mc ? '<div><b>학습 목표</b>' + L.goalHTML(q) + '</div>' : '<p><b>핵심 목표</b> ' + esc(q.goal) + '</p><p class="note"><b>볼 증거</b> ' + esc(k.see) + '</p><p class="note"><b>피드백하는 순간</b> ' + esc(k.when) + '</p>' +
-      '<p class="note"><b>고르기</b> ' + esc(q.pick.q) + ' <b>정답 ' + "ABCD"[k.ans] + '</b></p>') +
-      '<div class="crit">' + k.L.map(function (t, i) { return '<div>' + lv(i + 1, 1) + '<br>' + esc(t) + '</div>'; }).join("") + '</div><details class="ex"><summary>' + (q.mc ? "문항과 정답 보기" : "예시 답 보기") + '</summary>' + (q.mc ? sixKey(q, k) : '<p><b>까닭 쓰기</b> ' + esc(q.why.q) + '<br>→ ' + esc(k.ex[0]) + '</p><p><b>도전</b> ' + esc(q.up.q) + '<br>→ ' + esc(k.ex[1]) + '</p>') + '</details></div>' + D.roster.map(card).join("");
+      '<div><b>학습 목표</b>' + L.goalHTML(q) + '</div>' + (k.see ? '<p class="note"><b>볼 증거</b> ' + esc(k.see) + '</p><p class="note"><b>피드백하는 순간</b> ' + esc(k.when) + '</p>' : "") +
+      '<div class="crit">' + k.L.map(function (t, i) { return '<div>' + lv(i + 1, 1) + '<br>' + esc(t) + '</div>'; }).join("") + '</div><p class="note">레벨 제안은 1~4번에서 맞힌 개수와 5·6번에 쓴 핵심어로 계산해요. 레벨은 선생님이 정해요.</p><details class="ex"><summary>문항과 정답 보기</summary>' + sixKey(q, k) + '</details></div>' + D.roster.map(card).join("");
     $("ws").onchange = function () { go("judge", this.value); };
     $("prt").onclick = print_;
     D.roster.forEach(function (p) { wire(p); });
   }
   function sixKey(q, k) {
     var tag = function (n, g, t) { return '<p><b>' + n + '번</b> <span class="note">목표 ' + g + '</span> ' + esc(t) + '<br>→ '; };
-    return q.mc.map(function (m, i) { var c = k.mc[i]; return tag(i + 1, m.g, m.q) + "ABCD"[c[0]] + ". " + esc(m.opts[c[0]]) + ' <span class="note">' + esc(c[1]) + '</span></p>'; }).join("") +
+    return q.mc.map(function (m, i) { var c = k.mc[i]; return L.tableHTML(m.table) + tag(i + 1, m.g, m.q) + "ABCD"[c[0]] + ". " + esc(m.opts[c[0]]) + ' <span class="note">' + esc(c[1]) + '</span></p>'; }).join("") +
       tag(4, q.sa.g, q.sa.q) + esc(k.sa[0]) + '</p>' + tag(5, q.why.g, q.why.q) + esc(k.ex[0]) + '</p>' + tag(6, q.up.g, q.up.q) + esc(k.ex[1]) + '</p>';
   }
   // 학생 한 명의 6문항 답: 목표마다 몇 문항을 맞혔는지, 문항마다 무엇을 골랐는지
   function sixCard(a, g) {
     var q = A[CUR], sure = !g.right && L.CONF.indexOf(a.conf) >= 2, f = function (ks) { return ks.map(function (y) { return '<span class="flag' + (y.ok ? " ok" : "") + '">' + esc(y.n) + (y.ok ? "" : " 안 보임") + '</span>'; }).join(""); };
     return '<div><span class="flag' + (g.n > 2 ? " ok" : "") + '">1~4번 중 ' + g.n + '개 맞음</span>' + (sure ? '<span class="flag">많이 틀렸는데 자신 있음</span>' : "") + '</div>' +
-      g.items.map(function (y) { return '<p class="ans"><b>' + y.no + '번 · 목표 ' + y.g + ' · ' + (y.ok ? "맞음" : '<span class="bad">틀림</span>') + '</b>' + esc(y.my) + (y.ok ? "" : '<br><span class="note">정답 ' + esc(y.ans) + '</span>') + '</p>'; }).join("") +
+      g.items.map(function (y) { return '<p class="ans"><b>' + y.no + '번 · 목표 ' + y.g + ' · ' + (y.ok ? "맞음" : '<span class="bad">틀림</span>') + '</b>' + esc(y.my) + (y.ok ? "" : '<br><span class="note">' + (y.mis ? esc(y.mis) + " · " : "") + '정답 ' + esc(y.ans) + '</span>') + '</p>'; }).join("") +
       '<p class="ans"><b>5번 · 목표 ' + q.why.g + '</b>' + esc(a.why) + '</p><div>' + f(g.why) + '</div><p class="ans"><b>6번 · 목표 ' + q.up.g + '</b>' + esc(a.up) + '</p><div>' + f(g.up) + '</div><p class="ans"><b>자신감</b>' + esc(a.conf) + '</p>';
   }
   function dk(p) { return CUR + "|" + p.sid; }
   function card(p) {
     var x = sum(p.sid, CUR), a = first(x), g = a ? suggest(CUR, a) : null, d = draft[dk(p)] || {}, h = "";
     if (!x.rows.length) h = '<p class="note">온라인 답이 없어요. 종이 답이나 수업에서 본 모습으로 판정할 수 있어요.</p>';
-    if (a && A[CUR].mc) h += sixCard(a, g);
+    if (a && !g.old) h += sixCard(a, g);
     else if (a) {
-      h += '<div>' + (g.right ? '<span class="flag ok">고르기 맞음</span>' : '<span class="flag">' + esc(g.mis) + '</span>') + (!g.right && L.CONF.indexOf(a.conf) >= 2 ? '<span class="flag">틀렸는데 자신 있음</span>' : "") +
+      h += '<p class="note">6문항으로 바뀌기 전에 낸 답이에요.</p><div>' + (g.right ? '<span class="flag ok">고르기 맞음</span>' : '<span class="flag">' + esc(g.mis) + '</span>') + (!g.right && L.CONF.indexOf(a.conf) >= 2 ? '<span class="flag">틀렸는데 자신 있음</span>' : "") +
         g.why.map(function (y) { return '<span class="flag' + (y.ok ? " ok" : "") + '">' + esc(y.n) + (y.ok ? "" : " 안 보임") + '</span>'; }).join("") + '</div>' +
         '<p class="ans"><b>고른 답</b>' + esc(a.pick) + '</p><p class="ans"><b>까닭</b>' + esc(a.why) + '</p>' + (a.up ? '<p class="ans"><b>도전</b>' + esc(a.up) + '</p>' : "") + '<p class="ans"><b>자신감</b>' + esc(a.conf) + '</p>';
     }
@@ -283,15 +287,12 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
   function print_() {
     var q = A[CUR], ln = function (n) { return new Array(n + 1).join('<div class="ln"></div>'); };
     var top = '<h1>개인 확인 · ' + esc(q.title) + '</h1><p>____번 &nbsp; 이름 ______________ &nbsp; 날짜 ____월 ____일</p>', opts = function (o) { return '<ol>' + o.map(function (x, i) { return '<li>' + "ABCD"[i] + ". " + esc(x) + '</li>'; }).join("") + '</ol>'; }, conf = '<p><b>얼마나 자신 있나요?</b> ' + L.CONF.map(function (c) { return "□ " + c; }).join(" &nbsp; ") + '</p>';
-    if (q.mc) $("sheet").innerHTML = top + q.mc.map(function (m, i) { return '<div class="it"><p><b>' + (i + 1) + '. 고르기</b> ' + esc(m.q) + '</p>' + opts(m.opts) + '</div>'; }).join("") +
+    $("sheet").innerHTML = top + q.mc.map(function (m, i) { return '<div class="it"><p><b>' + (i + 1) + '. 고르기</b> ' + esc(m.q) + '</p>' + L.tableHTML(m.table) + opts(m.opts) + '</div>'; }).join("") +
       '<div class="it"><p><b>4. 짧게 쓰기</b> ' + esc(q.sa.q) + '</p>' + ln(1) + '</div><div class="it"><p><b>5. 설명하기</b> ' + esc(q.why.q) + '</p>' + ln(4) + '</div><div class="it"><p><b>6. 적용하기</b> ' + esc(q.up.q) + '</p>' + ln(4) + '</div>' + conf;
-    else $("sheet").innerHTML = '<h1>개인 확인 · ' + esc(q.title) + '</h1><p>____번 &nbsp; 이름 ______________ &nbsp; 날짜 ____월 ____일</p><p><b>핵심 목표</b> ' + esc(q.goal) + '</p>' +
-      '<p><b>1. 고르기</b> ' + esc(q.pick.q) + '</p>' + (q.table ? '<table>' + q.table.map(function (r) { return '<tr><td>' + r.map(esc).join('</td><td>') + '</td></tr>'; }).join("") + '</table>' : "") + '<ol>' + q.pick.opts.map(function (o, i) { return '<li>' + "ABCD"[i] + ". " + esc(o) + '</li>'; }).join("") + '</ol>' +
-      '<p><b>2. 까닭 쓰기</b> ' + esc(q.why.q) + '</p>' + ln(4) + '<p><b>3. 도전 (할 수 있으면 써요)</b> ' + esc(q.up.q) + '</p>' + ln(4) + '<p><b>얼마나 자신 있나요?</b> ' + L.CONF.map(function (c) { return "□ " + c; }).join(" &nbsp; ") + '</p>';
     window.print();
   }
 
-  // 중1·중3·고1의 예시: 첫 단원의 앞 세 차시를 예시 답과 정답으로 꾸밈
+  // 예시 데이터: 처음 보여 줄 단원의 앞 세 차시를 예시 답과 정답으로 꾸밈
   function demoSix() {
     var last = "김이박최정강윤조장임한오서", now = Date.now(), rows = [], roster = [];
     for (var i = 0; i < SETS[GR].n; i++) roster.push({ sid: "d" + i, cls: "1", num: String(i + 1), name: last[i] + "보기" });
@@ -304,23 +305,6 @@ details.ex{ margin:8px 0 0; font-size:14.5px; } details.ex summary{ cursor:point
         if (t === 2 && !d) push(i, s, ago - 2, "다시 답", { why: k.ex[0], conf: L.CONF[2] });
       });
     });
-    return { roster: roster, rows: rows };
-  }
-
-  // 꾸민 학생 7명의 예시
-  function demoData() {
-    var names = ["김보기", "이보기", "박보기", "최보기", "정보기", "강보기", "윤보기"], now = Date.now(), rows = [];
-    var roster = names.map(function (n, i) { return { sid: "d" + i, cls: "1", num: String(i + 1), name: n }; });
-    var ans = function (i, s, ago, pick, why, up, conf) { rows.push({ t: now - ago * 864e5, kind: "답", slug: s, sid: "d" + i, pick: "ABCD"[pick] + ". " + A[s].pick.opts[pick], why: why, up: up || "", conf: L.CONF[conf], level: 0, fb: "", next: "", basis: "온라인" }); };
-    var re = function (i, s, ago, why, conf) { rows.push({ t: now - ago * 864e5, kind: "다시 답", slug: s, sid: "d" + i, pick: "", why: why, up: "", conf: L.CONF[conf], level: 0, fb: "", next: "", basis: "온라인" }); };
-    var jd = function (i, s, ago, n, b) { rows.push({ t: now - ago * 864e5, kind: "판정", slug: s, sid: "d" + i, pick: "", why: "", up: "", conf: "", level: n, fb: K[s].fb[n - 1], next: K[s].next[n - 1], basis: b || "온라인" }); };
-    var m = "g2-7/macha", y = "g2-7/yudo", j = "g2-7/jeollyu";
-    var W1 = "털가죽은 (+)전하를 띤다. 전자는 빨대로 이동했고 원자핵은 그대로 있기 때문이다.";
-    [[1, W1, "전자가 유리컵에서 랩으로 이동했다. 서로 다른 전하라 끌어당긴다.", 3, 4], [1, W1, "", 2, 3], [1, "전자가 빨대로 옮겨 가서 그렇다.", "", 1, 2], [0, "문지르면 전기가 만들어진다.", "", 3, 1], [1, W1, "잘 모르겠다.", 2, 3], [1, "전자가 이동했다.", "", 1, 2], [2, "원자핵이 옮겨 갔다.", "", 0, 1]].forEach(function (a, i) { ans(i, m, 12, a[0], a[1], a[2], a[3]); jd(i, m, 11, a[4]); });
-    re(2, m, 10, "문지르기 전에는 개수가 같았는데 털가죽은 (-)가 줄어서 (+)전하를 띤다.", 2); jd(2, m, 9, 3); re(5, m, 9, "털가죽은 전자를 잃어 (+), 빨대는 얻어 (-)이다.", 2); jd(5, m, 8, 3); re(6, m, 1, "옮겨 간 것은 전자이다. 털가죽의 (-)가 줄었다.", 1);
-    [[1, "전자가 먼 쪽으로 이동해서 가까운 쪽은 (+), 먼 쪽은 (-)를 띤다. 그래서 끌려온다.", "전자가 금속판 쪽으로 이동하고 금속박은 (+)가 되어 벌어진다.", 3, 4], [1, "전자가 밀려서 가까운 쪽이 (+)가 되어 빨대가 끌어당긴다.", "", 2, 3], [1, "전자가 먼 쪽으로 이동했다.", "", 1, 2], [3, "캔이 구르면서 마찰했다.", "", 2, 1], [1, "전자가 반대쪽으로 이동해서 가까운 쪽은 (+)이고 인력이 작용한다.", "", 2, 3], [0, "빨대의 전자가 넘어왔다.", "", 1, 1]].forEach(function (a, i) { ans(i, y, 9, a[0], a[1], a[2], a[3]); jd(i, y, 8, a[4]); });
-    jd(6, y, 8, 2, "관찰"); re(5, y, 6, "캔 속 전자가 먼 쪽으로 움직였다.", 1); jd(5, y, 5, 2);
-    [[2, "물이 물레방아를 돌려도 줄지 않는 것처럼 전류도 그대로 흐른다.", "전지를 더 센 것으로 바꾼 것과 같다. 전류가 세져 전구가 밝아진다.", 3], [2, "전구를 지나도 전류는 같다.", "", 2], [0, "전구가 전류를 써서 빛을 낸다.", "", 3], [0, "전구에서 전류가 줄어든다.", "", 1], [2, "물의 양이 물레방아를 지나도 같으니까 전류도 같다.", "", 2]].forEach(function (a, i) { ans(i, j, 0.1, a[0], a[1], a[2], a[3]); });
     return { roster: roster, rows: rows };
   }
 })();

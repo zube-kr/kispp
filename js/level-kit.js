@@ -3,8 +3,8 @@
 // 모둠이 태블릿 한 대를 돌려 쓰므로, 번호 + 확인번호로 한 명씩 들어와 혼자 답합니다.
 // 답과 확인번호는 기기에 저장하지 않고, 다 쓰면 화면에서 지웁니다.
 // 문항은 data/assess-<학년>.js, 저장은 그 학년 시트의 '성장기록' 탭(apps-script/code-<학년>.gs 의 lvAnswer·lvMine).
-// 문항 모양은 두 가지: 중2는 고르기·까닭·도전 3문항(pick, why, up), 중1·중3·고1은 고르기 3·단답 1·서술 2의 6문항(mc, sa, why, up).
-// 6문항의 고르기와 단답은 시트의 '고른 답' 칸에 "1.C 2.A 3.B 4.단답" 한 줄로 저장합니다.
+// 차시마다 6문항: 고르기 3·단답 1·서술 2 (mc, sa, why, up). 2027년 1월 전의 중2 답은 고르기·까닭·도전 3문항이라 읽기만 지원합니다.
+// 고르기와 단답은 시트의 '고른 답' 칸에 "1.C 2.A 3.B 4.단답" 한 줄로 저장합니다.
 (function () {
   var A = window.KISPP_ASSESS || {}, CFG = window.KISPP_CONFIG || {};
   var NAMES = ["시작", "발달 중", "도달", "전이"];
@@ -21,7 +21,8 @@
       .then(function (r) { return r.text(); }).then(function (t) { return !!JSON.parse(t).lv; }).catch(function () { return false; });
   }
   function inUnit(s, u) { return s.split("/")[0] === u || s.indexOf(u + "-") === 0; }
-  function goalHTML(q) { return q.goals ? '<ol class="lv-goals">' + q.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol>' : '<br>' + esc(q.goal); }
+  function goalHTML(q) { return '<ol class="lv-goals">' + q.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ol>'; }
+  function tableHTML(t) { return t ? '<table class="lv-tb">' + t.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>' : ""; }
   // 6문항의 '고른 답' 한 줄 ↔ 고른 번호 세 개와 단답
   function packPick(a, sa) { return a.map(function (v, i) { return (i + 1) + "." + "ABCD"[v]; }).join(" ") + " 4." + String(sa).replace(/\s+/g, " ").trim(); }
   function readPick(s) {
@@ -56,7 +57,7 @@
       var q = A[slugs[0]];
       box.innerHTML = '<h2>' + (single ? "이제 혼자 · 개인 확인" : "내 번호로 들어가기") + '</h2>' +
         '<p class="lv-sub">' + (single ? "모둠 활동은 여기까지예요. 한 명씩 들어와 도움 없이 답해요. 기다리는 친구는 종이에 먼저 써 두세요." : "선생님이 알려 준 확인번호 4자리를 써요. 내 번호는 친구에게 알려 주지 않아요.") + '</p>' +
-        (single ? '<div class="lv-goal"><b>' + (q.goals ? "오늘의 학습 목표" : "오늘의 핵심 목표") + '</b>' + goalHTML(q) + '</div>' : "") +
+        (single ? '<div class="lv-goal"><b>오늘의 학습 목표</b>' + goalHTML(q) + '</div>' : "") +
         '<form class="lv-row"><label>번호<input name="n" inputmode="numeric" autocomplete="off" maxlength="3"></label><label>확인번호<input name="p" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></label><button class="lv-btn" type="submit"' + (online ? "" : " disabled") + '>들어가기</button></form>' +
         '<p class="lv-msg" role="status"></p>';
       if (note) msg(note, "ok"); else if (!online) msg(online === null ? "" : "아직 선생님의 시트와 연결되지 않았어요. 오늘은 종이에 써서 내 주세요.");
@@ -98,7 +99,7 @@
     function lesson() {
       var q = A[open], x = summary(rows, open), h = head(who.name + " · " + q.title);
       if (!single) h += '<button class="lv-btn line" type="button" data-back>← 차시 목록</button>';
-      h += '<div class="lv-goal"><b>' + (q.goals ? "학습 목표" : "핵심 목표") + '</b>' + goalHTML(q) + '</div>';
+      if (x.judge || x.wait) h += '<div class="lv-goal"><b>학습 목표</b>' + goalHTML(q) + '</div>'; // 목표 글에 단답의 답이 들어 있기도 해서 답하는 동안에는 감춤
       if (x.judge) {
         h += ladder(x.levels);
         if (x.judge.fb) h += '<div class="lv-fb"><b>선생님의 피드백</b>' + esc(x.judge.fb) + '</div>';
@@ -106,18 +107,13 @@
         else h += '<div class="lv-q"><h3>다음 한 걸음</h3><p class="lv-next">' + esc(x.judge.next || "피드백을 읽고 내 설명을 고쳐 써요.") + '</p>' +
           (x.answer ? '<p class="lv-old">지난번 답: ' + esc(x.answer.why) + '</p>' : "") + area("why", "피드백을 읽고 새로 쓰거나 고친 답", 4) + '</div>' + confQ() + sendBtn("다시 답 보내기");
       } else if (x.wait) {
-        h += '<p>답을 보냈어요. 선생님이 읽고 피드백을 줄 거예요.</p><p class="lv-old">' + (q.mc ? esc(mine(q, x.answer)) : '내가 고른 답: ' + esc(x.answer.pick) + "\n까닭: " + esc(x.answer.why) + (x.answer.up ? "\n도전: " + esc(x.answer.up) : "")) + '</p>';
-      } else if (q.mc) {
-        h += '<p class="lv-sub">모두 6문항이에요. 모르는 문항은 짐작해 고르거나 "모르겠어요"라고 써도 괜찮아요.</p>' +
-          q.mc.map(function (m, i) { return '<div class="lv-q"><h3>' + (i + 1) + '. 고르기</h3><p>' + esc(m.q) + '</p><div class="lv-opts" data-g="m' + i + '">' + m.opts.map(function (o, j) { return opt("m" + i, String(j), "ABCD"[j] + ". " + o); }).join("") + '</div></div>'; }).join("") +
-          '<div class="lv-q"><h3>4. 짧게 쓰기</h3><p>' + esc(q.sa.q) + '</p><input class="lv-in" name="sa" maxlength="60" autocomplete="off" aria-label="4번 답" value="' + esc(draft.sa || "") + '"></div>' +
-          '<div class="lv-q"><h3>5. 설명하기</h3><p>' + esc(q.why.q) + '</p>' + area("why", "", 4) + '</div>' +
-          '<div class="lv-q"><h3>6. 적용하기</h3><p>' + esc(q.up.q) + '</p>' + area("up", "", 4) + '</div>' + confQ() + sendBtn("답 보내기");
+        h += '<p>답을 보냈어요. 선생님이 읽고 피드백을 줄 거예요.</p><p class="lv-old">' + esc(mine(q, x.answer)) + '</p>';
       } else {
-        h += '<div class="lv-q"><h3>1. 고르기</h3>' + (q.table ? '<table class="lv-tb">' + q.table.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>' : "") +
-          '<p>' + esc(q.pick.q) + '</p><div class="lv-opts" data-g="pick">' + q.pick.opts.map(function (o, i) { return opt("pick", String(i), "ABCD"[i] + ". " + o); }).join("") + '</div></div>' +
-          '<div class="lv-q"><h3>2. 까닭 쓰기</h3><p>' + esc(q.why.q) + '</p>' + area("why", q.why.ph, 4) + '</div>' +
-          '<div class="lv-q"><h3>3. 도전 <span class="lv-sub">(할 수 있으면 써요)</span></h3><p>' + esc(q.up.q) + '</p>' + area("up", "", 3) + '</div>' + confQ() + sendBtn("답 보내기");
+        h += '<p class="lv-sub">모두 6문항이에요. 모르는 문항은 짐작해 고르거나 "모르겠어요"라고 써도 괜찮아요.</p>' +
+          q.mc.map(function (m, i) { return '<div class="lv-q"><h3>' + (i + 1) + '. 고르기</h3>' + tableHTML(m.table) + '<p>' + esc(m.q) + '</p><div class="lv-opts" data-g="m' + i + '">' + m.opts.map(function (o, j) { return opt("m" + i, String(j), "ABCD"[j] + ". " + o); }).join("") + '</div></div>'; }).join("") +
+          '<div class="lv-q"><h3>4. 짧게 쓰기</h3><p>' + esc(q.sa.q) + '</p><input class="lv-in" name="sa" maxlength="60" autocomplete="off" aria-label="4번 답" value="' + esc(draft.sa || "") + '"></div>' +
+          '<div class="lv-q"><h3>5. 설명하기</h3><p>' + esc(q.why.q) + '</p>' + area("why", q.why.ph || "", 4) + '</div>' +
+          '<div class="lv-q"><h3>6. 적용하기</h3><p>' + esc(q.up.q) + '</p>' + area("up", "", 4) + '</div>' + confQ() + sendBtn("답 보내기");
       }
       box.innerHTML = h + '<p class="lv-msg" role="status"></p>';
       bindOut();
@@ -129,7 +125,8 @@
       var sb = box.querySelector("[data-send]"); if (sb) sb.addEventListener("click", function () { send(sb, q, !!x.judge); });
     }
     function mine(q, r) {
-      var p = readPick(r.pick); if (!p) return r.why;
+      var p = readPick(r.pick);
+      if (!p) return (r.pick ? "내가 고른 답: " + r.pick + "\n까닭: " : "") + r.why + (r.up ? "\n도전: " + r.up : ""); // 예전 3문항 답, 다시 쓴 답
       return p.mc.map(function (v, i) { return (i + 1) + "번: " + "ABCD"[v] + ". " + q.mc[i].opts[v]; }).concat("4번: " + p.sa, "5번: " + r.why, "6번: " + r.up).join("\n");
     }
     // 6문항에서 아직 답하지 않은 번호들
@@ -141,13 +138,12 @@
     function confQ() { return '<div class="lv-q"><h3>얼마나 자신 있나요?</h3><div class="lv-opts row" data-g="conf">' + CONF.map(function (c) { return opt("conf", c, c); }).join("") + '</div></div>'; }
     function sendBtn(t) { return '<p style="margin-top:16px"><button class="lv-btn" type="button" data-send>' + t + '</button></p>'; }
     function send(btn, q, retry) {
-      var six = q.mc && !retry, no = six ? left(q) : [], pick = "";
+      var no = retry ? [] : left(q);
       if (no.length) { msg(no.join(", ") + "번에 아직 답하지 않았어요.", "bad"); return; }
-      if (!six && !retry && draft.pick == null) { msg("1번의 답을 골라 주세요.", "bad"); return; }
-      if (!String(draft.why || "").trim()) { msg(retry ? "답을 써 주세요." : "2번의 까닭을 써 주세요.", "bad"); return; }
+      if (!String(draft.why || "").trim()) { msg("답을 써 주세요.", "bad"); return; }
       if (!draft.conf) { msg("얼마나 자신 있는지 골라 주세요.", "bad"); return; }
       btn.disabled = true; msg("보내는 중…"); draft.id = draft.id || uid();
-      if (six) pick = packPick(q.mc.map(function (_, i) { return +draft["m" + i]; }), draft.sa); else if (!retry) pick = "ABCD"[+draft.pick] + ". " + q.pick.opts[+draft.pick];
+      var pick = retry ? "" : packPick(q.mc.map(function (_, i) { return +draft["m" + i]; }), draft.sa);
       post(url, { action: "lvAnswer", num: who.num, pin: who.pin, id: draft.id, slug: open, ws: q.title, retry: retry, pick: pick, why: draft.why, up: draft.up || "", conf: draft.conf })
         .then(function (j) {
           if (!j.ok) { btn.disabled = false; msg(j.message || "보내지 못했어요.", "bad"); return; }
@@ -160,7 +156,7 @@
     ready(url).then(function (ok) { online = ok; if (!who) login(); });
   }
 
-  window.KISPP_LEVEL = { mount: mount, summary: summary, post: post, ready: ready, uid: uid, esc: esc, inUnit: inUnit, goalHTML: goalHTML, packPick: packPick, readPick: readPick, NAMES: NAMES, CONF: CONF };
+  window.KISPP_LEVEL = { mount: mount, summary: summary, post: post, ready: ready, uid: uid, esc: esc, inUnit: inUnit, goalHTML: goalHTML, tableHTML: tableHTML, packPick: packPick, readPick: readPick, NAMES: NAMES, CONF: CONF };
 
   // 워크시트 안에서는 제출 카드 바로 앞에 놓음 (일부만 보기·끼워 넣기에서는 나오지 않음)
   function auto() {

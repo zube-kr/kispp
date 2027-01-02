@@ -4,6 +4,9 @@
 .lv-box p{ margin:0 0 10px; }
 .lv-sub{ color:#56696b; font-size:14px; }
 .lv-goal{ background:#eef7f6; border-radius:10px; padding:9px 12px; font-size:14.5px; margin:10px 0 14px; }
+.lv-goals{ margin:2px 0 0; padding-inline-start:1.3em; }
+.lv-in{ font:inherit; font-size:17px; width:100%; max-width:420px; box-sizing:border-box; padding:10px 13px; border:1px solid #b9cccb; border-radius:11px; background:#fff; color:inherit; }
+.lv-next,.lv-fb{ white-space:pre-wrap; }
 .lv-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:end; }
 .lv-row label{ display:grid; gap:4px; font-size:13px; font-weight:700; }
 .lv-row input{ font:inherit; font-size:17px; width:120px; padding:9px 12px; border:1px solid #b9cccb; border-radius:10px; background:#fff; color:inherit; }

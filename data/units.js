@@ -30,7 +30,7 @@ window.LESSON_PARTS = {
 
 window.GRADES = [
   {
-    id: "g1", level: "중학교", badge: "1", book: "과학 1", label: "중1", title: "중학교 1학년", color: "#5cb531",
+    id: "g1", level: "중학교", badge: "1", book: "과학 1", label: "중1", title: "중학교 1학년", color: "#5cb531", growth: "growth.html?g=1",
     units: [
       { code: "Su", title: "과학과 인류의 지속가능한 삶", domain: "int",
         desc: "과학이 인류 문명과 함께 발전해 온 과정을 살펴보고, 과학기술로 지속가능한 미래를 만드는 방법을 탐색합니다.",
@@ -652,7 +652,7 @@ window.GRADES = [
     ]
   },
   {
-    id: "g3", level: "중학교", badge: "3", book: "과학 3", label: "중3", title: "중학교 3학년", color: "#f08a24",
+    id: "g3", level: "중학교", badge: "3", book: "과학 3", label: "중3", title: "중학교 3학년", color: "#f08a24", growth: "growth.html?g=3",
     units: [
       { code: "Re", title: "화학 반응의 규칙성", domain: "chem",
         desc: "화학 반응식, 질량 보존 법칙, 일정 성분비 법칙, 기체 반응 법칙과 반응의 에너지 출입을 배웁니다.",
@@ -927,7 +927,7 @@ window.GRADES = [
 
   // ── 고등학교 1학년 ──
   {
-    id: "is1", level: "고등학교 1학년", label: "통합과학1", title: "통합과학1", badge: "통1", book: "통합과학1", color: "#14a3a8",
+    id: "is1", level: "고등학교 1학년", label: "통합과학1", title: "통합과학1", badge: "통1", book: "통합과학1", color: "#14a3a8", growth: "growth.html?g=h1",
     units: [
       { group: "Ⅰ. 과학의 기초", title: "과학의 기본량", domain: "int",
         desc: "시간과 공간, 길이·질량 등 자연을 기술하는 기본량과 단위, 측정 표준을 배웁니다.",
@@ -1042,7 +1042,7 @@ window.GRADES = [
     ]
   },
   {
-    id: "is2", level: "고등학교 1학년", label: "통합과학2", title: "통합과학2", badge: "통2", book: "통합과학2", color: "#0f7ab8",
+    id: "is2", level: "고등학교 1학년", label: "통합과학2", title: "통합과학2", badge: "통2", book: "통합과학2", color: "#0f7ab8", growth: "growth.html?g=h1",
     units: [
       { group: "Ⅰ. 변화와 다양성", title: "지구 환경 변화와 생물다양성", domain: "bio",
         desc: "지질 시대의 환경 변화와 대멸종, 진화와 생물다양성의 형성 과정을 탐구합니다." ,
@@ -1133,7 +1133,7 @@ window.GRADES = [
     ]
   },
   {
-    id: "se1", level: "고등학교 1학년", label: "과학탐구실험1", title: "과학탐구실험1", badge: "탐1", book: "과학탐구실험1", color: "#7a4fd0",
+    id: "se1", level: "고등학교 1학년", label: "과학탐구실험1", title: "과학탐구실험1", badge: "탐1", book: "과학탐구실험1", color: "#7a4fd0", growth: "growth.html?g=h1",
     units: [
       { group: "Ⅰ. 과학의 본성과 역사 속의 과학 탐구", title: "갈릴레이의 경사면을 이용한 질량이 다른 물체의 낙하 운동 실험하기", domain: "phy",
         desc: "경사면 실험을 재현하며 질량이 다른 물체의 낙하 운동을 비교하고, 갈릴레이의 탐구 방법을 이해합니다.",
@@ -1226,7 +1226,7 @@ window.GRADES = [
     ]
   },
   {
-    id: "se2", level: "고등학교 1학년", label: "과학탐구실험2", title: "과학탐구실험2", badge: "탐2", book: "과학탐구실험2", color: "#c2417e",
+    id: "se2", level: "고등학교 1학년", label: "과학탐구실험2", title: "과학탐구실험2", badge: "탐2", book: "과학탐구실험2", color: "#c2417e", growth: "growth.html?g=h1",
     units: [
       { group: "Ⅰ. 생활 속의 과학 탐구", title: "동결 건조 식품에 적용된 과학 원리 알아보기", domain: "chem",
         desc: "동결 건조 과정의 상태 변화(승화)를 이해하고 식품 보존에 쓰이는 원리를 탐구합니다.",
